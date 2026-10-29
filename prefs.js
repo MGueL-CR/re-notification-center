@@ -774,7 +774,6 @@ const PrefsForAbout = GObject.registerClass(
                     const keysToReset = listKeys.filter(
                         (key) =>
                             ![
-                                "current-version",
                                 "reload-signal",
                                 "reload-profiles-signal",
                             ].includes(key),
