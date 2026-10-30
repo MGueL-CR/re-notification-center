@@ -1,67 +1,86 @@
+import {Extension, gettext as _} from
+    'resource:///org/gnome/shell/extensions/extension.js';
 
-/*
-Version 24.02
-=============
+import Meta from 'gi://Meta';
+import Shell from 'gi://Shell';
+import St from 'gi://St';
+import GObject from 'gi://GObject';
 
-*/
+import * as Main from
+    'resource:///org/gnome/shell/ui/main.js';
+import * as PanelMenu from
+    'resource:///org/gnome/shell/ui/panelMenu.js';
+import * as PopupMenu from
+    'resource:///org/gnome/shell/ui/popupMenu.js';
+import * as Util from
+    'resource:///org/gnome/shell/misc/util.js';
 
-const ExtensionUtils      = imports.misc.extensionUtils;
-const Gtk                 = imports.gi.Gtk;
-const LangClass           = imports.lang.Class;
-const Main                = imports.ui.main;
-const MetaKeyBindingFlags = imports.gi.Meta.KeyBindingFlags;
-const PanelMenuButton     = imports.ui.panelMenu.Button;
-const PopupMenu           = imports.ui.popupMenu;
-const ShellActionMode     = imports.gi.Shell.ActionMode;
-const St                  = imports.gi.St;
-const utilSpawn           = imports.misc.util.spawn;
-const _                   = imports.gettext.domain("re-notification-center").gettext;
 
-let notificationCenter = null;
+export default class ReNotificationCenter extends Extension {
 
-function enable() {
+    enable() {
+        this.prefs = this.getSettings();
 
-  notificationCenter = new NotificationCenter();
-  notificationCenter.startNotificationCenter();
-  reloadExtensionOnPrefsChange();
-  reloadApplicationProfilesOnPrefsChange();
+        this._enableNotificationCenter();
+    }
 
+    disable() {
+        this._disableNotificationCenter();
+
+        this.prefs = null;
+    }
+
+    _enableNotificationCenter() {
+        this.notificationCenter = new NotificationCenter(this.prefs);
+        this.notificationCenter.startNotificationCenter();
+
+        this.reloadProfilesSignal = this.prefs.connect(
+            "changed::reload-profiles-signal",
+            () => this.notificationCenter.loadPreferences()
+        );
+
+        this.reloadSignal = this.prefs.connect(
+            "changed::reload-signal",
+            () => this._reloadNotificationCenter()
+        );
+    }
+
+    _disableNotificationCenter() {
+        if (this.reloadSignal) {
+            this.prefs.disconnect(this.reloadSignal);
+            this.reloadSignal = null;
+        }
+
+        if (this.reloadProfilesSignal) {
+            this.prefs.disconnect(this.reloadProfilesSignal);
+            this.reloadProfilesSignal = null;
+        }
+
+        if (this.notificationCenter) {
+            this.notificationCenter.undoChanges();
+            this.notificationCenter.destroy();
+            this.notificationCenter = null;
+        }
+    }
+
+    _reloadNotificationCenter() {
+        this._disableNotificationCenter();
+        this._enableNotificationCenter();
+    }
 }
 
-function disable() {
+const NotificationCenter = GObject.registerClass(
+class NotificationCenter extends PanelMenu.Button {
 
-  notificationCenter.undoChanges();
-  notificationCenter.destroy();
+  _init(prefs) {
 
-}
+    super._init(
+        1 - 0.5 * prefs.get_enum('indicator-pos'),
+        "NotificationCenter",
+        false
+    );
 
-function reloadApplicationProfilesOnPrefsChange() {
-
-  // Reloads Application Profiles when preferences are changed.
-  notificationCenter.reloadProfilesSignal = notificationCenter.prefs.connect("changed::reload-profiles-signal", () => notificationCenter.loadPreferences());
-
-}
-
-function reloadExtensionOnPrefsChange() {
-
-  // Reloads the Extension when preferences are changed.
-  notificationCenter.reloadSignal = notificationCenter.prefs.connect("changed::reload-signal", () => {
-    disable();
-    enable();
-  });
-
-}
-
-const NotificationCenter = new LangClass({
-
-  Name: "NotificationCenter",
-  Extends: PanelMenuButton,
-
-  _init: function () {
-
-    ExtensionUtils.initTranslations("re-notification-center");
-    this.prefs = ExtensionUtils.getSettings("org.gnome.shell.extensions.re-notification-center");
-    this.parent(1-0.5*this.prefs.get_enum('indicator-pos'), "NotificationCenter");   
+    this.prefs = prefs;
     this._messageList                = Main.panel.statusArea.dateMenu._messageList;
     this._messageListParent          = this._messageList.get_parent();
     this.mediaSection                = this._messageList._mediaSection;
@@ -76,9 +95,8 @@ const NotificationCenter = new LangClass({
     this.dmsig                = null;
     this.cmsig                = null;
     this.dndSig               = null;
-    this.reloadSignal         = null;
-    this.reloadProfilesSignal = null;    
     
+    this.iconTheme            = new St.IconTheme();
     this.textureCache         = St.TextureCache.get_default();
     this.iconThemeChangeSig   = null;
     this.notificationIconName = null;
@@ -108,9 +126,9 @@ const NotificationCenter = new LangClass({
     this.add_style_class_name('notification-center-panel-button');
     this.notificationIcon.set_pivot_point(0.5, 0);    
     
-  },
+  }
 
-  _onOpenStateChanged: function(menu,open) {
+    _onOpenStateChanged (menu,open) {
 
     if(!open) {
       this.resetIndicator();
@@ -129,10 +147,9 @@ const NotificationCenter = new LangClass({
     }
     this.seenEvents = true;
     this.resetIndicator();
+  }
 
-  },
-
-  animateOnNewNotification: function( times, op=254, angle=3 ) {
+  animateOnNewNotification ( times, op=254, angle=3 ) {
 
     [ this.visible, this.notificationIcon.visible ] = [ true, true ];
     if(times == 0 || this.notAnimateIcon) {
@@ -158,9 +175,9 @@ const NotificationCenter = new LangClass({
       onComplete: ()=>  this.animateOnNewNotification(--times, op-1, -angle)
     });
       
-  },
+  }
 
-  blinkIcon: function( blinkTimes, interval, opacity ) {
+  blinkIcon ( blinkTimes, interval, opacity ) {
   
     this.manageAutohide();
     if(blinkTimes > 0) {
@@ -171,22 +188,22 @@ const NotificationCenter = new LangClass({
       });
     }
 
-  },
+  }
 
-  blinkIconStopIfBlinking: function() {
+  blinkIconStopIfBlinking () {
 
     this.notificationIcon.remove_all_transitions();
     this.notificationIcon.set_opacity(255);
 
-  },
+  }
 
-  dndToggle: function() {
+  dndToggle () {
 
     this.dndpref.set_boolean('show-banners',!this.dndpref.get_boolean('show-banners'));
 
-  },
+  }
 
-  loadDndStatus: function () {
+  loadDndStatus () {
 
     this.isDndOff = this.dndpref.get_boolean("show-banners");
     this.dndItem.setToggleState(!this.isDndOff);
@@ -202,22 +219,17 @@ const NotificationCenter = new LangClass({
       return false;
     }
  
-    if(Gtk.IconTheme.get_default())  {
-      if(Gtk.IconTheme.get_default().has_icon("notifications-disabled-symbolic")) {
-        this.notificationIcon.icon_name = "notifications-disabled-symbolic";
-      }
-    }
-    else {
-      this.notificationIcon.set_opacity(150);
+    if(this.iconTheme.has_icon("notifications-disabled-symbolic")) {
+      this.notificationIcon.icon_name = "notifications-disabled-symbolic";
     }
 
     [ this.notificationLabel.visible, this.eventsLabel.visible] = [ false, false ];
     
     return true;
 
-  },
+  }
 
-  loadPreferences: function() {
+  loadPreferences () {
 
     this.autohide                     = this.prefs.get_int("autohide");
     this.mediaSectionToBeShown        = (this.prefs.get_int("show-media")>0)?true:false;
@@ -242,9 +254,9 @@ const NotificationCenter = new LangClass({
     this.showLabel                    = this.prefs.get_boolean("show-label");
     this.changeIcons                  = this.prefs.get_boolean("change-icons");  
 
-  },
+  }
 
-  manageAutohide: function() {
+  manageAutohide () {
 
     if(!this.menu.isOpen) {
       this.mediaIcon.visible        = this.mediaSection._shouldShow() && this.showThreeIcons && this.mediaSectionToBeShown;
@@ -265,9 +277,9 @@ const NotificationCenter = new LangClass({
       this.box.style_class = (this.noNotificationLabel.visible) ? "notification-center-message-list-empty" : "notification-center-message-list";      
     }
 
-  },
+  }
 
-  manageEvents: function(action) {
+  manageEvents (action) {
 
     this.eventsSection.visible = this.showEventsSectionIfEmpty || this.shouldShowEventsSection() ;       
     if(this.showEventsInCalendarAlso == true) {
@@ -290,9 +302,9 @@ const NotificationCenter = new LangClass({
           return;
       }
     }
-  },
+  }
 
-  manageLabel:function(nCount,eCount) {
+  manageLabel (nCount,eCount) {
 
     this.notificationLabel.visible = nCount*this.newNotificationAction;
     this.eventsLabel.visible = eCount*this.newNotificationAction && (this.shouldShowEventsSection() > 0);
@@ -310,16 +322,16 @@ const NotificationCenter = new LangClass({
       }
     }
 
-  },
+  }
 
-  manageIconChange: function(statusIcon) {
+  manageIconChange (statusIcon) {
 
     let iconName = statusIcon ? "notification-center-full" : "notification-center-empty";
     this.notificationIcon.icon_name = iconName;
     
-  },
+  }
 
-  middleClickDndToggle: function (actor, event) {
+  middleClickDndToggle (actor, event) {
 
     switch(event.get_button()) {
 
@@ -338,9 +350,9 @@ const NotificationCenter = new LangClass({
 
       }
 
-  },
+  }
 
-  newNotif: function(messageType) {
+  newNotif (messageType) {
   
     switch(messageType) {
       case "media":
@@ -352,7 +364,7 @@ const NotificationCenter = new LangClass({
         let source = Main.messageTray.getSources();
         let applicationIndex = this.appBlackList.indexOf(source[source.length-1].title);
         if(this.allowRunningScript && applicationIndex > 0 && this.scriptList[applicationIndex]!="") {
-          utilspawn(["sh", this.scriptList[applicationIndex]]);         
+          Util.spawn(["sh", this.scriptList[applicationIndex]]);
         }
         if(this.isDndOff) {
           if(applicationIndex > -1) {
@@ -371,9 +383,9 @@ const NotificationCenter = new LangClass({
     }
     this.resetIndicator();
 
-  },
+  }
 
-  remNotif: function(messageType) {
+  remNotif (messageType) {
     
     switch(messageType) {
       case "media" :
@@ -388,7 +400,7 @@ const NotificationCenter = new LangClass({
     }
     this.resetIndicator();
 
-  },
+  }
   
   removeSection(section) {
 
@@ -400,9 +412,9 @@ const NotificationCenter = new LangClass({
     this._messageList._sectionList.remove_actor(section);
     this._messageList._sync();
 
-  },
+  }
 
-  resetIndicator: function() {
+  resetIndicator () {
 
     this.manageAutohide();
     this.clearButton.visible = this.notificationSection._canClear && this.notificationSectionToBeShown;
@@ -411,27 +423,24 @@ const NotificationCenter = new LangClass({
       this.manageLabel((this.notificationCount + (!this.showThreeIcons)*this.eventsCount) ,(this.showThreeIcons)*this.eventsCount);
     }
 
-  },
+  }
 
-  setNotificationIconName: function () {
+  setNotificationIconName () {
   
-    if(Gtk.IconTheme.get_default()) {
-      this.notificationIconName = Gtk.IconTheme.get_default().has_icon("notification-symbolic")?"notification-symbolic":"preferences-system-notifications-symbolic";
-    }
-    else {
-      this.notificationIconName = "preferences-system-notifications-symbolic";
-    }
+      this.notificationIconName = this.iconTheme.has_icon("notification-symbolic")?
+        "notification-symbolic":
+        "preferences-system-notifications-symbolic";
     
-  },
+  }
 
-  iconThemeChanged: function() {
+  iconThemeChanged () {
   
     this.setNotificationIconName();
     this.loadDndStatus();
     
-  },
+  }
   
-  shouldShowEventsSection: function() {
+  shouldShowEventsSection () {
   
     switch(this.eventsSection._eventsList.get_children().length) {
       case 0:
@@ -440,9 +449,9 @@ const NotificationCenter = new LangClass({
         return (this.eventsSection._eventsList.get_children()[0].style_class == 'event-placeholder') ? 0: this.eventsSection._eventsList.get_children().length;
     }
   
-  },  
+  }
 
-  startNotificationCenter: function() {
+  startNotificationCenter() {
 
     this._indicator.add_child(this.eventsIcon);
     this._indicator.add_child(this.eventsLabel);
@@ -538,8 +547,8 @@ const NotificationCenter = new LangClass({
     Main.wm.addKeybinding(
       'indicator-shortcut',
       this.prefs,
-      MetaKeyBindingFlags.NONE,
-      ShellActionMode.NORMAL | ShellActionMode.OVERVIEW | ShellActionMode.POPUP,
+      Meta.KeyBindingFlags.NONE,
+      Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.POPUP,
       () => {
         this.notificationIcon.visible = !(this.mediaIcon.visible || this.eventsIcon.visible); 
         this.visible = true;
@@ -605,9 +614,9 @@ const NotificationCenter = new LangClass({
       this.originalEventsSectionParent.remove_actor(Main.panel.statusArea.dateMenu._clocksItem);
     }    
      
-  },
+  }
   
-  undoChanges: function () {
+  undoChanges () {
   
     if(this._indicator.get_children().length == 0) {    
       return;
@@ -696,10 +705,6 @@ const NotificationCenter = new LangClass({
     this.clearButton.destroy();
     this.box.destroy();
     this.scrollView.destroy();
-
-    this.prefs.disconnect(this.reloadSignal);
-    this.prefs.disconnect(this.reloadProfilesSignal);
-
-  },
+  }
   
 });
