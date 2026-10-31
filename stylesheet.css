@@ -1,10 +1,3 @@
-
-/*
-Version 23.04
-=============
-
-*/
-
 .notification-center-message-list {
   padding: 8px 8px 10px 20px;
   spacing: 6px;
@@ -18,7 +11,7 @@ Version 23.04
   background-size: 48px;
 }
 
-.notification-center-clear-button { 
+.notification-center-clear-button {
   margin: 0px 26px 10px 26px;
 }
 
@@ -33,8 +26,6 @@ Version 23.04
 }
 
 .notification-center-datemenu-vbox {
-  border-left-width : 0px;
-  border-right-width : 1px;
+  border-left-width: 0px;
+  border-right-width: 1px;
 }
-
-
