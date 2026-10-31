@@ -211,16 +211,19 @@ class NotificationCenter extends PanelMenu.Button {
     this.blinkIconStopIfBlinking();
     this.manageAutohide();
 
-    this.notificationIcon.icon_name = this.notificationIconName;
+    this.manageIconChange("none");
 
     if(this.isDndOff) {
       this.notificationIcon.set_opacity(255);
-      this.manageLabel();
+      this.manageLabel(
+        this.notificationCount + (!this.showThreeIcons) * this.eventsCount,
+        this.showThreeIcons * this.eventsCount
+      );
       return false;
     }
  
     if(this.iconTheme.has_icon("notifications-disabled-symbolic")) {
-      this.notificationIcon.icon_name = "notifications-disabled-symbolic";
+      this.manageIconChange("dnd");
     }
 
     [ this.notificationLabel.visible, this.eventsLabel.visible] = [ false, false ];
@@ -310,7 +313,8 @@ class NotificationCenter extends PanelMenu.Button {
     this.eventsLabel.visible = eCount*this.newNotificationAction && (this.shouldShowEventsSection() > 0);
 
     if (this.changeIcons) {
-      this.manageIconChange(nCount > 0 || eCount > 0);
+      const typeIcon = (nCount > 0 || eCount > 0)? "notifications":"empty";
+      this.manageIconChange(typeIcon);
     }
 
     if(this.newNotificationAction == 2) {
@@ -324,11 +328,34 @@ class NotificationCenter extends PanelMenu.Button {
 
   }
 
-  manageIconChange (statusIcon) {
+  manageIconChange (typeIcon) {
 
-    let iconName = statusIcon ? "notification-center-full" : "notification-center-empty";
+    let iconName;
+
+    switch (typeIcon) {
+      case "dnd":
+        iconName = "notifications-disabled-symbolic";
+        break;
+
+      case "empty":
+        iconName = "user-invisible-symbolic";
+        break;
+
+      case "notifications":
+        iconName = "user-available-symbolic";
+        break;
+
+      case "none":
+        iconName = this.notificationIconName;
+        break;
+
+      default:
+        iconName = "preferences-system-notifications-symbolic";
+        break;
+    }
+
     this.notificationIcon.icon_name = iconName;
-    
+
   }
 
   middleClickDndToggle (actor, event) {
@@ -426,11 +453,11 @@ class NotificationCenter extends PanelMenu.Button {
   }
 
   setNotificationIconName () {
-  
-      this.notificationIconName = this.iconTheme.has_icon("notification-symbolic")?
-        "notification-symbolic":
-        "preferences-system-notifications-symbolic";
-    
+
+    this.notificationIconName = this.iconTheme.has_icon("preferences-system-notifications-symbolic")
+      ? "preferences-system-notifications-symbolic"
+      : "user-available-symbolic";
+
   }
 
   iconThemeChanged () {
