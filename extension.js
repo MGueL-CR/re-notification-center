@@ -1,15 +1,15 @@
-import { Extension, gettext as _ } from "resource:///org/gnome/shell/extensions/extension.js";
-
 import Meta from "gi://Meta";
 import Shell from "gi://Shell";
 import Clutter from "gi://Clutter";
 import St from "gi://St";
+import Gio from "gi://Gio";
 import GObject from "gi://GObject";
 
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
 import * as PanelMenu from "resource:///org/gnome/shell/ui/panelMenu.js";
 import * as PopupMenu from "resource:///org/gnome/shell/ui/popupMenu.js";
 import * as Util from "resource:///org/gnome/shell/misc/util.js";
+import { Extension, gettext as _ } from "resource:///org/gnome/shell/extensions/extension.js";
 
 export default class ReNotificationCenter extends Extension {
   enable() {
@@ -223,6 +223,10 @@ const NotificationCenter = GObject.registerClass(
 
     dndToggle() {
       this.dndpref.set_boolean("show-banners", !this.dndpref.get_boolean("show-banners"));
+    }
+
+    _getIconName(isEnabled) {
+      return isEnabled ? "notifications-disabled-symbolic" : "preferences-system-notifications-symbolic";
     }
 
     loadDndStatus() {
@@ -481,6 +485,18 @@ const NotificationCenter = GObject.registerClass(
       }
     }
 
+    _showOSDNotification(isEnabled) {
+      const icon = new Gio.ThemedIcon({ name: this._getIconName(isEnabled) });
+      const label = isEnabled ? _("Do Not Disturb mode enabled") : _("Do Not Disturb mode disabled");
+      const index = Main.layoutManager.primaryIndex;
+
+      if (Main.osdWindowManager.showOne) {
+        Main.osdWindowManager.showOne(index, icon, label);
+      } else {
+        Main.osdWindowManager.show(index, icon, label);
+      }
+    }
+
     startNotificationCenter() {
       this._indicator.add_child(this.eventsIcon);
       this._indicator.add_child(this.eventsLabel);
@@ -602,7 +618,8 @@ const NotificationCenter = GObject.registerClass(
       );
 
       this.dndSig = this.dndpref.connect("changed::show-banners", () => {
-        this.loadDndStatus();
+        const condition = this.loadDndStatus();
+        this._showOSDNotification(condition);
       });
 
       if (this.prefs.get_boolean("middle-click-dnd")) {
