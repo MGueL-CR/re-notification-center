@@ -2,6 +2,7 @@ import { Extension, gettext as _ } from "resource:///org/gnome/shell/extensions/
 
 import Meta from "gi://Meta";
 import Shell from "gi://Shell";
+import Clutter from "gi://Clutter";
 import St from "gi://St";
 import GObject from "gi://GObject";
 
@@ -376,18 +377,14 @@ const NotificationCenter = GObject.registerClass(
     }
 
     middleClickDndToggle(actor, event) {
-      switch (event.get_button()) {
-        case 2: // if middle click
-          // close the menu, since it gets open on any click
-          if (this.menu.isOpen) {
-            this.menu.actor.visible = false;
-          }
-          // toggle DND state
-          this.dndToggle();
-          // reload dnd status
-          this.loadDndStatus();
+      if (event.get_button() === Clutter.BUTTON_MIDDLE) {
+        if (this.menu.isOpen) {
+          this.menu.actor.visible = false;
+          this.menu.close(1);
+        }
 
-          return;
+        this.dndToggle();
+        return Clutter.EVENT_STOP;
       }
     }
 
