@@ -152,6 +152,8 @@ const NotificationCenter = GObject.registerClass(
       Main.panel.statusArea.dateMenu.menu.box.style =
         "max-height: " + 0.01 * this.prefs.get_int("max-height") * Main.layoutManager.monitors[0].height + "px;";
 
+      Main.panel.statusArea.dateMenu.menu.actor.add_style_class_name("notification-center-calendar");
+      this.menu.actor.add_style_class_name("notification-center-main");
       this.add_style_class_name("notification-center-panel-button");
       this.notificationIcon.set_pivot_point(0.5, 0);
     }
@@ -761,8 +763,11 @@ const NotificationCenter = GObject.registerClass(
       if (Main.panel.statusArea.dateMenu._weatherItem.get_parent() == null) {
         this.originalEventsSectionParent.insert_child_at_index(Main.panel.statusArea.dateMenu._weatherItem, 2);
       }
-      Main.panel.statusArea.dateMenu._date.visible = true;
+
       Main.wm.removeKeybinding("indicator-shortcut");
+      Main.panel.statusArea.dateMenu._date.visible = true;
+      Main.panel.statusArea.dateMenu.menu.actor.remove_style_class_name("notification-center-calendar");
+      this.menu.actor.remove_style_class_name("notification-center-main");
 
       this.eventsIcon.destroy();
       this.eventsLabel.destroy();
