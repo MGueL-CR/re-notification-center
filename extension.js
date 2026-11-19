@@ -6,6 +6,7 @@ import Gio from "gi://Gio";
 import GObject from "gi://GObject";
 
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
+import * as MessageTray from "resource:///org/gnome/shell/ui/messageTray.js";
 import * as PanelMenu from "resource:///org/gnome/shell/ui/panelMenu.js";
 import * as PopupMenu from "resource:///org/gnome/shell/ui/popupMenu.js";
 import * as Util from "resource:///org/gnome/shell/misc/util.js";
@@ -33,6 +34,10 @@ export default class ReNotificationCenter extends Extension {
     );
 
     this.reloadSignal = this.prefs.connect("changed::reload-signal", () => this._reloadNotificationCenter());
+
+    this.previewNotificationSignal = this.prefs.connect("changed::preview-notification-signal", () =>
+      this.notificationCenter.showPreviewNotification(),
+    );
   }
 
   _disableNotificationCenter() {
@@ -44,6 +49,11 @@ export default class ReNotificationCenter extends Extension {
     if (this.reloadProfilesSignal) {
       this.prefs.disconnect(this.reloadProfilesSignal);
       this.reloadProfilesSignal = null;
+    }
+
+    if (this.previewNotificationSignal) {
+      this.prefs.disconnect(this.previewNotificationSignal);
+      this.previewNotificationSignal = null;
     }
 
     if (this.notificationCenter) {
@@ -74,7 +84,22 @@ const NotificationCenter = GObject.registerClass(
       this.originalEventsSectionParent = this.newEventsSectionParent;
       this.dateMenuVbox = this._messageListParent.get_children()[1];
 
+      this.messageTray = Main.messageTray;
+      this.originalShowNotification = this.messageTray._showNotification;
+      this.originalUpdateShowingNotification = this.messageTray._updateShowingNotification;
+
+      this.originalShowNotificationDescriptor = Object.getOwnPropertyDescriptor(this.messageTray, "_showNotification");
+      this.originalUpdateShowingNotificationDescriptor = Object.getOwnPropertyDescriptor(
+        this.messageTray,
+        "_updateShowingNotification",
+      );
+
+      this.isNewBanner = false;
+      this.showNotificationWrapper = null;
+      this.updateShowingNotificationWrapper = null;
+
       this.loadPreferences();
+      this.bannerAnimationSignals = [];
       this.connectedSignals = [];
       this.dmsig = null;
       this.cmsig = null;
@@ -85,6 +110,7 @@ const NotificationCenter = GObject.registerClass(
       this.iconThemeChangeSig = null;
       this.notificationIconName = null;
 
+      this._previewNotificationSource = null;
       this.notificationCount = 0;
       this.eventsCount = 0;
       this.mediaCount = 0;
@@ -223,8 +249,111 @@ const NotificationCenter = GObject.registerClass(
       this.notificationIcon.set_opacity(255);
     }
 
+    _destroyPreviewNotification() {
+      if (this._previewNotificationSource) {
+        this._previewNotificationSource.destroy();
+        this._previewNotificationSource = null;
+      }
+    }
+
     dndToggle() {
       this.dndpref.set_boolean("show-banners", !this.dndpref.get_boolean("show-banners"));
+    }
+
+    _installShowNotificationWrapper() {
+      const notificationCenter = this;
+
+      this.showNotificationWrapper = function (...args) {
+        const previousState = notificationCenter.isNewBanner;
+        notificationCenter.isNewBanner = true;
+
+        try {
+          return notificationCenter.originalShowNotification.apply(this, args);
+        } finally {
+          notificationCenter.isNewBanner = previousState;
+        }
+      };
+
+      this.messageTray._showNotification = this.showNotificationWrapper;
+    }
+
+    _installUpdateShowingNotificationWrapper() {
+      const notificationCenter = this;
+
+      this.updateShowingNotificationWrapper = function (...args) {
+        const result = notificationCenter.originalUpdateShowingNotification.apply(this, args);
+
+        if (notificationCenter.isNewBanner && notificationCenter.bannerAnimation) {
+          const banner = this._banner;
+          const bannerBin = this._bannerBin;
+
+          if (banner) {
+            let signalId;
+
+            signalId = banner.connect("notify::allocation", (actor, pspec) => {
+              actor.disconnect(signalId);
+
+              bannerBin.remove_transition("y");
+              bannerBin.y = 0;
+
+              const monitorIndex = global.display.get_primary_monitor();
+              const workArea = Main.layoutManager.getWorkAreaForMonitor(monitorIndex);
+
+              const [binX, binY] = bannerBin.get_transformed_position();
+              const [binWidth, binHeight] = bannerBin.get_transformed_size();
+
+              let property;
+              let offset;
+
+              switch (notificationCenter.bannerDirection) {
+                case "left":
+                  property = "translation_x";
+                  offset = workArea.x - binX;
+                  break;
+
+                case "right":
+                  property = "translation_x";
+                  offset = workArea.x + workArea.width - binWidth - binX;
+                  break;
+
+                case "top":
+                  property = "translation_y";
+                  offset = workArea.y - binY;
+                  break;
+
+                case "bottom":
+                  property = "translation_y";
+                  offset = workArea.y + workArea.height - binHeight - binY;
+                  break;
+              }
+
+              if (!property) {
+                return;
+              }
+
+              bannerBin[property] = offset;
+
+              const curveModes = {
+                "ease-out-quad": Clutter.AnimationMode.EASE_OUT_QUAD,
+                "ease-out-cubic": Clutter.AnimationMode.EASE_OUT_CUBIC,
+                "ease-out-back": Clutter.AnimationMode.EASE_OUT_BACK,
+                "ease-out-elastic": Clutter.AnimationMode.EASE_OUT_ELASTIC,
+                "ease-out-bounce": Clutter.AnimationMode.EASE_OUT_BOUNCE,
+              };
+
+              bannerBin.ease({
+                [property]: 0,
+                duration: notificationCenter.bannerDuration,
+                mode: curveModes[notificationCenter.bannerCurve] ?? Clutter.AnimationMode.EASE_OUT_QUAD,
+              });
+            });
+          }
+        }
+
+        return result;
+      };
+
+      this.messageTray._updateShowingNotification = this.updateShowingNotificationWrapper;
     }
 
     _getIconName(isEnabled) {
@@ -281,6 +410,10 @@ const NotificationCenter = GObject.registerClass(
       this.blinkCount = this.prefs.get_int("blink-icon") * 2;
       this.showLabel = this.prefs.get_boolean("show-label");
       this.changeIcons = this.prefs.get_boolean("change-icons");
+      this.bannerAnimation = this.prefs.get_boolean("banner-animation");
+      this.bannerDirection = this.prefs.get_string("banner-direction");
+      this.bannerDuration = this.prefs.get_int("banner-duration");
+      this.bannerCurve = this.prefs.get_string("banner-curve");
     }
 
     manageAutohide() {
@@ -465,6 +598,36 @@ const NotificationCenter = GObject.registerClass(
       }
     }
 
+    _restoreBannerAnimationWrappers() {
+      const wrappers = [
+        {
+          name: "_showNotification",
+          wrapper: this.showNotificationWrapper,
+          descriptor: this.originalShowNotificationDescriptor,
+        },
+        {
+          name: "_updateShowingNotification",
+          wrapper: this.updateShowingNotificationWrapper,
+          descriptor: this.originalUpdateShowingNotificationDescriptor,
+        },
+      ];
+
+      for (const { name, wrapper, descriptor } of wrappers) {
+        if (this.messageTray[name] !== wrapper) {
+          continue;
+        }
+
+        if (descriptor) {
+          Object.defineProperty(this.messageTray, name, descriptor);
+        } else {
+          delete this.messageTray[name];
+        }
+      }
+
+      this.showNotificationWrapper = null;
+      this.updateShowingNotificationWrapper = null;
+    }
+
     setNotificationIconName() {
       this.notificationIconName = this.iconTheme.has_icon("preferences-system-notifications-symbolic")
         ? "preferences-system-notifications-symbolic"
@@ -497,6 +660,35 @@ const NotificationCenter = GObject.registerClass(
       } else {
         Main.osdWindowManager.show(index, icon, label);
       }
+    }
+
+    showPreviewNotification() {
+      if (this._previewNotificationSource) {
+        this._previewNotificationSource.destroy();
+      }
+
+      const source = new MessageTray.Source("Re: Notification Center", "applications-science-symbolic");
+
+      Main.messageTray.add(source);
+
+      const notification = new MessageTray.Notification(
+        source,
+        "Re: Notification Center",
+        _("This is a test notification."),
+        {},
+      );
+
+      notification.setTransient(true);
+
+      source.connect("destroy", () => {
+        if (this._previewNotificationSource === source) {
+          this._previewNotificationSource = null;
+        }
+      });
+
+      this._previewNotificationSource = source;
+
+      source.showNotification(notification);
     }
 
     startNotificationCenter() {
@@ -684,9 +876,24 @@ const NotificationCenter = GObject.registerClass(
       if (this.prefs.get_boolean("hide-clock-section")) {
         this.originalEventsSectionParent.remove_actor(Main.panel.statusArea.dateMenu._clocksItem);
       }
+
+      for (const key of ["banner-animation", "banner-direction", "banner-duration", "banner-curve"]) {
+        this.bannerAnimationSignals.push(this.prefs.connect(`changed::${key}`, () => this.loadPreferences()));
+      }
+
+      this._installShowNotificationWrapper();
+      this._installUpdateShowingNotificationWrapper();
     }
 
     undoChanges() {
+      for (const signalId of this.bannerAnimationSignals) {
+        this.prefs.disconnect(signalId);
+      }
+
+      this.bannerAnimationSignals = [];
+      this._restoreBannerAnimationWrappers();
+      this._destroyPreviewNotification();
+
       if (this._indicator.get_children().length == 0) {
         return;
       }

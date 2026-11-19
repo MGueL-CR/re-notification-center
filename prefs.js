@@ -31,20 +31,8 @@ const ApplicationItem = GObject.registerClass(
         GObject.ParamFlags.READWRITE,
         Gio.AppInfo,
       ),
-      name: GObject.ParamSpec.string(
-        "name",
-        "name",
-        "Application name",
-        GObject.ParamFlags.READWRITE,
-        "",
-      ),
-      icon: GObject.ParamSpec.object(
-        "icon",
-        "icon",
-        "Application icon",
-        GObject.ParamFlags.READWRITE,
-        Gio.Icon,
-      ),
+      name: GObject.ParamSpec.string("name", "name", "Application name", GObject.ParamFlags.READWRITE, ""),
+      icon: GObject.ParamSpec.object("icon", "icon", "Application icon", GObject.ParamFlags.READWRITE, Gio.Icon),
     },
   },
   class ApplicationItem extends GObject.Object {
@@ -109,9 +97,7 @@ const PrefsWindow = GObject.registerClass(
       let box = new Gtk.Box({ halign: Gtk.Align.END });
 
       strSetting.set_width_chars(1);
-      SettingCombo.set_active(
-        options.indexOf(keyVal[0].substring(0, 1 + keyVal[0].indexOf(">"))),
-      );
+      SettingCombo.set_active(options.indexOf(keyVal[0].substring(0, 1 + keyVal[0].indexOf(">"))));
       SettingCombo.connect("changed", (widget) => {
         keyVal.pop();
         keyVal.push(options[widget.get_active()] + strSetting.text);
@@ -167,9 +153,7 @@ const PrefsForAppList = GObject.registerClass(
 
       const selectedItem = this._selection.get_selected_item();
 
-      this.selectedIndex = selectedItem
-        ? applicationList.indexOf(selectedItem.app_info.get_id())
-        : -1;
+      this.selectedIndex = selectedItem ? applicationList.indexOf(selectedItem.app_info.get_id()) : -1;
 
       if (this.selectedIndex >= 0) {
         let scriptList = settings.get_strv("script-list");
@@ -178,8 +162,7 @@ const PrefsForAppList = GObject.registerClass(
         this.scriptLocation.sensitive = true;
         this.browseButton.sensitive = true;
 
-        this.AppLabel.label =
-          _("Custom script location for") + " " + nameList[this.selectedIndex];
+        this.AppLabel.label = _("Custom script location for") + " " + nameList[this.selectedIndex];
 
         this.AppIcon.gicon = selectedItem.icon;
       } else {
@@ -251,11 +234,7 @@ const PrefsForAppList = GObject.registerClass(
         settings.set_strv("application-list", applicationList);
         settings.set_strv("name-list", nameList);
         settings.set_strv("script-list", scriptList);
-        const item = new ApplicationItem(
-          appInfo,
-          appInfo.get_name(),
-          appInfo.get_icon(),
-        );
+        const item = new ApplicationItem(appInfo, appInfo.get_name(), appInfo.get_icon());
 
         this._store.append(item);
         reloadApplicationProfiles();
@@ -389,11 +368,7 @@ const PrefsForAppList = GObject.registerClass(
           scriptList.splice(i, 1);
           i--;
         } else {
-          const item = new ApplicationItem(
-            appInfo,
-            nameList[i],
-            appInfo.get_icon(),
-          );
+          const item = new ApplicationItem(appInfo, nameList[i], appInfo.get_icon());
 
           this._store.append(item);
         }
@@ -513,9 +488,7 @@ const PrefsForAppList = GObject.registerClass(
       this.selectedIndex = -1;
       addButton.connect("clicked", () => this.addApp());
       delButton.connect("clicked", () => this.removeApp());
-      this.browseButton.connect("clicked", () =>
-        this.fileManagementDialogWindow(0),
-      );
+      this.browseButton.connect("clicked", () => this.fileManagementDialogWindow(0));
       this.scriptLocation.connect("changed", () => {
         if (this.scriptLocation.text != "") {
           this.setButton.sensitive = true;
@@ -547,8 +520,7 @@ const PrefsForAppList = GObject.registerClass(
       box.attach(
         new Gtk.Label({
           use_markup: true,
-          label:
-            "<big><b>" + _("For All Applications on the List") + "</b></big>",
+          label: "<big><b>" + _("For All Applications on the List") + "</b></big>",
           halign: Gtk.Align.CENTER,
         }),
         0,
@@ -561,12 +533,7 @@ const PrefsForAppList = GObject.registerClass(
         "for-list",
         4,
         ["none", "count", "banner", "both"],
-        [
-          _("Show them"),
-          _("Show counts only"),
-          _("Show banner only"),
-          _("Ignore them"),
-        ],
+        [_("Show them"), _("Show counts only"), _("Show banner only"), _("Ignore them")],
         box,
       );
       this.prefSwitch("run-script", 5, box);
@@ -672,9 +639,7 @@ const PrefsForAbout = GObject.registerClass(
       });
 
       const informationLabel = new Gtk.Label({
-        label: _(
-          "Re: Notification Center is a fork of Notification Center by Selenium-H.",
-        ),
+        label: _("Re: Notification Center is a fork of Notification Center by Selenium-H."),
         wrap: true,
         xalign: 0,
         //css_classes: ["dim-label"],
@@ -732,19 +697,14 @@ const PrefsForAbout = GObject.registerClass(
 
         const dialog = new Adw.MessageDialog({
           heading: _("Reset preferences?"),
-          body: _(
-            "This will discard your current configuration and restore the default preferences.",
-          ),
+          body: _("This will discard your current configuration and restore the default preferences."),
           transient_for: parent,
           modal: true,
         });
 
         dialog.add_response("cancel", _("Cancel"));
         dialog.add_response("reset", _("Reset"));
-        dialog.set_response_appearance(
-          "reset",
-          Adw.ResponseAppearance.DESTRUCTIVE,
-        );
+        dialog.set_response_appearance("reset", Adw.ResponseAppearance.DESTRUCTIVE);
         dialog.set_default_response("cancel");
         dialog.set_close_response("cancel");
 
@@ -754,9 +714,7 @@ const PrefsForAbout = GObject.registerClass(
           if (response !== "reset") return;
 
           const listKeys = settings.list_keys();
-          const keysToReset = listKeys.filter(
-            (key) => !["reload-signal", "reload-profiles-signal"].includes(key),
-          );
+          const keysToReset = listKeys.filter((key) => !["reload-signal", "reload-profiles-signal"].includes(key));
 
           for (const key of keysToReset) {
             settings.reset(key);
@@ -766,9 +724,7 @@ const PrefsForAbout = GObject.registerClass(
 
           const confirmationDialog = new Adw.MessageDialog({
             heading: _("Preferences reset"),
-            body: _(
-              "All preferences have been restored to their default values.",
-            ),
+            body: _("All preferences have been restored to their default values."),
             transient_for: parent,
             modal: true,
           });
@@ -809,11 +765,7 @@ const PrefsForCalendar = GObject.registerClass(
         "events-position",
         pos++,
         ["dontshow", "below", "beside"],
-        [
-          _("Only In Notification Center") + "  ",
-          _("Below Calendar"),
-          _("Beside Calendar"),
-        ],
+        [_("Only In Notification Center") + "  ", _("Below Calendar"), _("Beside Calendar")],
       );
       this.prefSwitch("autohide-space-beside-calendar", pos++);
       this.prefSwitch("calendar-on-left", pos++);
@@ -844,21 +796,11 @@ const PrefsForIndicator = GObject.registerClass(
     displayPrefs() {
       let pos = 0;
 
-      this.prefCombo(
-        "indicator-pos",
-        pos++,
-        ["left", "center", "right"],
-        [_("Left"), _("Center"), _("Right")],
-      );
+      this.prefCombo("indicator-pos", pos++, ["left", "center", "right"], [_("Left"), _("Center"), _("Right")]);
       this.prefInt("indicator-index", pos++, 0, 20, 1);
       this.prefSwitch("individual-icons", pos++);
       this.prefSwitch("change-icons", pos++);
-      this.prefComboInt(
-        "autohide",
-        pos++,
-        ["0", "1", "2"],
-        [_("No"), _("Yes"), _("If Do Not Disturb is Off")],
-      );
+      this.prefComboInt("autohide", pos++, ["0", "1", "2"], [_("No"), _("Yes"), _("If Do Not Disturb is Off")]);
       this.prefCombo(
         "new-notification",
         pos++,
@@ -926,24 +868,15 @@ const PrefsForNotifications = GObject.registerClass(
         }
       }
 
-      if (
-        currentKeyValue == mediaNotificationEventsSectionOrder[0] &&
-        currentSection != "media"
-      ) {
+      if (currentKeyValue == mediaNotificationEventsSectionOrder[0] && currentSection != "media") {
         settings.set_int("show-media", missingValue);
       }
 
-      if (
-        currentKeyValue == mediaNotificationEventsSectionOrder[1] &&
-        currentSection != "notification"
-      ) {
+      if (currentKeyValue == mediaNotificationEventsSectionOrder[1] && currentSection != "notification") {
         settings.set_int("show-notification", missingValue);
       }
 
-      if (
-        currentKeyValue == mediaNotificationEventsSectionOrder[2] &&
-        currentSection != "events"
-      ) {
+      if (currentKeyValue == mediaNotificationEventsSectionOrder[2] && currentSection != "events") {
         settings.set_int("show-events", missingValue);
       }
     }
@@ -954,41 +887,21 @@ const PrefsForNotifications = GObject.registerClass(
         "show-media",
         pos++,
         ["none", "top", "middle", "bottom"],
-        [
-          _("Don't Show"),
-          _("At The Top"),
-          _("In The Middle"),
-          _("At The Bottom"),
-        ],
+        [_("Don't Show"), _("At The Top"), _("In The Middle"), _("At The Bottom")],
       );
       this.prefSectionPosition(
         "show-notification",
         pos++,
         ["none", "top", "middle", "bottom"],
-        [
-          _("Don't Show"),
-          _("At The Top"),
-          _("In The Middle"),
-          _("At The Bottom"),
-        ],
+        [_("Don't Show"), _("At The Top"), _("In The Middle"), _("At The Bottom")],
       );
       this.prefSectionPosition(
         "show-events",
         pos++,
         ["none", "top", "middle", "bottom"],
-        [
-          _("Don't Show"),
-          _("At The Top"),
-          _("In The Middle"),
-          _("At The Bottom"),
-        ],
+        [_("Don't Show"), _("At The Top"), _("In The Middle"), _("At The Bottom")],
       );
-      this.prefCombo(
-        "dnd-position",
-        pos++,
-        ["none", "top", "bottom"],
-        [_("Don't Show"), _("On Top"), _("At Bottom")],
-      );
+      this.prefCombo("dnd-position", pos++, ["none", "top", "bottom"], [_("Don't Show"), _("On Top"), _("At Bottom")]);
       this.prefCombo(
         "clear-button-alignment",
         pos++,
@@ -1003,22 +916,6 @@ const PrefsForNotifications = GObject.registerClass(
         [_("Alt Key"), _("Ctrl Key"), _("Shift Key"), _("Super Key")],
       );
       this.prefTime("max-height", pos++, 20, 100, 1);
-      this.prefCombo(
-        "banner-pos",
-        pos++,
-        ["11", "12", "13", "21", "22", "23", "31", "32", "33"],
-        [
-          _("Top Left"),
-          _("Top Center"),
-          _("Top Right"),
-          _("Middle Left"),
-          _("Middle Center"),
-          _("Middle Right"),
-          _("Bottom Left"),
-          _("Bottom Center"),
-          _("Bottom Right"),
-        ],
-      );
     }
 
     prefSectionPosition(KEY, pos, options, items) {
@@ -1075,14 +972,174 @@ const PrefsForNotifications = GObject.registerClass(
     }
   },
 );
+
+const PrefsForBanner = GObject.registerClass(
+  class PrefsForBanner extends Adw.PreferencesPage {
+    constructor() {
+      super();
+    }
+
+    displayPrefs() {
+      const positionGroup = new Adw.PreferencesGroup({
+        title: _("Position"),
+        description: _("Configure where notification banners appear on the screen."),
+      });
+
+      const animationGroup = new Adw.PreferencesGroup({
+        title: _("Animation"),
+        description: _("Enable or disable the entrance animation for notification banners."),
+      });
+
+      const optionsGroup = new Adw.PreferencesGroup({
+        title: _("Animation Options"),
+        description: _("Customize the direction, duration, and animation curve."),
+      });
+
+      const previewGroup = new Adw.PreferencesGroup({
+        title: _("Preview"),
+        description: _("Test the appearance of notification banners."),
+      });
+
+      positionGroup.add(this._bannerPosition());
+      animationGroup.add(this._bannerAnimation());
+      optionsGroup.add(this._bannerDirection());
+      optionsGroup.add(this._bannerDuration());
+      optionsGroup.add(this._bannerCurve());
+      previewGroup.add(this._bannerPreview());
+
+      this.add(positionGroup);
+      this.add(animationGroup);
+      this.add(optionsGroup);
+      this.add(previewGroup);
+    }
+
+    _bannerPosition() {
+      const positionValues = ["11", "12", "13", "21", "22", "23", "31", "32", "33"];
+
+      const positionRow = new Adw.ComboRow({
+        title: _("Banner Position"),
+        model: Gtk.StringList.new([
+          _("Top Left"),
+          _("Top Center"),
+          _("Top Right"),
+          _("Middle Left"),
+          _("Middle Center"),
+          _("Middle Right"),
+          _("Bottom Left"),
+          _("Bottom Center"),
+          _("Bottom Right"),
+        ]),
+        selected: Math.max(0, positionValues.indexOf(settings.get_string("banner-pos"))),
+      });
+
+      positionRow.connect("notify::selected", () => {
+        settings.set_string("banner-pos", positionValues[positionRow.selected]);
+        reloadExtension();
+      });
+
+      return positionRow;
+    }
+
+    _bannerAnimation() {
+      const animationSwitch = new Adw.SwitchRow({
+        title: _("Enable Animation"),
+        active: settings.get_boolean("banner-animation"),
+      });
+
+      animationSwitch.connect("notify::active", () => settings.set_boolean("banner-animation", animationSwitch.active));
+
+      return animationSwitch;
+    }
+
+    _bannerDirection() {
+      const directionValues = ["left", "top", "right", "bottom"];
+
+      const directionRow = new Adw.ComboRow({
+        title: _("Direction"),
+        model: Gtk.StringList.new([
+          _("Start on the left"),
+          _("Start from the top"),
+          _("Start on the right"),
+          _("Start from the bottom"),
+        ]),
+        selected: Math.max(0, directionValues.indexOf(settings.get_string("banner-direction"))),
+      });
+
+      directionRow.connect("notify::selected", () =>
+        settings.set_string("banner-direction", directionValues[directionRow.selected]),
+      );
+
+      return directionRow;
+    }
+
+    _bannerDuration() {
+      const durationAdjustment = new Gtk.Adjustment({
+        lower: 150,
+        upper: 1500,
+        step_increment: 50,
+        page_increment: 100,
+        value: settings.get_int("banner-duration"),
+      });
+
+      const durationRow = new Adw.SpinRow({
+        title: _("Duration"),
+        subtitle: _("Animation duration in milliseconds."),
+        adjustment: durationAdjustment,
+        digits: 0,
+      });
+
+      durationRow.connect("notify::value", () => {
+        settings.set_int("banner-duration", durationRow.value);
+      });
+
+      return durationRow;
+    }
+
+    _bannerCurve() {
+      const curveValues = ["ease-out-quad", "ease-out-cubic", "ease-out-back", "ease-out-elastic", "ease-out-bounce"];
+
+      const curveRow = new Adw.ComboRow({
+        title: _("Animation Curve"),
+        model: Gtk.StringList.new([_("Smooth"), _("Smooth Plus"), _("Overshoot"), _("Elastic"), _("Bounce")]),
+        selected: Math.max(0, curveValues.indexOf(settings.get_string("banner-curve"))),
+      });
+
+      curveRow.connect("notify::selected", () => {
+        settings.set_string("banner-curve", curveValues[curveRow.selected]);
+      });
+
+      return curveRow;
+    }
+
+    _bannerPreview() {
+      const previewRow = new Adw.ActionRow({
+        title: _("Show Preview"),
+        subtitle: _("Display a temporary notification banner."),
+      });
+
+      const previewButton = new Gtk.Button({
+        label: _("Show"),
+        valign: Gtk.Align.CENTER,
+      });
+
+      previewButton.connect("clicked", () => {
+        settings.set_int("preview-notification-signal", settings.get_int("preview-notification-signal") + 1);
+      });
+
+      previewRow.add_suffix(previewButton);
+      previewRow.activatable_widget = previewButton;
+
+      return previewRow;
+    }
+  },
+);
+
 export default class Prefs extends ExtensionPreferences {
   fillPreferencesWindow(window) {
     this.initTranslations();
     this._extensionPath = this.path;
 
-    settings = this.getSettings(
-      "org.gnome.shell.extensions.re-notification-center",
-    );
+    settings = this.getSettings("org.gnome.shell.extensions.re-notification-center");
 
     const toolbarView = this._createToolbarView();
 
@@ -1117,6 +1174,12 @@ export default class Prefs extends ExtensionPreferences {
         name: "notifications",
         title: _("Notifications"),
         icon: "preferences-system-notifications-symbolic",
+      },
+      {
+        child: new PrefsForBanner(),
+        name: "banner",
+        title: _("Banner"),
+        icon: "preferences-desktop-display-symbolic",
       },
       {
         child: new PrefsForCalendar(),

@@ -152,6 +152,30 @@
       <description>Notification Banner position</description>
     </key>
 
+    <key name="banner-animation" type="b">
+      <default>false</default>
+      <summary>Enable Banner Animation</summary>
+      <description>Enable animation when notification banners appear</description>
+    </key>
+
+    <key name="banner-direction" type="s">
+      <default>"bottom"</default>
+      <summary>Banner Animation Direction</summary>
+      <description>Direction from which notification banners enter</description>
+    </key>
+
+    <key name="banner-duration" type="i">
+      <default>600</default>
+      <summary>Banner Animation Duration</summary>
+      <description>Duration of the banner animation in milliseconds</description>
+    </key>
+
+    <key name="banner-curve" type="s">
+      <default>"ease-out-quad"</default>
+      <summary>Banner Animation Curve</summary>
+      <description>Easing curve used for the banner animation</description>
+    </key>
+
     <key enum="org.gnome.shell.extensions.re-notification-center.banner-pos" name="indicator-pos">
       <default>'right'</default>
       <summary>Notification Center icon position on panel</summary>
@@ -254,9 +278,7 @@
       <description>Run scripts on new notification</description>
     </key>         
 
-    <!--
-          Extension Variables
-    -->
+    <!--      Extension Variables     -->
 
     <key name="reload-signal" type="b">
       <default>false</default>
@@ -268,7 +290,13 @@
       <default>false</default>
       <summary>Signals the extension to reload Application Profiles</summary>
       <description>Signals the extension to reload Application Profiles</description>
-    </key>    
+    </key>
+
+    <key name="preview-notification-signal" type="i">
+      <default>0</default>
+      <summary>Preview Notification Signal</summary>
+      <description>Signal to display a temporary notification preview</description>
+    </key>
 
   </schema>
   
