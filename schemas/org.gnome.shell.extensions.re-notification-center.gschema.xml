@@ -116,11 +116,27 @@
 
     <key name="indicator-shortcut" type="as">
       <default>
+        <![CDATA[['<Super>n']]]>
+      </default>
+      <summary>Shortcut key combination to show Notification Center</summary>
+      <description>Shortcut key combination to show Notification Center</description>
+    </key>    
+
+    <key name="dnd-toggle-shortcut" type="as">
+      <default>
+        <![CDATA[['<Super>d']]]>
+      </default>
+      <summary>Shortcut key combination to "Do Not Disturb" On/Off</summary>
+      <description>Shortcut key combination to "Do Not Disturb" On/Off</description>
+    </key>
+
+    <key name="notifs-clear-shortcut" type="as">
+      <default>
         <![CDATA[['<Super>c']]]>
       </default>
-      <summary>Shortcut key combiation to show Notification Center</summary>
-      <description>Shortcut key combiation to show Notification Center</description>
-    </key>    
+      <summary>Shortcut key combination to clear all notifications</summary>
+      <description>Shortcut key combination to clear all notifications</description>
+    </key>
 
     <key name="max-height" type="i">
       <default>80</default>

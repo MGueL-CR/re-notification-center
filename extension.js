@@ -561,6 +561,40 @@ const NotificationCenter = GObject.registerClass(
       this.resetIndicator();
     }
 
+    registerKeybindings() {
+      Main.wm.addKeybinding(
+        "indicator-shortcut",
+        this.prefs,
+        Meta.KeyBindingFlags.NONE,
+        Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.POPUP,
+        () => {
+          this.notificationIcon.visible = !(this.mediaIcon.visible || this.eventsIcon.visible);
+          this.visible = true;
+          this.menu.toggle();
+        },
+      );
+
+      Main.wm.addKeybinding(
+        "dnd-toggle-shortcut",
+        this.prefs,
+        Meta.KeyBindingFlags.NONE,
+        Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.POPUP,
+        () => {
+          this.dndToggle();
+        },
+      );
+
+      Main.wm.addKeybinding(
+        "notifs-clear-shortcut",
+        this.prefs,
+        Meta.KeyBindingFlags.NONE,
+        Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.POPUP,
+        () => {
+          this.notificationSection.clear();
+        },
+      );
+    }
+
     remNotif(messageType) {
       switch (messageType) {
         case "media":
@@ -798,18 +832,8 @@ const NotificationCenter = GObject.registerClass(
       Main.panel.statusArea.dateMenu.get_children()[0].remove_actor(Main.panel.statusArea.dateMenu._indicator);
       this.dtActors = Main.panel.statusArea.dateMenu.get_children()[0].get_children();
       Main.panel.statusArea.dateMenu.get_children()[0].remove_actor(this.dtActors[0]);
-      //this.indicatorViewShortcut();
-      Main.wm.addKeybinding(
-        "indicator-shortcut",
-        this.prefs,
-        Meta.KeyBindingFlags.NONE,
-        Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.POPUP,
-        () => {
-          this.notificationIcon.visible = !(this.mediaIcon.visible || this.eventsIcon.visible);
-          this.visible = true;
-          this.menu.toggle();
-        },
-      );
+
+      this.registerKeybindings();
 
       this.dndSig = this.dndpref.connect("changed::show-banners", () => {
         const condition = this.loadDndStatus();
@@ -971,7 +995,10 @@ const NotificationCenter = GObject.registerClass(
         this.originalEventsSectionParent.insert_child_at_index(Main.panel.statusArea.dateMenu._weatherItem, 2);
       }
 
-      Main.wm.removeKeybinding("indicator-shortcut");
+      ["indicator-shortcut", "dnd-toggle-shortcut", "notifs-clear-shortcut"].forEach((keybinding) => {
+        Main.wm.removeKeybinding(keybinding);
+      });
+
       Main.panel.statusArea.dateMenu._date.visible = true;
       Main.panel.statusArea.dateMenu.menu.actor.remove_style_class_name("notification-center-calendar");
       this.menu.actor.remove_style_class_name("notification-center-main");

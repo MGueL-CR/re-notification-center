@@ -909,13 +909,25 @@ const PrefsForNotifications = GObject.registerClass(
         [_("Left"), _("Center"), _("Right"), _("Don't Show")],
       );
       this.prefSwitch("autoclose-menu", pos++);
+      this.prefTime("max-height", pos++, 20, 100, 1);
       this.prefStr(
         "indicator-shortcut",
         pos++,
         ["<Alt>", "<Ctrl>", "<Shift>", "<Super>"],
         [_("Alt Key"), _("Ctrl Key"), _("Shift Key"), _("Super Key")],
       );
-      this.prefTime("max-height", pos++, 20, 100, 1);
+      this.prefStr(
+        "notifs-clear-shortcut",
+        pos++,
+        ["<Alt>", "<Ctrl>", "<Shift>", "<Super>"],
+        [_("Alt Key"), _("Ctrl Key"), _("Shift Key"), _("Super Key")],
+      );
+      this.prefStr(
+        "dnd-toggle-shortcut",
+        pos++,
+        ["<Alt>", "<Ctrl>", "<Shift>", "<Super>"],
+        [_("Alt Key"), _("Ctrl Key"), _("Shift Key"), _("Super Key")],
+      );
     }
 
     prefSectionPosition(KEY, pos, options, items) {
