@@ -31,9 +31,27 @@
   padding-top: 0px;
 }
 
-.notification-center-events-label,
-.notification-center-notification-label {
-  padding: 0px 6px 0 0;
+.notification-center-panel-badge.count {
+  background-color: #e01b24;
+  font-size: 8px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 8px;
+  border: 2px solid #e01b24;
+  width: 10px;
+  height: 10px;
+  margin-top: 2px;
+  margin-right: 0px;
+}
+
+.notification-center-panel-badge {
+  background-color: #e01b24;
+  border-color: transparent;
+  border-radius: 4px;
+  width: 8px;
+  height: 8px;
+  margin-top: 4px;
+  margin-right: 0px;
 }
 
 .notification-center-datemenu-vbox {

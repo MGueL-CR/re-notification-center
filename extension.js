@@ -133,14 +133,32 @@ const NotificationCenter = GObject.registerClass(
         visible: false,
       });
       this.eventsLabel = new St.Label({
-        text: "•",
+        text: "",
         visible: false,
-        style_class: "notification-center-events-label",
+        style_class: "notification-center-panel-badge",
+        x_align: Clutter.ActorAlign.END,
+        y_align: Clutter.ActorAlign.START,
+        x_expand: true,
+        y_expand: true,
       });
       this.notificationLabel = new St.Label({
-        text: "•",
+        text: "",
         visible: false,
-        style_class: "notification-center-notification-label",
+        style_class: "notification-center-panel-badge",
+        x_align: Clutter.ActorAlign.END,
+        y_align: Clutter.ActorAlign.START,
+        x_expand: true,
+        y_expand: true,
+      });
+      this.notificationIndicatorBin = new St.Widget({
+        layout_manager: new Clutter.BinLayout(),
+        x_expand: true,
+        y_expand: true,
+      });
+      this.eventIndicatorBin = new St.Widget({
+        layout_manager: new Clutter.BinLayout(),
+        x_expand: true,
+        y_expand: true,
       });
       this._indicator = new St.BoxLayout({
         style_class: "panel-status-menu-box",
@@ -480,9 +498,11 @@ const NotificationCenter = GObject.registerClass(
       if (this.newNotificationAction == 2) {
         if (nCount > 0) {
           this.notificationLabel.text = nCount.toString();
+          this.notificationLabel.add_style_class_name("count");
         }
         if (eCount > 0) {
           this.eventsLabel.text = eCount.toString();
+          this.eventsLabel.add_style_class_name("count");
         }
       }
     }
@@ -726,11 +746,13 @@ const NotificationCenter = GObject.registerClass(
     }
 
     startNotificationCenter() {
-      this._indicator.add_child(this.eventsIcon);
-      this._indicator.add_child(this.eventsLabel);
       this._indicator.add_child(this.mediaIcon);
-      this._indicator.add_child(this.notificationIcon);
-      this._indicator.add_child(this.notificationLabel);
+      this._indicator.add_child(this.eventIndicatorBin);
+      this._indicator.add_child(this.notificationIndicatorBin);
+      this.eventIndicatorBin.add_child(this.eventsIcon);
+      this.eventIndicatorBin.add_child(this.eventsLabel);
+      this.notificationIndicatorBin.add_child(this.notificationIcon);
+      this.notificationIndicatorBin.add_child(this.notificationLabel);
 
       this.setNotificationIconName();
       this.iconThemeChangeSig = this.textureCache.connect("icon-theme-changed", this.iconThemeChanged.bind(this));
@@ -1003,11 +1025,13 @@ const NotificationCenter = GObject.registerClass(
       Main.panel.statusArea.dateMenu.menu.actor.remove_style_class_name("notification-center-calendar");
       this.menu.actor.remove_style_class_name("notification-center-main");
 
-      this.eventsIcon.destroy();
-      this.eventsLabel.destroy();
-      this.mediaIcon.destroy();
-      this.notificationIcon.destroy();
       this.notificationLabel.destroy();
+      this.notificationIcon.destroy();
+      this.eventsLabel.destroy();
+      this.eventsIcon.destroy();
+      this.notificationIndicatorBin.destroy();
+      this.eventIndicatorBin.destroy();
+      this.mediaIcon.destroy();
       this._indicator.destroy();
 
       this.clearButton.destroy();
