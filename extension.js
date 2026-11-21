@@ -87,16 +87,19 @@ const NotificationCenter = GObject.registerClass(
       this.messageTray = Main.messageTray;
       this.originalShowNotification = this.messageTray._showNotification;
       this.originalUpdateShowingNotification = this.messageTray._updateShowingNotification;
+      this.originalHideNotification = this.messageTray._hideNotification;
 
       this.originalShowNotificationDescriptor = Object.getOwnPropertyDescriptor(this.messageTray, "_showNotification");
       this.originalUpdateShowingNotificationDescriptor = Object.getOwnPropertyDescriptor(
         this.messageTray,
         "_updateShowingNotification",
       );
+      this.originalHideNotificationDescriptor = Object.getOwnPropertyDescriptor(this.messageTray, "_hideNotification");
 
       this.isNewBanner = false;
       this.showNotificationWrapper = null;
       this.updateShowingNotificationWrapper = null;
+      this.hideNotificationWrapper = null;
 
       this.loadPreferences();
       this.bannerAnimationSignals = [];
@@ -301,11 +304,17 @@ const NotificationCenter = GObject.registerClass(
       this.updateShowingNotificationWrapper = function (...args) {
         const result = notificationCenter.originalUpdateShowingNotification.apply(this, args);
 
+        const bannerBin = this._bannerBin;
+
+        if (bannerBin) {
+          bannerBin.translation_x = 0;
+          bannerBin.translation_y = 0;
+        }
+
         if (notificationCenter.isNewBanner && notificationCenter.bannerAnimation) {
           const banner = this._banner;
-          const bannerBin = this._bannerBin;
 
-          if (banner) {
+          if (banner && bannerBin) {
             let signalId;
 
             signalId = banner.connect("notify::allocation", (actor, pspec) => {
@@ -374,6 +383,82 @@ const NotificationCenter = GObject.registerClass(
       this.messageTray._updateShowingNotification = this.updateShowingNotificationWrapper;
     }
 
+    _installHideNotificationWrapper() {
+      const notificationCenter = this;
+
+      this.hideNotificationWrapper = function (...args) {
+        const animate = args[0];
+        const bannerBin = this._bannerBin;
+
+        if (!animate || !notificationCenter.bannerExitAnimation || !bannerBin) {
+          return notificationCenter.originalHideNotification.apply(this, args);
+        }
+
+        const monitorIndex = global.display.get_primary_monitor();
+        const workArea = Main.layoutManager.getWorkAreaForMonitor(monitorIndex);
+
+        const [binX, binY] = bannerBin.get_transformed_position();
+        const [binWidth, binHeight] = bannerBin.get_transformed_size();
+
+        let property;
+        let offset;
+
+        switch (notificationCenter.bannerDirection) {
+          case "left":
+            property = "translation_x";
+            offset = workArea.x - binX;
+            break;
+
+          case "right":
+            property = "translation_x";
+            offset = workArea.x + workArea.width - binWidth - binX;
+            break;
+
+          case "top":
+            property = "translation_y";
+            offset = workArea.y - binY;
+            break;
+
+          case "bottom":
+            property = "translation_y";
+            offset = workArea.y + workArea.height - binHeight - binY;
+            break;
+        }
+
+        if (!property || !Number.isFinite(offset)) {
+          return notificationCenter.originalHideNotification.apply(this, args);
+        }
+
+        const result = notificationCenter.originalHideNotification.apply(this, args);
+
+        bannerBin.remove_transition("y");
+        bannerBin.remove_transition("opacity");
+
+        const exitDuration = 350;
+
+        bannerBin.ease({
+          [property]: offset,
+          duration: exitDuration,
+          mode: Clutter.AnimationMode.EASE_IN_CUBIC,
+          onComplete: () => {
+            this._notificationState = MessageTray.State.HIDDEN;
+            this._hideNotificationCompleted();
+            this._updateState();
+          },
+        });
+
+        bannerBin.ease({
+          opacity: 0,
+          duration: exitDuration,
+          mode: Clutter.AnimationMode.LINEAR,
+        });
+
+        return result;
+      };
+
+      this.messageTray._hideNotification = this.hideNotificationWrapper;
+    }
+
     _getIconName(isEnabled) {
       return isEnabled ? "notifications-disabled-symbolic" : "preferences-system-notifications-symbolic";
     }
@@ -429,6 +514,7 @@ const NotificationCenter = GObject.registerClass(
       this.showLabel = this.prefs.get_boolean("show-label");
       this.changeIcons = this.prefs.get_boolean("change-icons");
       this.bannerAnimation = this.prefs.get_boolean("banner-animation");
+      this.bannerExitAnimation = this.prefs.get_boolean("banner-exit-animation");
       this.bannerDirection = this.prefs.get_string("banner-direction");
       this.bannerDuration = this.prefs.get_int("banner-duration");
       this.bannerCurve = this.prefs.get_string("banner-curve");
@@ -664,6 +750,11 @@ const NotificationCenter = GObject.registerClass(
           wrapper: this.updateShowingNotificationWrapper,
           descriptor: this.originalUpdateShowingNotificationDescriptor,
         },
+        {
+          name: "_hideNotification",
+          wrapper: this.hideNotificationWrapper,
+          descriptor: this.originalHideNotificationDescriptor,
+        },
       ];
 
       for (const { name, wrapper, descriptor } of wrappers) {
@@ -680,6 +771,7 @@ const NotificationCenter = GObject.registerClass(
 
       this.showNotificationWrapper = null;
       this.updateShowingNotificationWrapper = null;
+      this.hideNotificationWrapper = null;
     }
 
     setNotificationIconName() {
@@ -923,12 +1015,19 @@ const NotificationCenter = GObject.registerClass(
         this.originalEventsSectionParent.remove_actor(Main.panel.statusArea.dateMenu._clocksItem);
       }
 
-      for (const key of ["banner-animation", "banner-direction", "banner-duration", "banner-curve"]) {
+      for (const key of [
+        "banner-animation",
+        "banner-exit-animation",
+        "banner-direction",
+        "banner-duration",
+        "banner-curve",
+      ]) {
         this.bannerAnimationSignals.push(this.prefs.connect(`changed::${key}`, () => this.loadPreferences()));
       }
 
       this._installShowNotificationWrapper();
       this._installUpdateShowingNotificationWrapper();
+      this._installHideNotificationWrapper();
     }
 
     undoChanges() {

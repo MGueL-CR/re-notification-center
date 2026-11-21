@@ -1014,6 +1014,7 @@ const PrefsForBanner = GObject.registerClass(
 
       positionGroup.add(this._bannerPosition());
       animationGroup.add(this._bannerAnimation());
+      animationGroup.add(this._bannerExitAnimation());
       optionsGroup.add(this._bannerDirection());
       optionsGroup.add(this._bannerDuration());
       optionsGroup.add(this._bannerCurve());
@@ -1059,6 +1060,19 @@ const PrefsForBanner = GObject.registerClass(
       });
 
       animationSwitch.connect("notify::active", () => settings.set_boolean("banner-animation", animationSwitch.active));
+
+      return animationSwitch;
+    }
+
+    _bannerExitAnimation() {
+      const animationSwitch = new Adw.SwitchRow({
+        title: _("Enable Exit Animation"),
+        active: settings.get_boolean("banner-exit-animation"),
+      });
+
+      animationSwitch.connect("notify::active", () =>
+        settings.set_boolean("banner-exit-animation", animationSwitch.active),
+      );
 
       return animationSwitch;
     }
