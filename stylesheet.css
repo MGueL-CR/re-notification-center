@@ -9,6 +9,8 @@
   background-color: rgba(53, 53, 53, 0.95);
 }
 
+.notification-center-banner {}
+
 .notification-center-message-list {
   padding: 8px 8px 10px 20px;
   spacing: 6px;

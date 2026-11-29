@@ -101,6 +101,10 @@ const NotificationCenter = GObject.registerClass(
       this.updateShowingNotificationWrapper = null;
       this.hideNotificationWrapper = null;
 
+      this.bannerTransparency = false;
+      this.bannerTransparencyLevel = 50;
+      this.bannerTransparencyStates = new Map();
+
       this.loadPreferences();
       this.bannerAnimationSignals = [];
       this.connectedSignals = [];
@@ -254,6 +258,59 @@ const NotificationCenter = GObject.registerClass(
       });
     }
 
+    _applyBannerTransparency(banner) {
+      if (!banner) {
+        return;
+      }
+
+      if (!this.bannerTransparency) {
+        this._restoreBannerTransparency(banner);
+        return;
+      }
+
+      let state = this.bannerTransparencyStates.get(banner);
+
+      if (!state) {
+        const background = banner.get_theme_node().get_background_color();
+
+        state = {
+          originalStyle: banner.get_style(),
+          hadStyleClass: banner.has_style_class_name("notification-center-banner"),
+          red: background.red,
+          green: background.green,
+          blue: background.blue,
+          hovered: false,
+          enterSignal: null,
+          leaveSignal: null,
+          destroySignal: null,
+        };
+
+        this.bannerTransparencyStates.set(banner, state);
+
+        banner.add_style_class_name("notification-center-banner");
+
+        state.enterSignal = banner.connect("enter-event", () => {
+          state.hovered = true;
+          this._updateBannerTransparency(banner);
+
+          return Clutter.EVENT_PROPAGATE;
+        });
+
+        state.leaveSignal = banner.connect("leave-event", () => {
+          state.hovered = false;
+          this._updateBannerTransparency(banner);
+
+          return Clutter.EVENT_PROPAGATE;
+        });
+
+        state.destroySignal = banner.connect("destroy", () => {
+          this._forgetBannerTransparency(banner);
+        });
+      }
+
+      this._updateBannerTransparency(banner);
+    }
+
     blinkIcon(blinkTimes, interval, opacity) {
       this.manageAutohide();
       if (blinkTimes > 0) {
@@ -281,6 +338,19 @@ const NotificationCenter = GObject.registerClass(
       this.dndpref.set_boolean("show-banners", !this.dndpref.get_boolean("show-banners"));
     }
 
+    _forgetBannerTransparency(banner) {
+      const state = this.bannerTransparencyStates.get(banner);
+
+      if (!state) {
+        return;
+      }
+
+      banner.disconnect(state.enterSignal);
+      banner.disconnect(state.leaveSignal);
+
+      this.bannerTransparencyStates.delete(banner);
+    }
+
     _installShowNotificationWrapper() {
       const notificationCenter = this;
 
@@ -289,7 +359,11 @@ const NotificationCenter = GObject.registerClass(
         notificationCenter.isNewBanner = true;
 
         try {
-          return notificationCenter.originalShowNotification.apply(this, args);
+          const result = notificationCenter.originalShowNotification.apply(this, args);
+
+          notificationCenter._applyBannerTransparency(this._banner);
+
+          return result;
         } finally {
           notificationCenter.isNewBanner = previousState;
         }
@@ -518,6 +592,8 @@ const NotificationCenter = GObject.registerClass(
       this.bannerDirection = this.prefs.get_string("banner-direction");
       this.bannerDuration = this.prefs.get_int("banner-duration");
       this.bannerCurve = this.prefs.get_string("banner-curve");
+      this.bannerTransparency = this.prefs.get_boolean("banner-transparency");
+      this.bannerTransparencyLevel = this.prefs.get_int("banner-transparency-level");
     }
 
     manageAutohide() {
@@ -738,6 +814,12 @@ const NotificationCenter = GObject.registerClass(
       }
     }
 
+    _restoreAllBannerTransparency() {
+      for (const banner of this.bannerTransparencyStates.keys()) {
+        this._restoreBannerTransparency(banner);
+      }
+    }
+
     _restoreBannerAnimationWrappers() {
       const wrappers = [
         {
@@ -772,6 +854,26 @@ const NotificationCenter = GObject.registerClass(
       this.showNotificationWrapper = null;
       this.updateShowingNotificationWrapper = null;
       this.hideNotificationWrapper = null;
+    }
+
+    _restoreBannerTransparency(banner) {
+      const state = this.bannerTransparencyStates.get(banner);
+
+      if (!state) {
+        return;
+      }
+
+      banner.set_style(state.originalStyle);
+
+      if (!state.hadStyleClass) {
+        banner.remove_style_class_name("notification-center-banner");
+      }
+
+      banner.disconnect(state.enterSignal);
+      banner.disconnect(state.leaveSignal);
+      banner.disconnect(state.destroySignal);
+
+      this.bannerTransparencyStates.delete(banner);
     }
 
     setNotificationIconName() {
@@ -1015,19 +1117,46 @@ const NotificationCenter = GObject.registerClass(
         this.originalEventsSectionParent.remove_actor(Main.panel.statusArea.dateMenu._clocksItem);
       }
 
-      for (const key of [
+      [
         "banner-animation",
         "banner-exit-animation",
         "banner-direction",
         "banner-duration",
         "banner-curve",
-      ]) {
-        this.bannerAnimationSignals.push(this.prefs.connect(`changed::${key}`, () => this.loadPreferences()));
-      }
+        "banner-transparency",
+        "banner-transparency-level",
+      ].forEach((key) => {
+        this.bannerAnimationSignals.push(
+          this.prefs.connect(`changed::${key}`, () => {
+            this.loadPreferences();
+            this._updateAllBannerTransparency();
+          }),
+        );
+      });
 
       this._installShowNotificationWrapper();
       this._installUpdateShowingNotificationWrapper();
       this._installHideNotificationWrapper();
+    }
+
+    _updateAllBannerTransparency() {
+      for (const banner of this.bannerTransparencyStates.keys()) {
+        this._applyBannerTransparency(banner);
+      }
+    }
+
+    _updateBannerTransparency(banner) {
+      const state = this.bannerTransparencyStates.get(banner);
+
+      if (!state) {
+        return;
+      }
+
+      const alpha = state.hovered ? 0.9 : 1 - this.bannerTransparencyLevel / 100;
+
+      const backgroundStyle = `background-color: rgba(${state.red}, ${state.green}, ${state.blue}, ${alpha});`;
+
+      banner.set_style([state.originalStyle, backgroundStyle].filter(Boolean).join(" "));
     }
 
     undoChanges() {
@@ -1036,6 +1165,7 @@ const NotificationCenter = GObject.registerClass(
       }
 
       this.bannerAnimationSignals = [];
+      this._restoreAllBannerTransparency();
       this._restoreBannerAnimationWrappers();
       this._destroyPreviewNotification();
 

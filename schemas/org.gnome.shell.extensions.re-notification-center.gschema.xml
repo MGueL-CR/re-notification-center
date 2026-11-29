@@ -198,6 +198,19 @@
       <description>Easing curve used for the banner animation</description>
     </key>
 
+    <key name="banner-transparency" type="b">
+      <default>false</default>
+      <summary>Enable banner transparency</summary>
+      <description>Enable transparency for notification banners.</description>
+    </key>
+
+    <key name="banner-transparency-level" type="i">
+      <default>15</default>
+      <range min="0" max="100"/>
+      <summary>Banner transparency level</summary>
+      <description>Transparency level of notification banners.</description>
+    </key>
+
     <key enum="org.gnome.shell.extensions.re-notification-center.banner-pos" name="indicator-pos">
       <default>'right'</default>
       <summary>Notification Center icon position on panel</summary>

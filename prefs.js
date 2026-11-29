@@ -1517,6 +1517,8 @@ const PrefsForBanner = GObject.registerClass(
     _displayPrefs() {
       const settingsGroup = this.createSettingsGroup();
       this.bannerPosition(settingsGroup);
+      this.bannerTransparency(settingsGroup);
+      this.bannerTransparencyLevel(settingsGroup);
 
       const animationGroup = this.createAnimationsGroup();
       this.bannerAnimation(animationGroup);
@@ -1591,6 +1593,42 @@ const PrefsForBanner = GObject.registerClass(
       });
 
       group.add(positionRow);
+    }
+
+    bannerTransparency(group) {
+      const data = {
+        title: _("Banner Transparency"),
+        subtitle: _("Enable transparency for notification banners."),
+        key: "banner-transparency",
+      };
+
+      const transparencySwitch = this._utils.createSwitchRow(data);
+
+      transparencySwitch.connect("notify::active", () =>
+        this._settings.set_boolean(data.key, transparencySwitch.active),
+      );
+
+      group.add(transparencySwitch);
+    }
+
+    bannerTransparencyLevel(group) {
+      const data = {
+        title: _("Transparency Level"),
+        subtitle: _("Slide right to increase transparency."),
+        key: "banner-transparency-level",
+      };
+
+      const values = {
+        lower: 0,
+        upper: 100,
+        step_increment: 1,
+        page_increment: 10,
+        value: this._settings.get_int(data.key),
+      };
+
+      const scaleRow = this._utils.createScaleRow(data, values);
+
+      group.add(scaleRow);
     }
 
     bannerAnimation(group) {

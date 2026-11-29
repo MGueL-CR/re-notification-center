@@ -79,6 +79,50 @@ export class Utils {
     return spinRow;
   }
 
+  createScaleRow(data, params) {
+    const scaleRow = this.createExpanderRow(data);
+
+    const adjustment = new Gtk.Adjustment(params);
+
+    const scale = new Gtk.Scale({
+      orientation: Gtk.Orientation.HORIZONTAL,
+      adjustment,
+      digits: 0,
+      draw_value: true,
+      hexpand: true,
+      vexpand: true,
+      width_request: 500,
+      valign: Gtk.Align.CENTER,
+      halign: Gtk.Align.CENTER,
+    });
+
+    scale.connect("value-changed", () => {
+      this._settings.set_int(data.key, Math.round(scale.get_value()));
+    });
+
+    for (let i = 10; i < 100; i += 10) {
+      if (i !== 50) {
+        scale.add_mark(i, Gtk.PositionType.BOTTOM, null);
+      } else {
+        scale.add_mark(i, Gtk.PositionType.BOTTOM, "50");
+      }
+    }
+
+    [
+      { index: 0, label: "Min" },
+      { index: 15, label: "15" },
+      { index: 25, label: "25" },
+      { index: 75, label: "75" },
+      { index: 100, label: "Max" },
+    ].forEach((mark) => {
+      scale.add_mark(mark.index, Gtk.PositionType.BOTTOM, mark.label);
+    });
+
+    scaleRow.add_suffix(scale);
+
+    return scaleRow;
+  }
+
   createButtonWithContent(lblLabel) {
     const content = new Adw.ButtonContent({
       icon_name: "document-open-symbolic",
