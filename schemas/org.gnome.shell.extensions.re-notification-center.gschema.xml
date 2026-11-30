@@ -48,6 +48,18 @@
   
   <schema id="org.gnome.shell.extensions.re-notification-center" path="/org/gnome/shell/extensions/re-notification-center/">
 
+    <key name="main-menu-transparency" type="b">
+      <default>true</default>
+      <summary>Main menu semitransparency</summary>
+      <description>Enable semitransparency for the Notification Center panel.</description>
+    </key>
+
+    <key name="calendar-transparency" type="b">
+      <default>true</default>
+      <summary>Calendar semitransparency</summary>
+      <description>Enable semitransparency for the Calendar menu.</description>
+    </key>
+
     <key name="show-media" type="i">
       <default>1</default>
       <summary>Show Media Section on Notification Center</summary>

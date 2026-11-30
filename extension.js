@@ -210,9 +210,6 @@ const NotificationCenter = GObject.registerClass(
       });
       Main.panel.statusArea.dateMenu.menu.box.style =
         "max-height: " + 0.01 * this.prefs.get_int("max-height") * Main.layoutManager.monitors[0].height + "px;";
-
-      Main.panel.statusArea.dateMenu.menu.actor.add_style_class_name("notification-center-calendar");
-      this.menu.actor.add_style_class_name("notification-center-main");
       this.add_style_class_name("notification-center-panel-button");
       this.notificationIcon.set_pivot_point(0.5, 0);
     }
@@ -264,6 +261,16 @@ const NotificationCenter = GObject.registerClass(
         rotation_angle_z: angle,
         onComplete: () => this.animateOnNewNotification(--times, op - 1, -angle),
       });
+    }
+
+    _applyTransparencyPanels() {
+      if (this.CalendarMenuTransparency) {
+        Main.panel.statusArea.dateMenu.menu.actor.add_style_class_name("notification-center-calendar");
+      }
+
+      if (this.MainMenuTransparency) {
+        this.menu.actor.add_style_class_name("notification-center-main");
+      }
     }
 
     _applyBannerTransparency(banner) {
@@ -602,6 +609,8 @@ const NotificationCenter = GObject.registerClass(
       this.bannerCurve = this.prefs.get_string("banner-curve");
       this.bannerTransparency = this.prefs.get_boolean("banner-transparency");
       this.bannerTransparencyLevel = this.prefs.get_int("banner-transparency-level");
+      this.CalendarMenuTransparency = this.prefs.get_boolean("calendar-transparency");
+      this.MainMenuTransparency = this.prefs.get_boolean("main-menu-transparency");
     }
 
     manageAutohide() {
@@ -822,6 +831,15 @@ const NotificationCenter = GObject.registerClass(
       }
     }
 
+    _removeTransparencyPanels() {
+      if (this.CalendarMenuTransparency) {
+        Main.panel.statusArea.dateMenu.menu.actor.remove_style_class_name("notification-center-calendar");
+      }
+      if (this.MainMenuTransparency) {
+        this.menu.actor.remove_style_class_name("notification-center-main");
+      }
+    }
+
     _restoreAllBannerTransparency() {
       for (const banner of this.bannerTransparencyStates.keys()) {
         this._restoreBannerTransparency(banner);
@@ -967,6 +985,7 @@ const NotificationCenter = GObject.registerClass(
         this.prefs.get_string("indicator-pos"),
       );
 
+      this._applyTransparencyPanels();
       this.eventsSection.allowed = true; // Compatibility with this._messageList
       if (this.eventsSectionPosition == 2) {
         // Shows Events Section beside Calendar
@@ -1260,9 +1279,8 @@ const NotificationCenter = GObject.registerClass(
         Main.wm.removeKeybinding(keybinding);
       });
 
+      this._removeTransparencyPanels();
       Main.panel.statusArea.dateMenu._date.visible = true;
-      Main.panel.statusArea.dateMenu.menu.actor.remove_style_class_name("notification-center-calendar");
-      this.menu.actor.remove_style_class_name("notification-center-main");
 
       this.notificationLabel.destroy();
       this.notificationIcon.destroy();

@@ -811,6 +811,7 @@ const PrefsForCalendar = GObject.registerClass(
       this.changePositionCalendarOption(settingsGroup);
       this.showAlwaysEventsListOption(settingsGroup);
       this.showSpacesOption(settingsGroup);
+      this.applyCalendarTransparency(settingsGroup);
 
       this.add(settingsGroup);
       this.add(sectionsGroup);
@@ -932,6 +933,23 @@ const PrefsForCalendar = GObject.registerClass(
       this._triggerEvent(switchRow, data);
 
       group.add(switchRow);
+    }
+
+    applyCalendarTransparency(group) {
+      const data = {
+        title: _("Calendar semitransparency"),
+        subtitle: _("Enable semitransparency for the Calendar menu."),
+        key: "calendar-transparency",
+      };
+
+      const transparencySwitch = this._utils.createSwitchRow(data);
+
+      transparencySwitch.connect("notify::active", () => {
+        this._settings.set_boolean(data.key, transparencySwitch.active);
+        reloadExtension();
+      });
+
+      group.add(transparencySwitch);
     }
   },
 );
@@ -1224,6 +1242,7 @@ const PrefsForNotifications = GObject.registerClass(
       this.showClearButtomOption(settingsGroup);
       this.showAutoCloseOption(settingsGroup);
       this.showMaxHeightOption(settingsGroup);
+      this.applyMainMenuTransparency(settingsGroup);
 
       const shortcutsGroup = this._createShortcutGroup();
       this.showTogglePanelHotkey(shortcutsGroup);
@@ -1386,6 +1405,23 @@ const PrefsForNotifications = GObject.registerClass(
       });
 
       group.add(spinRow);
+    }
+
+    applyMainMenuTransparency(group) {
+      const data = {
+        title: _("Main menu transparency"),
+        subtitle: _("Enable transparency for the Notification Center panel."),
+        key: "main-menu-transparency",
+      };
+
+      const transparencySwitch = this._utils.createSwitchRow(data);
+
+      transparencySwitch.connect("notify::active", () => {
+        this._settings.set_boolean(data.key, transparencySwitch.active);
+        reloadExtension();
+      });
+
+      group.add(transparencySwitch);
     }
 
     _createShortcutGroup() {
