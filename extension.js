@@ -183,9 +183,17 @@ const NotificationCenter = GObject.registerClass(
       this.dndItem = new PopupMenu.PopupSwitchMenuItem(this._messageList._dndButton.label_actor.text, true, {});
       this.noNotificationLabel = new St.Label({
         text: _("No Notifications"),
-        x_align: 2,
-        y_align: 3,
-        style: "margin-top: 96px",
+        x_align: Clutter.ActorAlign.CENTER,
+      });
+      this.noNotificationsIcon = new St.Icon({
+        icon_name: "no-notifications-symbolic",
+      });
+      this.noNotificationsPlaceholder = new St.BoxLayout({
+        vertical: true,
+        x_expand: true,
+        y_expand: true,
+        x_align: Clutter.ActorAlign.CENTER,
+        y_align: Clutter.ActorAlign.CENTER,
       });
 
       let scaleFactor = St.ThemeContext.get_for_stage(global.stage).scale_factor;
@@ -613,12 +621,12 @@ const NotificationCenter = GObject.registerClass(
         }
         this.visible = false;
       } else {
-        this.noNotificationLabel.visible = !(
+        this.noNotificationsPlaceholder.visible = !(
           (this.mediaSection._shouldShow() && this.mediaSectionToBeShown) ||
           (this.notificationSection._list.get_children().length && this.notificationSectionToBeShown) ||
           ((this.shouldShowEventsSection() || this.showEventsSectionIfEmpty) && this.eventsSectionToBeShown)
         );
-        this.box.style_class = this.noNotificationLabel.visible
+        this.box.style_class = this.noNotificationsPlaceholder.visible
           ? "notification-center-message-list-empty"
           : "notification-center-message-list";
       }
@@ -1008,7 +1016,9 @@ const NotificationCenter = GObject.registerClass(
       //this.arrangeItems();
       this.scrollView._delegate = this;
       this.scrollView.add_actor(this.box);
-      this.box.add_child(this.noNotificationLabel);
+      this.noNotificationsPlaceholder.add_child(this.noNotificationsIcon);
+      this.noNotificationsPlaceholder.add_child(this.noNotificationLabel);
+      this.box.add_child(this.noNotificationsPlaceholder);
       this.menu.box.add_child(this.scrollView);
       //this.addClearButton()
       let clearButtonPos = this.prefs.get_enum("clear-button-alignment");

@@ -19,9 +19,13 @@
 .notification-center-message-list-empty {
   padding: 8px 8px 0 20px;
   min-height: 128px;
-  margin-bottom: 20px;
-  background-image: url("resource:///org/gnome/shell/theme/no-notifications.svg");
-  background-size: 48px;
+  font-weight: bolder;
+}
+
+.notification-center-message-list-empty StIcon {
+  icon-size: 48px;
+  margin-bottom: 12px;
+  -st-icon-style: symbolic;
 }
 
 .notification-center-clear-button {
