@@ -1409,8 +1409,8 @@ const PrefsForNotifications = GObject.registerClass(
 
     applyMainMenuTransparency(group) {
       const data = {
-        title: _("Main menu transparency"),
-        subtitle: _("Enable transparency for the Notification Center panel."),
+        title: _("Main menu semitransparency"),
+        subtitle: _("Enable semitransparency for the Notification Center panel."),
         key: "main-menu-transparency",
       };
 
@@ -1652,6 +1652,8 @@ const PrefsForBanner = GObject.registerClass(
         title: _("Transparency Level"),
         subtitle: _("Slide right to increase transparency."),
         key: "banner-transparency-level",
+        switch: false,
+        expanded: false,
       };
 
       const values = {

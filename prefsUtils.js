@@ -118,7 +118,7 @@ export class Utils {
       scale.add_mark(mark.index, Gtk.PositionType.BOTTOM, mark.label);
     });
 
-    scaleRow.add_suffix(scale);
+    scaleRow.add_row(scale);
 
     return scaleRow;
   }
