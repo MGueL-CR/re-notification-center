@@ -1,0 +1,5 @@
+# Generated package
+/dist/
+
+# Local packaging script
+/extras/PACKAGE.sh
