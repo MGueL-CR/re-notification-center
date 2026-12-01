@@ -1,97 +1,99 @@
 #!/bin/bash
 
-#Version 5
-#=========
+set -e
 
-shopt -s extglob
+# Extension information
+uuid="re-notification-center@mguel-cr"
+gettextDomain="re-notification-center"
+schemaFile="org.gnome.shell.extensions.re-notification-center.gschema.xml"
 
-# Default Installation Directory
-installDir=~/.local/share/gnome-shell/extensions
-cd ..
+# Resolve extension repository
+scriptDir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
-# Extension Name and directory
-extensionName=re-notification-center
-extensionDir=$extensionName@mguel-cr
-
-echo ""
-
-if [ ! -z $1 ]
-then
-  installDir=$1
-fi
-
-if [ ! -d $installDir ]
-then
-  if [ -z $2 ]
-  then
-    echo $installDir"     directory does not exist."
-    echo "Would you like to create the directory  (y/n) ? "
-    read response
-  else
-    response=$2
-  fi
-  
-  if [ $response == "y" ]
-  then
-    mkdir -p $installDir
-    if [ $? -eq 0 ]
-    then
-      echo " Directory Created "
-    else
-      echo " Error ! "
-      exit
-    fi
-  else
-    echo "Exiting ... ! "
-    exit
-  fi
-fi
-
-echo "Installing Extension "$extensionDir
-echo "Installation Path "$installDir
-echo ""
-echo -ne "Removing any Older Version ...   "
-rm -rf $installDir"/"$extensionDir
-echo "Done"
-
-echo -ne "Copying New Version ...          "
-mkdir $installDir"/"$extensionDir
-
-cp -rf !(extras) $installDir/$extensionDir
-cp -rf schemas $installDir"/"$extensionDir
-cp -rf locale $installDir"/"$extensionDir
-echo "Done"
-
-cd $installDir"/"$extensionDir
-echo -ne "Compiling Schemas ...            "
-glib-compile-schemas schemas
-echo "Done"
-
-echo -ne "Creating Translations ...        "
-cd locale
-
-status="Done"
-
-for poFile in */
-  do
-    mkdir ${poFile}/LC_MESSAGES
-    msgfmt ${poFile}/$extensionName".po" -o ${poFile}/LC_MESSAGES/$extensionName".mo"   
-    if [ $? != 0 ]; then
-      status="Error"
-      break
-    fi
-  done
-
-if [ "$status" == "Done" ]; then
-  echo -e $status 
-  echo "" 
-  echo "All Done !"
+if [ -f "$scriptDir/metadata.json" ]; then
+    rootDir="$scriptDir"
+elif [ -f "$scriptDir/../metadata.json" ]; then
+    rootDir="$(cd -- "$scriptDir/.." && pwd)"
+elif [ -f "$scriptDir/$uuid/metadata.json" ]; then
+    rootDir="$scriptDir"
 else
-  echo ""
-  echo "Extension Installed, Translations not done."
-fi 
+    echo "Error: Could not locate repository root."
+    exit 1
+fi
 
-echo ""
-echo "Restart GNOME Shell ( Alt + F2 , Press r , Press Enter )."
-echo "Enable this extension using GNOME Tweak Tool."
-echo ""
+# Resolve extension source directory
+if [ -f "$rootDir/extension.js" ]; then
+    sourceDir="$rootDir"
+elif [ -f "$rootDir/$uuid/extension.js" ]; then
+    sourceDir="$rootDir/$uuid"
+else
+    echo "Error: Could not locate extension source directory."
+    exit 1
+fi
+
+# Temporary directory
+tmpDir="$(mktemp -d)"
+trap 'rm -rf "$tmpDir"' EXIT
+
+# Prepare translation files
+poDir="$tmpDir/po"
+mkdir -p "$poDir"
+
+translationCount=0
+
+for poFile in "$rootDir"/locale/*/"$gettextDomain.po"; do
+    [ -f "$poFile" ] || continue
+
+    language="$(basename "$(dirname "$poFile")")"
+    cp "$poFile" "$poDir/$language.po"
+    ((translationCount += 1))
+done
+
+if [ "$translationCount" -eq 0 ]; then
+    echo "Warning: No translation files found."
+    exit 1
+fi
+
+# Build pack arguments
+packArgs=(
+    "--podir=$poDir"
+    "--gettext-domain=$gettextDomain"
+    "--out-dir=$tmpDir"
+    "--force"
+)
+
+# Include auxiliary source files when available
+for file in prefsGtk3.js prefsGtk4.js prefsUtils.js; do
+    if [ -f "$sourceDir/$file" ]; then
+        packArgs+=("--extra-source=$sourceDir/$file")
+    fi
+done
+
+# Include required extension resources
+for file in LICENSE eicon.png; do
+    if [ -f "$sourceDir/$file" ]; then
+        packArgs+=("--extra-source=$sourceDir/$file")
+    else
+        echo "Error: Required file not found: $file"
+        exit 1
+    fi
+done
+
+# Include extension schema
+if [ -f "$sourceDir/schemas/$schemaFile" ]; then
+    :
+elif [ -f "$rootDir/schemas/$schemaFile" ]; then
+    packArgs+=("--schema=$rootDir/schemas/$schemaFile")
+else
+    echo "Error: Required schema not found: $schemaFile"
+    exit 1
+fi
+
+# Pack and install extension
+echo "Packing $uuid..."
+gnome-extensions pack "${packArgs[@]}" "$sourceDir"
+
+echo "Installing $uuid..."
+gnome-extensions install "$tmpDir/$uuid.shell-extension.zip" --force
+
+echo "Installation completed."
