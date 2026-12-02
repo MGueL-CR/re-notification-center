@@ -50,279 +50,279 @@
 
     <key name="main-menu-transparency" type="b">
       <default>true</default>
-      <summary>Main menu semitransparency</summary>
+      <summary>Semitransparency</summary>
       <description>Enable semitransparency for the Notification Center panel.</description>
     </key>
 
     <key name="calendar-transparency" type="b">
       <default>true</default>
-      <summary>Calendar semitransparency</summary>
+      <summary>Semitransparency</summary>
       <description>Enable semitransparency for the Calendar menu.</description>
     </key>
 
     <key name="show-media" type="i">
       <default>1</default>
-      <summary>Show Media Section on Notification Center</summary>
-      <description>Show Media Section on Notification Center</description>
+      <summary> Media Controls</summary>
+      <description>Select the position for show on Notification Center.</description>
     </key>
 
     <key name="show-notification" type="i">
       <default>2</default>
-      <summary>Show Notifications list on Notification Center</summary>
-      <description>Show Notifications list on Notification Center</description>
+      <summary>Notifications List</summary>
+      <description>Select the position for show on Notification Center.</description>
     </key>
 
     <key name="show-events" type="i">
       <default>3</default>
-      <summary>Show Events list on Notification Center</summary>
-      <description>Show Events list on Notification Center</description>
+      <summary>Events List</summary>
+      <description>Select the position for show on Notification Center.</description>
     </key>
 
     <key enum="org.gnome.shell.extensions.re-notification-center.events-position" name="events-position">
       <default>'below'</default>
-      <summary>Also, Show Events List</summary>
-      <description>Also, show Events List</description>
+      <summary>Calendar Events</summary>
+      <description>Select a position for the Calendar's list of events.</description>
     </key>    
 
     <key name="autohide-space-beside-calendar" type="b">
       <default>false</default>
-      <summary>Hide space beside Calendar if empty</summary>
-      <description>Hide space beside Calendar if empty</description>
+      <summary>Side Panel</summary>
+      <description>Hide panel beside Calendar if empty.</description>
     </key>
 
     <key name="calendar-on-left" type="b">
       <default>false</default>
-      <summary>Show Calendar on Left</summary>
-      <description>Show Calendar on Left</description>
+      <summary>Position</summary>
+      <description>Show Calendar on the left.</description>
     </key>    
 
     <key name="show-events-section-if-empty" type="b">
       <default>true</default>
-      <summary>Hide Events List If Empty</summary>
-      <description>Hide Events List If Empty</description>
+      <summary>Events List</summary>
+      <description>Show events only if there are any.</description>
     </key>    
           
     <key name="sections-order" type="as">
       <default>['media','notification','events']</default>
-      <summary>Order of sections in Notification Center</summary>
-      <description>Order of sections in Notification Center</description>
+      <summary>Sections Order</summary>
+      <description>Order of sections in Notification Center.</description>
     </key>        
 
     <key enum="org.gnome.shell.extensions.re-notification-center.dnd-position" name="dnd-position">
       <default>'bottom'</default>
-      <summary>Do Not Disturb menu position</summary>
-      <description>Do Not Disturb menu position</description>
+      <summary>Do Not Disturb Toggle</summary>
+      <description>Select the position for show on Notification Center.</description>
     </key>
 
     <key enum="org.gnome.shell.extensions.re-notification-center.clear-button-alignment" name="clear-button-alignment">
       <default>'right'</default>
-      <summary>Clear All Button position</summary>
-      <description>Clear All Button position</description>
+      <summary>Clear All Button</summary>
+      <description>Select the alignment to display in the Notification Center.</description>
     </key>
 
     <key name="autoclose-menu" type="b">
       <default>false</default>
-      <summary>Close Notification Center when focus is switched</summary>
-      <description>Close Notification Center when focus is switched</description>
+      <summary>Autoclose</summary>
+      <description>Close Notification Center when focus is switched.</description>
     </key>
 
     <key name="indicator-shortcut" type="as">
       <default>
         <![CDATA[['<Super>n']]]>
       </default>
-      <summary>Shortcut key combination to show Notification Center</summary>
-      <description>Shortcut key combination to show Notification Center</description>
+      <summary>Show/Hide Panel</summary>
+      <description>Shortcut key to display the Notification Center panel.</description>
     </key>    
 
     <key name="dnd-toggle-shortcut" type="as">
       <default>
         <![CDATA[['<Super>d']]]>
       </default>
-      <summary>Shortcut key combination to "Do Not Disturb" On/Off</summary>
-      <description>Shortcut key combination to "Do Not Disturb" On/Off</description>
+      <summary>Turn On/Off Do Not Disturb</summary>
+      <description>Shortcut key to turn "Do Not Disturb" On/Off.</description>
     </key>
 
     <key name="notifs-clear-shortcut" type="as">
       <default>
         <![CDATA[['<Super>c']]]>
       </default>
-      <summary>Shortcut key combination to clear all notifications</summary>
-      <description>Shortcut key combination to clear all notifications</description>
+      <summary>Clear All Notifications</summary>
+      <description>Shortcut key to clear all notifications from the Notification Center.</description>
     </key>
 
     <key name="max-height" type="i">
       <default>80</default>
-      <summary>Maximum height of Notification Center ( in % )</summary>
-      <description>Maximum height of Notification Center ( in % )</description>
+      <summary>Maximum Height</summary>
+      <description>Select the maximum height (in %) of Notification Center.</description>
     </key>
 
     <key name="hide-clock-section" type="b">
       <default>false</default>
-      <summary>Hide Clock Section</summary>
-      <description>Hide Clock Section</description>
+      <summary>Clock Section</summary>
+      <description>Hide the world clock section in the calendar.</description>
     </key>    
 
     <key name="hide-weather-section" type="b">
       <default>false</default>
-      <summary>Hide Weather Section</summary>
-      <description>Hide Weather Section</description>
+      <summary>Weather Section</summary>
+      <description>Hide the Weather section in the calendar.</description>
     </key>   
 
     <key name="hide-date-section" type="b">
       <default>false</default>
-      <summary>Hide Date Section</summary>
-      <description>Hide Date Section</description>
+      <summary>Date Section</summary>
+      <description>Hide the Date section in the calendar.</description>
     </key>  
 
     <key name="banner-pos" type="s">
       <default>"13"</default>
-      <summary>Notification Banner position</summary>
-      <description>Notification Banner position</description>
+      <summary>Position</summary>
+      <description>Select where notification banners appear on the screen.</description>
     </key>
 
     <key name="banner-animation" type="b">
       <default>false</default>
-      <summary>Enable Banner Animation</summary>
-      <description>Enable animation when notification banners appear</description>
+      <summary>Entrance Animation</summary>
+      <description>Enable visual effects when new notifications arrive.</description>
     </key>
 
     <key name="banner-exit-animation" type="b">
       <default>false</default>
-      <summary>Enable Banner Exit Animation</summary>
-      <description>Enable animation when notification banners disappear</description>
+      <summary>Exit Animation</summary>
+      <description>Enable visual effects when hiding or dismissing notifications.</description>
     </key>
 
     <key name="banner-direction" type="s">
       <default>"bottom"</default>
-      <summary>Banner Animation Direction</summary>
-      <description>Direction from which notification banners enter</description>
+      <summary>Direction</summary>
+      <description>Where notification banners should start moving on the screen.</description>
     </key>
 
     <key name="banner-duration" type="i">
       <default>600</default>
-      <summary>Banner Animation Duration</summary>
-      <description>Duration of the banner animation in milliseconds</description>
+      <summary>Duration</summary>
+      <description>Duration of the banner animation in milliseconds.</description>
     </key>
 
     <key name="banner-curve" type="s">
       <default>"ease-out-quad"</default>
-      <summary>Banner Animation Curve</summary>
-      <description>Easing curve used for the banner animation</description>
+      <summary>Style</summary>
+      <description>Select the animation style for the incoming notification.</description>
     </key>
 
     <key name="banner-transparency" type="b">
       <default>false</default>
-      <summary>Enable banner transparency</summary>
+      <summary>Transparency</summary>
       <description>Enable transparency for notification banners.</description>
     </key>
 
     <key name="banner-transparency-level" type="i">
       <default>15</default>
       <range min="0" max="100"/>
-      <summary>Banner transparency level</summary>
-      <description>Transparency level of notification banners.</description>
+      <summary>Transparency Level</summary>
+      <description>Swipe right to increase the transparency of the notification banners.</description>
     </key>
 
     <key enum="org.gnome.shell.extensions.re-notification-center.banner-pos" name="indicator-pos">
       <default>'right'</default>
-      <summary>Notification Center icon position on panel</summary>
-      <description>Notifications Center icon position</description>
+      <summary>Indicator Position</summary>
+      <description>Notification Center indicator position on top panel.</description>
     </key>
 
     <key name="indicator-index" type="i">
       <default>2</default>
-      <summary>Position of notification icon in panel box</summary>
-      <description>Position of notification icon in panel box</description>
+      <summary>Icon Index</summary>
+      <description>Location of the notification icon within the panel.</description>
     </key>
 
     <key name="individual-icons" type="b">
       <default>false</default>
-      <summary>Show individual icons for each section on panel</summary>
-      <description>Show individual icons for each section on panel</description>
+      <summary>Individual Icons</summary>
+      <description>Show individual icons for each section on panel.</description>
     </key>
 
     <key name="change-icons" type="b">
       <default>false</default>
-      <summary>Change icons depending if there is notification or not</summary>
-      <description>Change icons depending if there is notification or not</description>
+      <summary>Dynamic Icons</summary>
+      <description>Change icons depending if there is notification or not.</description>
     </key>    
         
     <key name="autohide" type="i">
       <default>1</default>
-      <summary>AutoHide notification indicator on panel</summary>
-      <description>AutoHide notification indicator on panel</description>
+      <summary>Autohide Icons</summary>
+      <description>Autohide notification indicator on panel.</description>
     </key>
 
     <key enum="org.gnome.shell.extensions.re-notification-center.new-notification" name="new-notification">
       <default>'dot'</default>
-      <summary>When new notification arrives</summary>
-      <description>When new notification arrives</description>
+      <summary>Badge Style</summary>
+      <description>When new notification arrives.</description>
     </key>
 
     <key name="include-events-count" type="b">
       <default>false</default>
-      <summary>Include events in above case</summary>
-      <description>Include events in above case</description>
+      <summary>Include Events</summary>
+      <description>It also includes events in the notifications.</description>
     </key>
 
     <key name="blink-icon" type="i">
       <default>0</default>
-      <summary>Number of times panel icon blinks on new notification</summary>
-      <description>Number of times panel icon blinks on new notification</description>
+      <summary>Icon Blinking</summary>
+      <description>Number of times panel icon blinks on new notification.</description>
     </key>
 
     <key name="blink-time" type="i">
       <default>500</default>
-      <summary>Blink Time Interval ( in milliseconds )</summary>
-      <description>Blink Time Interval ( in milliseconds )</description>
+      <summary>Blink Interval (ms)</summary>
+      <description>Blink time interval (in milliseconds).</description>
     </key>
 
     <key name="animate-icon" type="b">
       <default>false</default>
-      <summary>Animate icon when new notification arrives</summary>
-      <description>Animate icon when new notification arrives</description>
+      <summary>Animate Icon</summary>
+      <description>Show an animation when a new notification arrives.</description>
     </key>
 
     <key name="show-label" type="b">
       <default>false</default>
-      <summary>Show Dots or Counts till all notifications are cleared</summary>
-      <description>Show Dots or Counts till all notifications are cleared</description>
+      <summary>Dots or Counters</summary>
+      <description>Show Dots or Counts till all notifications are cleared.</description>
     </key>
 
     <key name="middle-click-dnd" type="b"> 
       <default>true</default>
-      <summary>Middle click panel icon to toggle Do Not Disturb</summary>
-      <description>Middle click panel icon to toggle Do Not Disturb</description>
+      <summary>Use Middle Button</summary>
+      <description>Middle click panel icon to toggle Do Not Disturb.</description>
     </key>
 
     <key name="application-list" type="as">
       <default>[]</default>
-      <summary>List of applications</summary>
-      <description>List of applications</description>
+      <summary>Applications List</summary>
+      <description>List of all selected applications.</description>
     </key>
 
     <key name="name-list" type="as">
       <default>[]</default>
-      <summary>List of Names of application to ignore notifications from</summary>
-      <description>List of Names of application to ignore notifications from</description>
+      <summary>Application Names List</summary>
+      <description>List of Names of application to ignore notifications from.</description>
     </key>
 
     <key name="script-list" type="as">
       <default>[]</default>
-      <summary>List of Scripts for applications</summary>
-      <description>List of Scripts for applications</description>
+      <summary>Scripts List</summary>
+      <description>List of sripts for selected applications.</description>
     </key>
 
     <key enum="org.gnome.shell.extensions.re-notification-center.for-list" name="for-list">
       <default>'none'</default>
-      <summary>When new notification arrives</summary>
-      <description>When new notification arrives</description>
+      <summary>Banner</summary>
+      <description>When a new notification arrive.</description>
     </key>
 
     <key name="run-script" type="b">
       <default>false</default>
-      <summary>Run scripts on new notification</summary>
-      <description>Run scripts on new notification</description>
+      <summary>Use Script</summary>
+      <description>Run scripts on new notification.</description>
     </key>         
 
     <!--      Extension Variables     -->
@@ -330,19 +330,19 @@
     <key name="reload-signal" type="b">
       <default>false</default>
       <summary>Signals the extension to reload </summary>
-      <description>Signals the extension to reload</description>
+      <description>Signals the extension to reload.</description>
     </key>
 
     <key name="reload-profiles-signal" type="b">
       <default>false</default>
       <summary>Signals the extension to reload Application Profiles</summary>
-      <description>Signals the extension to reload Application Profiles</description>
+      <description>Signals the extension to reload Application Profiles.</description>
     </key>
 
     <key name="preview-notification-signal" type="i">
       <default>0</default>
-      <summary>Preview Notification Signal</summary>
-      <description>Signal to display a temporary notification preview</description>
+      <summary>Preview Notification</summary>
+      <description>Try out how the notification banners look.</description>
     </key>
 
   </schema>

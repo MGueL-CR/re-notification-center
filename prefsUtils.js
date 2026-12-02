@@ -30,15 +30,17 @@ export class Utils {
   _selectedItem(data) {
     let value;
 
-    switch (data.isInt) {
+    switch (data.type) {
+      case "i":
       case true:
-        value = this._settings.get_int(data.key);
+        value = this._settings.get_int(data.name);
         break;
+      case "s":
       case false:
-        value = data.items.indexOf(this._settings.get_string(data.key));
+        value = data.items.indexOf(this._settings.get_string(data.name));
         break;
       default:
-        const keyVal = this._settings.get_strv(data.key);
+        const keyVal = this._settings.get_strv(data.name);
         value = data.items.indexOf(keyVal.at(0).slice(0, -1));
         break;
     }
@@ -60,7 +62,7 @@ export class Utils {
     const switchRow = new Adw.SwitchRow({
       title: data.title,
       subtitle: data.subtitle,
-      active: this._settings.get_boolean(data.key),
+      active: this._settings.get_boolean(data.name),
     });
 
     return switchRow;
@@ -97,7 +99,7 @@ export class Utils {
     });
 
     scale.connect("value-changed", () => {
-      this._settings.set_int(data.key, Math.round(scale.get_value()));
+      this._settings.set_int(data.name, Math.round(scale.get_value()));
     });
 
     for (let i = 10; i < 100; i += 10) {
@@ -202,11 +204,11 @@ export class Utils {
     actionRow.add_prefix(buttonPrefix);
     actionRow.add_suffix(buttonSuffix);
 
-    return { actionRow, buttonPrefix, buttonSuffix };
+    return { row: actionRow, btnLeft: buttonPrefix, btnRight: buttonSuffix };
   }
 
   createShortcutRow(data) {
-    const keyVal = this._settings.get_strv(data.key);
+    const keyVal = this._settings.get_strv(data.name);
 
     const charEntry = new Gtk.Entry({
       placeholder_text: "K",
@@ -228,7 +230,7 @@ export class Utils {
     const saveKeyVal = () => {
       keyVal.pop();
       keyVal.push(data.items[shortcutRow.selected] + charEntry.text.toLowerCase());
-      this._settings.set_strv(data.key, keyVal);
+      this._settings.set_strv(data.name, keyVal);
     };
 
     shortcutRow.add_suffix(

@@ -21,6 +21,30 @@ function reloadApplicationProfiles() {
     : gSettings.set_boolean("reload-profiles-signal", true);
 }
 
+function getKeyMetadata(settings, keyName) {
+  const schema = settings.settings_schema;
+
+  if (!schema || !schema.has_key(keyName)) {
+    return null;
+  }
+
+  const keyObj = schema.get_key(keyName);
+  const [rangeType, rangeVariant] = keyObj.get_range().unpack();
+
+  return {
+    name: keyObj.get_name(),
+    summary: keyObj.get_summary() ?? keyName,
+    description: keyObj.get_description() ?? "",
+    type: keyObj.get_value_type().dup_string(),
+    defaultValue: keyObj.get_default_value().deepUnpack(),
+    currentValue: settings.get_value(keyName).deepUnpack(),
+    range: {
+      type: rangeType, // 'type', 'range' (min/max) o 'enum' (lista de opciones)
+      values: rangeVariant.deepUnpack(),
+    },
+  };
+}
+
 const ApplicationItem = GObject.registerClass(
   {
     GTypeName: "ReNotificationCenterApplicationItem",
@@ -169,26 +193,27 @@ const PrefsForAppList = GObject.registerClass(
         lblSuffix: _("Remove"),
       };
 
-      const { actionRow, buttonPrefix, buttonSuffix } = this._utils.createActionRowWithPrefixAndSuffix(data);
-      buttonPrefix.connect("clicked", () => this.addApp());
-      buttonSuffix.connect("clicked", () => this.removeApp());
-      return actionRow;
+      const actionRow = this._utils.createActionRowWithPrefixAndSuffix(data);
+      actionRow.btnLeft.connect("clicked", () => this.addApp());
+      actionRow.btnRight.connect("clicked", () => this.removeApp());
+      return actionRow.row;
     }
 
     createActionForBanner(group) {
+      const keyData = getKeyMetadata(this._settings, "for-list");
       const data = {
-        title: _("Banner"),
-        subtitle: _("When a new notification arrive."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["none", "count", "banner", "both"],
         model: [_("Show them"), _("Show counts only"), _("Show banner only"), _("Ignore them")],
-        key: "for-list",
-        isInt: false,
       };
 
       const comboRow = this._utils.createComboRow(data);
 
       comboRow.connect("notify::selected", () => {
-        this._settings.set_string(data.key, data.items[comboRow.selected]);
+        this._settings.set_string(data.name, data.items[comboRow.selected]);
         this._settings.get_strv("application-list").forEach(function (application) {
           this._setNotificationBannerPolicy(
             "/org/gnome/desktop/notifications/application/" +
@@ -208,15 +233,16 @@ const PrefsForAppList = GObject.registerClass(
     }
 
     createToggleRunScripts(group) {
+      const keyData = getKeyMetadata(this._settings, "run-script");
       const data = {
-        title: _("Use script"),
-        subtitle: _("Run scripts on new notification."),
-        key: "run-script",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const switchRow = this._utils.createSwitchRow(data);
       switchRow.connect("notify::active", () => {
-        this._settings.set_boolean(data.key, switchRow.active);
+        this._settings.set_boolean(data.name, switchRow.active);
         reloadExtension();
       });
       group.add(switchRow);
@@ -276,9 +302,9 @@ const PrefsForAppList = GObject.registerClass(
         lblSuffix: _("Set"),
       };
 
-      const { actionRow, buttonPrefix, buttonSuffix } = this._utils.createActionRowWithPrefixAndSuffix(data);
+      const actionRow = this._utils.createActionRowWithPrefixAndSuffix(data);
 
-      this.clearButton = buttonPrefix;
+      this.clearButton = actionRow.btnLeft;
       this.clearButton.connect("clicked", () => {
         if (this.selectedIndex > -1) {
           let scriptList = this._settings.get_strv("script-list");
@@ -288,7 +314,7 @@ const PrefsForAppList = GObject.registerClass(
         }
       });
 
-      this.setButton = buttonSuffix;
+      this.setButton = actionRow.btnRight;
       this.setButton.connect("clicked", () => {
         if (this.selectedIndex > -1) {
           let scriptList = this._settings.get_strv("script-list");
@@ -297,7 +323,7 @@ const PrefsForAppList = GObject.registerClass(
         }
       });
 
-      group.add(actionRow);
+      group.add(actionRow.row);
     }
 
     _getStringslist() {
@@ -819,7 +845,7 @@ const PrefsForCalendar = GObject.registerClass(
 
     _triggerEvent(switchRow, data) {
       switchRow.connect("notify::active", () => {
-        this._settings.set_boolean(data.key, switchRow.active);
+        this._settings.set_boolean(data.name, switchRow.active);
         reloadExtension();
       });
     }
@@ -832,10 +858,11 @@ const PrefsForCalendar = GObject.registerClass(
     }
 
     hideClocksSection(group) {
+      const keyData = getKeyMetadata(this._settings, "hide-clock-section");
       const data = {
-        title: _("Clock section"),
-        subtitle: _("Hide the world clock section in the calendar."),
-        key: "hide-clock-section",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const switchRow = this._utils.createSwitchRow(data);
@@ -845,10 +872,11 @@ const PrefsForCalendar = GObject.registerClass(
     }
 
     hideWeatherSection(group) {
+      const keyData = getKeyMetadata(this._settings, "hide-weather-section");
       const data = {
-        title: _("Weather section"),
-        subtitle: _("Hide the Weather section in the calendar."),
-        key: "hide-weather-section",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const switchRow = this._utils.createSwitchRow(data);
@@ -858,10 +886,11 @@ const PrefsForCalendar = GObject.registerClass(
     }
 
     hideDateSection(group) {
+      const keyData = getKeyMetadata(this._settings, "hide-date-section");
       const data = {
-        title: _("Date section"),
-        subtitle: _("Hide the Date section in the calendar."),
-        key: "hide-date-section",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const switchRow = this._utils.createSwitchRow(data);
@@ -878,18 +907,19 @@ const PrefsForCalendar = GObject.registerClass(
     }
 
     changePositionEventsListOption(group) {
+      const keyData = getKeyMetadata(this._settings, "events-position");
       const data = {
-        title: _("Calendar Events"),
-        subtitle: _("Select a position for the Calendar's list of events."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["dontshow", "below", "beside"],
         model: [_("Only In Notification Center") + "  ", _("Below Calendar"), _("Beside Calendar")],
-        key: "events-position",
-        isInt: false,
       };
 
       const comboRow = this._utils.createComboRow(data);
       comboRow.connect("notify::selected", () => {
-        this._settings.set_string(data.key, data.items[comboRow.selected]);
+        this._settings.set_string(data.name, data.items[comboRow.selected]);
         reloadExtension();
       });
 
@@ -897,10 +927,11 @@ const PrefsForCalendar = GObject.registerClass(
     }
 
     changePositionCalendarOption(group) {
+      const keyData = getKeyMetadata(this._settings, "calendar-on-left");
       const data = {
-        title: _("Calendar position"),
-        subtitle: _("Show Calendar on the left."),
-        key: "calendar-on-left",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const switchRow = this._utils.createSwitchRow(data);
@@ -910,10 +941,12 @@ const PrefsForCalendar = GObject.registerClass(
     }
 
     showAlwaysEventsListOption(group) {
+      const keyData = getKeyMetadata(this._settings, "show-events-section-if-empty");
       const data = {
-        title: _("Event list"),
-        subtitle: _("Show events only if there are any."),
-        key: "show-events-section-if-empty",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
       };
 
       const switchRow = this._utils.createSwitchRow(data);
@@ -923,10 +956,11 @@ const PrefsForCalendar = GObject.registerClass(
     }
 
     showSpacesOption(group) {
+      const keyData = getKeyMetadata(this._settings, "autohide-space-beside-calendar");
       const data = {
-        title: _("Side panel"),
-        subtitle: _("Hide panel beside Calendar if empty."),
-        key: "autohide-space-beside-calendar",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const switchRow = this._utils.createSwitchRow(data);
@@ -936,16 +970,16 @@ const PrefsForCalendar = GObject.registerClass(
     }
 
     applyCalendarTransparency(group) {
+      const keyData = getKeyMetadata(this._settings, "calendar-transparency");
       const data = {
-        title: _("Calendar semitransparency"),
-        subtitle: _("Enable semitransparency for the Calendar menu."),
-        key: "calendar-transparency",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const transparencySwitch = this._utils.createSwitchRow(data);
-
       transparencySwitch.connect("notify::active", () => {
-        this._settings.set_boolean(data.key, transparencySwitch.active);
+        this._settings.set_boolean(data.name, transparencySwitch.active);
         reloadExtension();
       });
 
@@ -1012,24 +1046,25 @@ const PrefsForIndicator = GObject.registerClass(
 
     _triggerEvent(switchRow, data) {
       switchRow.connect("notify::active", () => {
-        this._settings.set_boolean(data.key, switchRow.active);
+        this._settings.set_boolean(data.name, switchRow.active);
         reloadExtension();
       });
     }
 
     indicatorPositionSettings(group) {
+      const keyData = getKeyMetadata(this._settings, "indicator-pos");
       const data = {
-        title: _("Indicator position"),
-        subtitle: _("Notification Center indicator position on top panel."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["left", "center", "right"],
         model: [_("Left"), _("Center"), _("Right")],
-        key: "indicator-pos",
-        isInt: false,
       };
 
       const comboRow = this._utils.createComboRow(data);
       comboRow.connect("notify::selected", () => {
-        settings.set_string(data.key, data.items[comboRow.selected]);
+        this._settings.set_string(data.name, data.items[comboRow.selected]);
         reloadExtension();
       });
 
@@ -1037,10 +1072,11 @@ const PrefsForIndicator = GObject.registerClass(
     }
 
     indicatorIndexSettings(group) {
+      const keyData = getKeyMetadata(this._settings, "indicator-index");
       const data = {
-        title: _("Icon index"),
-        subtitle: _("Location of the notification icon within the panel."),
-        key: "indicator-index",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const values = {
@@ -1048,12 +1084,12 @@ const PrefsForIndicator = GObject.registerClass(
         upper: 20,
         step_increment: 1,
         page_increment: 2,
-        value: this._settings.get_int(data.key),
+        value: keyData.currentValue,
       };
 
       const spinRow = this._utils.createSpinRow(data, values);
       spinRow.connect("notify::value", () => {
-        this._settings.set_int(data.key, spinRow.value);
+        this._settings.set_int(data.name, spinRow.value);
         reloadExtension();
       });
 
@@ -1061,22 +1097,25 @@ const PrefsForIndicator = GObject.registerClass(
     }
 
     individualIconsSettings(group) {
+      const keyData = getKeyMetadata(this._settings, "individual-icons");
       const data = {
-        title: _("Individual icons"),
-        subtitle: _("Show individual icons for each section on panel."),
-        key: "individual-icons",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const switchRow = this._utils.createSwitchRow(data);
       this._triggerEvent(switchRow, data);
+
       group.add(switchRow);
     }
 
     dotsCountersSettings(group) {
+      const keyData = getKeyMetadata(this._settings, "show-label");
       const data = {
-        title: _("Dots and Counters"),
-        subtitle: _("Show Dots or Counts till all notifications are cleared."),
-        key: "show-label",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const switchRow = this._utils.createSwitchRow(data);
@@ -1086,42 +1125,47 @@ const PrefsForIndicator = GObject.registerClass(
     }
 
     middleButtonSettings(group) {
+      const keyData = getKeyMetadata(this._settings, "middle-click-dnd");
       const data = {
-        title: _("Use middle button"),
-        subtitle: _("Middle click panel icon to toggle Do Not Disturb."),
-        key: "middle-click-dnd",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const switchRow = this._utils.createSwitchRow(data);
       this._triggerEvent(switchRow, data);
+
       group.add(switchRow);
     }
 
     dynamicIconsNotifications(group) {
+      const keyData = getKeyMetadata(this._settings, "change-icons");
       const data = {
-        title: _("Dynamic icons"),
-        subtitle: _("Change icons depending if there is notification or not."),
-        key: "change-icons",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const switchRow = this._utils.createSwitchRow(data);
       this._triggerEvent(switchRow, data);
+
       group.add(switchRow);
     }
 
     autohideIconsNotifications(group) {
+      const keyData = getKeyMetadata(this._settings, "autohide");
       const data = {
-        title: _("Autohide Icons"),
-        subtitle: _("Autohide notification indicator on panel."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["0", "1", "2"],
         model: [_("No"), _("Yes"), _("If Do Not Disturb is Off")],
-        key: "autohide",
-        isInt: true,
       };
 
       const comboRow = this._utils.createComboRow(data);
       comboRow.connect("notify::selected", () => {
-        this._settings.set_int(data.key, comboRow.selected);
+        this._settings.set_int(data.name, comboRow.selected);
         reloadExtension();
       });
 
@@ -1129,18 +1173,19 @@ const PrefsForIndicator = GObject.registerClass(
     }
 
     badgeStyleNotifications(group) {
+      const keyData = getKeyMetadata(this._settings, "new-notification");
       const data = {
-        title: _("Badge Style"),
-        subtitle: _("When new notification arrives."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["none", "dot", "count"],
         model: [_("Show Nothing"), _("Show Dot"), _("Show Count")],
-        key: "new-notification",
-        isInt: false,
       };
 
       const comboRow = this._utils.createComboRow(data);
       comboRow.connect("notify::selected", () => {
-        this._settings.set_string(data.key, data.items[comboRow.selected]);
+        this._settings.set_string(data.name, data.items[comboRow.selected]);
         reloadExtension();
       });
 
@@ -1148,10 +1193,11 @@ const PrefsForIndicator = GObject.registerClass(
     }
 
     includesEventsNotifications(group) {
+      const keyData = getKeyMetadata(this._settings, "include-events-count");
       const data = {
-        title: _("Includes events"),
-        subtitle: _("It also includes events in the notifications."),
-        key: "include-events-count",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const switchRow = this._utils.createSwitchRow(data);
@@ -1160,10 +1206,11 @@ const PrefsForIndicator = GObject.registerClass(
     }
 
     animateIconAnimations(group) {
+      const keyData = getKeyMetadata(this._settings, "animate-icon");
       const data = {
-        title: _("Animate icon"),
-        subtitle: _("Animate icon when new notification arrives."),
-        key: "animate-icon",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const switchRow = this._utils.createSwitchRow(data);
@@ -1173,10 +1220,11 @@ const PrefsForIndicator = GObject.registerClass(
     }
 
     iconBlinkingAnimations(group) {
+      const keyData = getKeyMetadata(this._settings, "blink-icon");
       const data = {
-        title: _("Icon blinking"),
-        subtitle: _("Number of times panel icon blinks on new notification."),
-        key: "blink-icon",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const values = {
@@ -1184,22 +1232,23 @@ const PrefsForIndicator = GObject.registerClass(
         upper: 100,
         step_increment: 1,
         page_increment: 10,
-        value: this._settings.get_int(data.key),
+        value: keyData.currentValue,
       };
 
       const spinRow = this._utils.createSpinRow(data, values);
       spinRow.connect("notify::value", () => {
-        this._settings.set_int(data.key, spinRow.value);
+        this._settings.set_int(data.name, spinRow.value);
       });
 
       group.add(spinRow);
     }
 
     blinkIntervalAnimations(group) {
+      const keyData = getKeyMetadata(this._settings, "blink-time");
       const data = {
-        title: _("Blink interval (ms)"),
-        subtitle: _("Blink time interval (in milliseconds)."),
-        key: "blink-time",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const values = {
@@ -1207,12 +1256,13 @@ const PrefsForIndicator = GObject.registerClass(
         upper: 10000,
         step_increment: 10,
         page_increment: 100,
-        value: this._settings.get_int(data.key),
+        value: keyData.currentValue,
       };
 
       const spinRow = this._utils.createSpinRow(data, values);
       spinRow.connect("notify::value", () => {
-        this._settings.set_int(data.key, spinRow.value);
+        this._settings.set_int(data.name, spinRow.value);
+        reloadExtension();
       });
 
       group.add(spinRow);
@@ -1263,61 +1313,64 @@ const PrefsForNotifications = GObject.registerClass(
 
     _triggerEvent(comboRow, data) {
       comboRow.connect("notify::selected", (option) => {
-        this._settings.set_int(data.key, option.selected);
-        this._adjustOtherSectionsKeepingThisKeyValueSame(data.key);
+        this._settings.set_int(data.name, option.selected);
+        this._adjustOtherSectionsKeepingThisKeyValueSame(data.name);
         this._reorderOrderOfSections();
         reloadExtension();
       });
 
-      this._settings.connect(`changed::${data.key}`, () => {
-        comboRow.set_selected(this._settings.get_int(data.key));
+      this._settings.connect(`changed::${data.name}`, () => {
+        comboRow.set_selected(this._settings.get_int(data.name));
       });
     }
 
     showMediaSection(group) {
+      const keyData = getKeyMetadata(this._settings, "show-media");
       const data = {
-        title: _("Media Section"),
-        subtitle: _("Select the position for show on Notification Center."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["none", "top", "middle", "bottom"],
         model: [_("Don't Show"), _("At The Top"), _("In The Middle"), _("At The Bottom")],
-        key: "show-media",
-        isInt: true,
       };
 
       const comboRow = this._utils.createComboRow(data);
-      this._triggerEvent(comboRow, data);
+      this._triggerEvent(comboRow, keyData);
 
       group.add(comboRow);
     }
 
     showNotifSection(group) {
+      const keyData = getKeyMetadata(this._settings, "show-notification");
       const data = {
-        title: _("Notifications Section"),
-        subtitle: _("Select the position for show on Notification Center."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["none", "top", "middle", "bottom"],
         model: [_("Don't Show"), _("At The Top"), _("In The Middle"), _("At The Bottom")],
-        key: "show-notification",
-        isInt: true,
       };
 
       const comboRow = this._utils.createComboRow(data);
-      this._triggerEvent(comboRow, data);
+      this._triggerEvent(comboRow, keyData);
 
       group.add(comboRow);
     }
 
     showEventsSection(group) {
+      const keyData = getKeyMetadata(this._settings, "show-events");
       const data = {
-        title: _("Events Section"),
-        subtitle: _("Select the position for show on Notification Center."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["none", "top", "middle", "bottom"],
         model: [_("Don't Show"), _("At The Top"), _("In The Middle"), _("At The Bottom")],
-        key: "show-events",
-        isInt: true,
       };
 
       const comboRow = this._utils.createComboRow(data);
-      this._triggerEvent(comboRow, data);
+      this._triggerEvent(comboRow, keyData);
 
       group.add(comboRow);
     }
@@ -1330,18 +1383,19 @@ const PrefsForNotifications = GObject.registerClass(
     }
 
     showDndPositionOption(group) {
+      const keyData = getKeyMetadata(this._settings, "dnd-position");
       const data = {
-        title: _("Do Not Disturb"),
-        subtitle: _("Select the position for show on Notification Center."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["none", "top", "bottom"],
         model: [_("Don't Show"), _("On Top"), _("At Bottom")],
-        key: "dnd-position",
-        isInt: false,
       };
 
       const comboRow = this._utils.createComboRow(data);
       comboRow.connect("notify::selected", () => {
-        this._settings.set_string(data.key, data.items[comboRow.selected]);
+        this._settings.set_string(data.name, data.items[comboRow.selected]);
         reloadExtension();
       });
 
@@ -1349,18 +1403,19 @@ const PrefsForNotifications = GObject.registerClass(
     }
 
     showClearButtomOption(group) {
+      const keyData = getKeyMetadata(this._settings, "clear-button-alignment");
       const data = {
-        title: _("Clear All Buttom"),
-        subtitle: _("Select the position for show on Notification Center."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["left", "center", "right", "hide"],
         model: [_("Left"), _("Center"), _("Right"), _("Don't Show")],
-        key: "clear-button-alignment",
-        isInt: false,
       };
 
       const comboRow = this._utils.createComboRow(data);
       comboRow.connect("notify::selected", () => {
-        this._settings.set_string(data.key, data.items[comboRow.selected]);
+        this._settings.set_string(data.name, data.items[comboRow.selected]);
         reloadExtension();
       });
 
@@ -1368,25 +1423,28 @@ const PrefsForNotifications = GObject.registerClass(
     }
 
     showAutoCloseOption(group) {
+      const keyData = getKeyMetadata(this._settings, "autoclose-menu");
       const data = {
-        title: _("Autoclose"),
-        subtitle: _("Close Notification Center when focus is switched."),
-        key: "autoclose-menu",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const switchRow = this._utils.createSwitchRow(data);
       switchRow.connect("notify::active", () => {
-        this._settings.set_boolean(data.key, switchRow.active);
+        this._settings.set_boolean(data.name, switchRow.active);
         reloadExtension();
       });
+
       group.add(switchRow);
     }
 
     showMaxHeightOption(group) {
+      const keyData = getKeyMetadata(this._settings, "max-height");
       const data = {
-        title: _("Maximum Height"),
-        subtitle: _("Select the maximum height (in %) of Notification Center."),
-        key: "max-height",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const values = {
@@ -1394,13 +1452,13 @@ const PrefsForNotifications = GObject.registerClass(
         upper: 100,
         step_increment: 5,
         page_increment: 20,
-        value: this._settings.get_int(data.key),
+        value: keyData.currentValue,
       };
 
       const spinRow = this._utils.createSpinRow(data, values);
 
       spinRow.connect("notify::value", () => {
-        this._settings.set_int(data.key, spinRow.value);
+        this._settings.set_int(data.name, spinRow.value);
         reloadExtension();
       });
 
@@ -1408,16 +1466,17 @@ const PrefsForNotifications = GObject.registerClass(
     }
 
     applyMainMenuTransparency(group) {
+      const keyData = getKeyMetadata(this._settings, "main-menu-transparency");
       const data = {
-        title: _("Main menu semitransparency"),
-        subtitle: _("Enable semitransparency for the Notification Center panel."),
-        key: "main-menu-transparency",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const transparencySwitch = this._utils.createSwitchRow(data);
 
       transparencySwitch.connect("notify::active", () => {
-        this._settings.set_boolean(data.key, transparencySwitch.active);
+        this._settings.set_boolean(data.name, transparencySwitch.active);
         reloadExtension();
       });
 
@@ -1432,39 +1491,42 @@ const PrefsForNotifications = GObject.registerClass(
     }
 
     showTogglePanelHotkey(group) {
+      const keyData = getKeyMetadata(this._settings, "indicator-shortcut");
       const data = {
-        title: _("Show/hide panel"),
-        subtitle: _("Shortcut key to display the Notification Center panel."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["<Alt>", "<Ctrl>", "<Shift>", "<Super>"],
         model: [_("Alt Key"), _("Ctrl Key"), _("Shift Key"), _("Super Key")],
-        key: "indicator-shortcut",
-        isInt: "as",
       };
 
       group.add(this._utils.createShortcutRow(data));
     }
 
     showClearNotifsHotkey(group) {
+      const keyData = getKeyMetadata(this._settings, "notifs-clear-shortcut");
       const data = {
-        title: _("Clear all notifications"),
-        subtitle: _("Shortcut key to clear all notifications from the panel."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["<Alt>", "<Ctrl>", "<Shift>", "<Super>"],
         model: [_("Alt Key"), _("Ctrl Key"), _("Shift Key"), _("Super Key")],
-        key: "notifs-clear-shortcut",
-        isInt: "as",
       };
 
       group.add(this._utils.createShortcutRow(data));
     }
 
     showToggleDndHotkey(group) {
+      const keyData = getKeyMetadata(this._settings, "dnd-toggle-shortcut");
       const data = {
-        title: _("Turn on/off Do Not Disturb"),
-        subtitle: _("Shortcut key to turn \u201cDo Not Disturb\u201d on/off."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["<Alt>", "<Ctrl>", "<Shift>", "<Super>"],
         model: [_("Alt Key"), _("Ctrl Key"), _("Shift Key"), _("Super Key")],
-        key: "dnd-toggle-shortcut",
-        isInt: "as",
       };
 
       group.add(this._utils.createShortcutRow(data));
@@ -1597,15 +1659,18 @@ const PrefsForBanner = GObject.registerClass(
 
     createPreviewGroup() {
       return this._utils.createPreferencesGroup({
-        title: _("Preview"),
-        description: _("Display a temporary notification banner."),
+        title: _("Preview Notification"),
+        description: _("Display a temporary notification preview."),
       });
     }
 
     bannerPosition(group) {
+      const keyData = getKeyMetadata(this._settings, "banner-pos");
       const data = {
-        title: _("Banner Position"),
-        subtitle: _("Configure where notification banners appear on the screen."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["11", "12", "13", "21", "22", "23", "31", "32", "33"],
         model: [
           _("Top Left"),
@@ -1618,13 +1683,11 @@ const PrefsForBanner = GObject.registerClass(
           _("Bottom Center"),
           _("Bottom Right"),
         ],
-        key: "banner-pos",
-        isInt: false,
       };
 
       const positionRow = this._utils.createComboRow(data);
       positionRow.connect("notify::selected", () => {
-        this._settings.set_string(data.key, data.items[positionRow.selected]);
+        this._settings.set_string(data.name, data.items[positionRow.selected]);
         reloadExtension();
       });
 
@@ -1632,26 +1695,28 @@ const PrefsForBanner = GObject.registerClass(
     }
 
     bannerTransparency(group) {
+      const keyData = getKeyMetadata(this._settings, "banner-transparency");
       const data = {
-        title: _("Banner Transparency"),
-        subtitle: _("Enable transparency for notification banners."),
-        key: "banner-transparency",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const transparencySwitch = this._utils.createSwitchRow(data);
 
       transparencySwitch.connect("notify::active", () =>
-        this._settings.set_boolean(data.key, transparencySwitch.active),
+        this._settings.set_boolean(data.name, transparencySwitch.active),
       );
 
       group.add(transparencySwitch);
     }
 
     bannerTransparencyLevel(group) {
+      const keyData = getKeyMetadata(this._settings, "banner-transparency-level");
       const data = {
-        title: _("Transparency Level"),
-        subtitle: _("Slide right to increase transparency."),
-        key: "banner-transparency-level",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
         switch: false,
         expanded: false,
       };
@@ -1661,7 +1726,7 @@ const PrefsForBanner = GObject.registerClass(
         upper: 100,
         step_increment: 1,
         page_increment: 10,
-        value: this._settings.get_int(data.key),
+        value: keyData.currentValue,
       };
 
       const scaleRow = this._utils.createScaleRow(data, values);
@@ -1670,55 +1735,63 @@ const PrefsForBanner = GObject.registerClass(
     }
 
     bannerAnimation(group) {
+      const keyData = getKeyMetadata(this._settings, "banner-animation");
       const data = {
-        title: _("Entrance Animation"),
-        subtitle: _("Enable animations when new notifications arrive."),
-        key: "banner-animation",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const animationSwitch = this._utils.createSwitchRow(data);
-      animationSwitch.connect("notify::active", () => this._settings.set_boolean(data.key, animationSwitch.active));
+      animationSwitch.connect("notify::active", () => {
+        this._settings.set_boolean(data.name, animationSwitch.active);
+      });
 
       group.add(animationSwitch);
     }
 
     bannerExitAnimation(group) {
+      const keyData = getKeyMetadata(this._settings, "banner-exit-animation");
       const data = {
-        title: _("Exit Animation"),
-        subtitle: _("Enable visual effects when hiding or dismissing notifications."),
-        key: "banner-exit-animation",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const animationSwitch = this._utils.createSwitchRow(data);
 
-      animationSwitch.connect("notify::active", () => this._settings.set_boolean(data.key, animationSwitch.active));
+      animationSwitch.connect("notify::active", () => {
+        this._settings.set_boolean(data.name, animationSwitch.active);
+      });
 
       group.add(animationSwitch);
     }
 
     bannerDirection(group) {
+      const keyData = getKeyMetadata(this._settings, "banner-direction");
       const data = {
-        title: _("Direction"),
-        subtitle: _("Where notification banners should start moving on the screen."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["left", "top", "right", "bottom"],
         model: [_("On the left"), _("From the top"), _("On the right"), _("From the bottom")],
-        key: "banner-direction",
-        isInt: false,
       };
 
       const directionRow = this._utils.createComboRow(data);
       directionRow.connect("notify::selected", () =>
-        this._settings.set_string(data.key, data.items[directionRow.selected]),
+        this._settings.set_string(data.name, data.items[directionRow.selected]),
       );
 
       group.add(directionRow);
     }
 
     bannerDuration(group) {
+      const keyData = getKeyMetadata(this._settings, "banner-duration");
       const data = {
-        title: _("Duration"),
-        subtitle: _("Animation duration in milliseconds."),
-        key: "banner-duration",
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
       };
 
       const values = {
@@ -1726,50 +1799,49 @@ const PrefsForBanner = GObject.registerClass(
         upper: 1500,
         step_increment: 50,
         page_increment: 100,
-        value: this._settings.get_int(data.key),
+        value: keyData.currentValue, // this._settings.get_int(data.name),
       };
 
       const durationRow = this._utils.createSpinRow(data, values);
-
       durationRow.connect("notify::value", () => {
-        this._settings.set_int(data.key, durationRow.value);
+        this._settings.set_int(data.name, durationRow.value);
       });
 
       group.add(durationRow);
     }
 
     bannerCurve(group) {
+      const keyData = getKeyMetadata(this._settings, "banner-curve");
       const data = {
-        title: _("Animation type"),
-        subtitle: _("Select the animation style for the incoming notification banner."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
+        type: keyData.type,
         items: ["ease-out-quad", "ease-out-cubic", "ease-out-back", "ease-out-elastic", "ease-out-bounce"],
         model: [_("Smooth"), _("Smooth Plus"), _("Overshoot"), _("Elastic"), _("Bounce")],
-        key: "banner-curve",
-        isInt: false,
       };
 
       const curveRow = this._utils.createComboRow(data);
       curveRow.connect("notify::selected", () => {
-        this._settings.set_string(data.key, data.items[curveRow.selected]);
+        this._settings.set_string(data.name, data.items[curveRow.selected]);
       });
 
       group.add(curveRow);
     }
 
     bannerPreview(group) {
+      const keyData = getKeyMetadata(this._settings, "preview-notification-signal");
       const data = {
-        title: _("Show Preview"),
-        subtitle: _("Try out how the notification banners look."),
+        title: keyData.summary,
+        subtitle: keyData.description,
+        name: keyData.name,
         label: _("Show"),
       };
 
       const { actionRow, widget } = this._utils.createActionRowWithButton(data);
 
       widget.connect("clicked", () => {
-        this._settings.set_int(
-          "preview-notification-signal",
-          this._settings.get_int("preview-notification-signal") + 1,
-        );
+        this._settings.set_int(data.name, this._settings.get_int(data.name) + 1);
       });
 
       group.add(actionRow);
