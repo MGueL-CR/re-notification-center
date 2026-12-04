@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 00:13-0600\n"
+"POT-Creation-Date: 2026-12-04 15:34-0600\n"
 "PO-Revision-Date: 2021-08-31 10:08+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -407,6 +407,7 @@ msgid "Customize the direction, duration, and animation curve."
 msgstr ""
 
 #: prefs.js:1662
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
 #, fuzzy
 msgid "Preview Notification"
 msgstr "알림"
@@ -498,6 +499,7 @@ msgid "Panel"
 msgstr ""
 
 #: prefs.js:1898
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
 msgid "Banner"
 msgstr ""
 
@@ -517,8 +519,420 @@ msgstr "프로필"
 msgid "About"
 msgstr "정보"
 
-#~ msgid "No Events"
-#~ msgstr "행사 없음"
+#: metadata.json
+#, fuzzy
+msgid "Re: Notification Center"
+msgstr "알림 센터에서만"
+
+#: metadata.json
+msgid ""
+"Move the notification center to the top panel with customizable appearance, "
+"behavior, and notification management.\n"
+"\n"
+"This is a fork of Notification Center by Selenium-H."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Semitransparency"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Enable semitransparency for the Notification Center panel."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Enable semitransparency for the Calendar menu."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Media Controls"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Select the position for show on Notification Center."
+msgstr "알림 센터에 알림 목록 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Notifications List"
+msgstr "알림 없음"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Events List"
+msgstr "행사가 없을 때 행사 목록 숨기기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Calendar Events"
+msgstr "달력"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Select a position for the Calendar's list of events."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Side Panel"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Hide panel beside Calendar if empty."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Position"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Show Calendar on the left."
+msgstr "왼쪽에 달력 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Show events only if there are any."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Sections Order"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Order of sections in Notification Center."
+msgstr "알림 센터에 알림 목록 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Do Not Disturb Toggle"
+msgstr "방해 금지 메뉴 위치"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Clear All Button"
+msgstr "모두 지우기 버튼 위치"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Select the alignment to display in the Notification Center."
+msgstr "알림 센터를 표시할 바로가기 키 조합"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Autoclose"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Close Notification Center when focus is switched."
+msgstr "알림 센터 확장 초기화"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Show/Hide Panel"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Shortcut key to display the Notification Center panel."
+msgstr "알림 센터에 행사 목록 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Turn On/Off Do Not Disturb"
+msgstr "방해 금지가 꺼져 있을 때만"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Shortcut key to turn \"Do Not Disturb\" On/Off."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Clear All Notifications"
+msgstr "알림 없음"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Shortcut key to clear all notifications from the Notification Center."
+msgstr "알림 센터에 알림 목록 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Maximum Height"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Select the maximum height (in %) of Notification Center."
+msgstr "알림 센터 높이 (%)"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Clock Section"
+msgstr "시계 숨기기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Hide the world clock section in the calendar."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Weather Section"
+msgstr "날씨 숨기기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Hide the Weather section in the calendar."
+msgstr "날씨 숨기기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Date Section"
+msgstr "날씨 숨기기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Hide the Date section in the calendar."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Select where notification banners appear on the screen."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Entrance Animation"
+msgstr "표시기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Enable visual effects when new notifications arrive."
+msgstr "새 알림이 있을 시 아이콘에 애니메이션 효과 주기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Exit Animation"
+msgstr "표시기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Enable visual effects when hiding or dismissing notifications."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Direction"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Where notification banners should start moving on the screen."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Duration"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Duration of the banner animation in milliseconds."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Style"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Select the animation style for the incoming notification."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Transparency"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Enable transparency for notification banners."
+msgstr "새 알림이 도착할 때"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Transparency Level"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Swipe right to increase the transparency of the notification banners."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Indicator Position"
+msgstr "표시기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Notification Center indicator position on top panel."
+msgstr "패널 내 알림 센터 아이콘 위치"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Icon Index"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Location of the notification icon within the panel."
+msgstr "패널 박스 내 알림 센터 아이콘 위치"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Individual Icons"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Show individual icons for each section on panel."
+msgstr "일정, 알림 아이콘 따로 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Dynamic Icons"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Change icons depending if there is notification or not."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Autohide Icons"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Autohide notification indicator on panel."
+msgstr "패널에서 알림 표시 자동으로 숨기기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Badge Style"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "When new notification arrives."
+msgstr "새 알림이 있을 시 아이콘에 애니메이션 효과 주기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Include Events"
+msgstr "행사 없음"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "It also includes events in the notifications."
+msgstr "새 알림 도착 시 스크립트 실행"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Icon Blinking"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Number of times panel icon blinks on new notification."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Blink Interval (ms)"
+msgstr "깜박이는 시간 설정 (밀리초)"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Blink time interval (in milliseconds)."
+msgstr "깜박이는 시간 설정 (밀리초)"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Animate Icon"
+msgstr "프로그램 목록"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Show an animation when a new notification arrives."
+msgstr "새 알림이 있을 시 아이콘에 애니메이션 효과 주기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Dots or Counters"
+msgstr "하단 가운데"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Show Dots or Counts till all notifications are cleared."
+msgstr "모든 알림을 지울 때까지 점이나 숫자 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Use Middle Button"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Middle click panel icon to toggle Do Not Disturb."
+msgstr "아이콘을 가운데 클릭하여 방해 금지 모드 활성화"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Applications List"
+msgstr "프로그램 목록"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "List of all selected applications."
+msgstr "프로그램 목록"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Application Names List"
+msgstr "프로그램 목록"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "List of Names of application to ignore notifications from."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Scripts List"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "List of sripts for selected applications."
+msgstr "프로그램용 스크립트 목록"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "When a new notification arrive."
+msgstr "새 알림이 있을 시 아이콘에 애니메이션 효과 주기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Use Script"
+msgstr "스크립트 파일 선택"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Run scripts on new notification."
+msgstr "새 알림 도착 시 스크립트 실행"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Signals the extension to reload"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Signals the extension to reload."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Signals the extension to reload Application Profiles"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Signals the extension to reload Application Profiles."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Try out how the notification banners look."
+msgstr "새 알림이 도착할 때"
+
+#, fuzzy
+#~ msgid "Version:"
+#~ msgstr "버전"
 
 #~ msgid "Reset Notification Center to defaults?"
 #~ msgstr "기본값으로 초기화하시겠습니까?"
@@ -542,65 +956,14 @@ msgstr "정보"
 #~ msgid "Upgraded Successfully"
 #~ msgstr "업데이트를 완료했습니다"
 
-#~ msgid "Version"
-#~ msgstr "버전"
-
 #~ msgid "Show Media Section on Notification Center"
 #~ msgstr "알림 센터에 미디어 영역 표시"
-
-#~ msgid "Show Notifications list on Notification Center"
-#~ msgstr "알림 센터에 알림 목록 표시"
-
-#~ msgid "Show Events list on Notification Center"
-#~ msgstr "알림 센터에 행사 목록 표시"
-
-#~ msgid "Show Calendar on Left"
-#~ msgstr "왼쪽에 달력 표시"
-
-#~ msgid "Hide Events List If Empty"
-#~ msgstr "행사가 없을 때 행사 목록 숨기기"
-
-#~ msgid "Clear All Button position"
-#~ msgstr "모두 지우기 버튼 위치"
-
-#~ msgid "Maximum height of Notification Center ( in % )"
-#~ msgstr "알림 센터 높이 (%)"
-
-#~ msgid "Hide Clock Section"
-#~ msgstr "시계 숨기기"
-
-#~ msgid "Hide Weather Section"
-#~ msgstr "날씨 숨기기"
 
 #~ msgid "Notification Banner position"
 #~ msgstr "알림 배너 위치"
 
-#~ msgid "Notification Center icon position on panel"
-#~ msgstr "패널 내 알림 센터 아이콘 위치"
-
 #~ msgid "Notifications Center icon position"
 #~ msgstr "알림 센터 아이콘 위치"
-
-#~ msgid "Position of notification icon in panel box"
-#~ msgstr "패널 박스 내 알림 센터 아이콘 위치"
-
-#~ msgid "Show individual icons for each section on panel"
-#~ msgstr "일정, 알림 아이콘 따로 표시"
-
-#~ msgid "Blink Time Interval ( in milliseconds )"
-#~ msgstr "깜박이는 시간 설정 (밀리초)"
-
-#~ msgid "Show Dots or Counts till all notifications are cleared"
-#~ msgstr "모든 알림을 지울 때까지 점이나 숫자 표시"
-
-#~ msgid "Middle click panel icon to toggle Do Not Disturb"
-#~ msgstr "아이콘을 가운데 클릭하여 방해 금지 모드 활성화"
-
-#~ msgid "List of applications"
-#~ msgstr "프로그램 목록"
-
-#~ msgid "List of Scripts for applications"
-#~ msgstr "프로그램용 스크립트 목록"
 
 #~ msgid "Version of Current Extension"
 #~ msgstr "현재 버전"

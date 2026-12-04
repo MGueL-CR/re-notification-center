@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Re: Notification Center 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 00:13-0600\n"
+"POT-Creation-Date: 2026-12-04 15:34-0600\n"
 "PO-Revision-Date: 2026-12-04 00:29-0600\n"
 "Last-Translator: Miguel Mejías A. <mguel.dev@proton.me>\n"
 "Language-Team: Spanish <es@tp.org.es>\n"
@@ -182,9 +182,12 @@ msgid "Reset preferences?"
 msgstr "¿Restablecer las preferencias?"
 
 #: prefs.js:773
-msgid "This will discard your current configuration and restore the default "
+msgid ""
+"This will discard your current configuration and restore the default "
 "preferences."
-msgstr "Se descartará tu configuración actual y se restaurarán las preferencias predeterminadas."
+msgstr ""
+"Se descartará tu configuración actual y se restaurarán las preferencias "
+"predeterminadas."
 
 #: prefs.js:779
 msgid "Reset"
@@ -196,7 +199,8 @@ msgstr "Preferencias restablecidas"
 
 #: prefs.js:798
 msgid "All preferences have been restored to their default values."
-msgstr "Todas las preferencias se han restablecido a sus valores predeterminados."
+msgstr ""
+"Todas las preferencias se han restablecido a sus valores predeterminados."
 
 #: prefs.js:807
 msgid "OK"
@@ -207,8 +211,11 @@ msgid "Calendar Panel Sections"
 msgstr "Secciones del panel del calendario"
 
 #: prefs.js:856
-msgid "Customize the Calendar panel to display clocks, weather, and date sections."
-msgstr "Personaliza el panel del calendario para mostrar las secciones de relojes, clima y fecha."
+msgid ""
+"Customize the Calendar panel to display clocks, weather, and date sections."
+msgstr ""
+"Personaliza el panel del calendario para mostrar las secciones de relojes, "
+"clima y fecha."
 
 #: prefs.js:904
 msgid "Calendar settings"
@@ -252,7 +259,8 @@ msgstr "Animaciones del indicador"
 
 #: prefs.js:1043
 msgid "Configure the indicator's animation when a new notification arrives."
-msgstr "Configura la animación del indicador cuando llega una nueva notificación."
+msgstr ""
+"Configura la animación del indicador cuando llega una nueva notificación."
 
 #: prefs.js:1062 prefs.js:1413
 msgid "Left"
@@ -295,8 +303,10 @@ msgid "Section order"
 msgstr "Orden de las secciones"
 
 #: prefs.js:1310
-msgid "Customize the order of the multimedia, events, and notifications sections."
-msgstr "Personaliza el orden de las secciones multimedia, eventos y notificaciones."
+msgid ""
+"Customize the order of the multimedia, events, and notifications sections."
+msgstr ""
+"Personaliza el orden de las secciones multimedia, eventos y notificaciones."
 
 #: prefs.js:1335 prefs.js:1352 prefs.js:1369 prefs.js:1393 prefs.js:1413
 msgid "Don't Show"
@@ -379,6 +389,7 @@ msgid "Customize the direction, duration, and animation curve."
 msgstr "Personaliza la dirección, duración y curva de la animación."
 
 #: prefs.js:1662
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
 msgid "Preview Notification"
 msgstr "Vista previa de la notificación"
 
@@ -467,6 +478,7 @@ msgid "Panel"
 msgstr "Panel"
 
 #: prefs.js:1898
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
 msgid "Banner"
 msgstr "Banner"
 
@@ -485,3 +497,409 @@ msgstr "Perfiles"
 #: prefs.js:1922
 msgid "About"
 msgstr "Acerca de"
+
+#: metadata.json
+#, fuzzy
+msgid "Re: Notification Center"
+msgstr "Solo en el centro de notificaciones"
+
+#: metadata.json
+msgid ""
+"Move the notification center to the top panel with customizable appearance, "
+"behavior, and notification management.\n"
+"\n"
+"This is a fork of Notification Center by Selenium-H."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Semitransparency"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Enable semitransparency for the Notification Center panel."
+msgstr "Activa o desactiva las animaciones de los banners de notificación."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Enable semitransparency for the Calendar menu."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Media Controls"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Select the position for show on Notification Center."
+msgstr "Personaliza los atajos de teclado del centro de notificaciones."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Notifications List"
+msgstr "No hay notificaciones"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Events List"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Calendar Events"
+msgstr "Ajustes del calendario"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Select a position for the Calendar's list of events."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Side Panel"
+msgstr "Panel"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Hide panel beside Calendar if empty."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Position"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Show Calendar on the left."
+msgstr "Para todas las aplicaciones de la lista"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Show events only if there are any."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Sections Order"
+msgstr "Orden de las secciones"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Order of sections in Notification Center."
+msgstr "Solo en el centro de notificaciones"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Do Not Disturb Toggle"
+msgstr "Modo No molestar activado"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Clear All Button"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Select the alignment to display in the Notification Center."
+msgstr "Personaliza los atajos de teclado del centro de notificaciones."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Autoclose"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Close Notification Center when focus is switched."
+msgstr "Restablecer Re: Notification Center."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Show/Hide Panel"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Shortcut key to display the Notification Center panel."
+msgstr "Personaliza los atajos de teclado del centro de notificaciones."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Turn On/Off Do Not Disturb"
+msgstr "Si el modo No molestar está desactivado"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Shortcut key to turn \"Do Not Disturb\" On/Off."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Clear All Notifications"
+msgstr "No hay notificaciones"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Shortcut key to clear all notifications from the Notification Center."
+msgstr "Personaliza los atajos de teclado del centro de notificaciones."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Maximum Height"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Select the maximum height (in %) of Notification Center."
+msgstr "Personaliza los atajos de teclado del centro de notificaciones."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Clock Section"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Hide the world clock section in the calendar."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Weather Section"
+msgstr "Ajustes de los banners"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Hide the Weather section in the calendar."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Date Section"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Hide the Date section in the calendar."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Select where notification banners appear on the screen."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Entrance Animation"
+msgstr "Animaciones del indicador"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Enable visual effects when new notifications arrive."
+msgstr "Personaliza el indicador cuando llega una nueva notificación."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Exit Animation"
+msgstr "Animación"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Enable visual effects when hiding or dismissing notifications."
+msgstr "Activa o desactiva las animaciones de los banners de notificación."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Direction"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Where notification banners should start moving on the screen."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Duration"
+msgstr "Información"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Duration of the banner animation in milliseconds."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Style"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Select the animation style for the incoming notification."
+msgstr "Activa o desactiva las animaciones de los banners de notificación."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Transparency"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Enable transparency for notification banners."
+msgstr "Activa o desactiva las animaciones de los banners de notificación."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Transparency Level"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Swipe right to increase the transparency of the notification banners."
+msgstr "Activa o desactiva las animaciones de los banners de notificación."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Indicator Position"
+msgstr "Animaciones del indicador"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Notification Center indicator position on top panel."
+msgstr "Personaliza el indicador del panel superior."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Icon Index"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Location of the notification icon within the panel."
+msgstr "Personaliza el indicador del panel superior."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Individual Icons"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Show individual icons for each section on panel."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Dynamic Icons"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Change icons depending if there is notification or not."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Autohide Icons"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Autohide notification indicator on panel."
+msgstr "Personaliza el indicador del panel superior."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Badge Style"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "When new notification arrives."
+msgstr "Personaliza el indicador cuando llega una nueva notificación."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Include Events"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "It also includes events in the notifications."
+msgstr "Esta es una notificación de prueba."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Icon Blinking"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Number of times panel icon blinks on new notification."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Blink Interval (ms)"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Blink time interval (in milliseconds)."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Animate Icon"
+msgstr "Animación"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Show an animation when a new notification arrives."
+msgstr ""
+"Configura la animación del indicador cuando llega una nueva notificación."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Dots or Counters"
+msgstr "Abajo al centro"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Show Dots or Counts till all notifications are cleared."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Use Middle Button"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Middle click panel icon to toggle Do Not Disturb."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Applications List"
+msgstr "Lista de aplicaciones"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "List of all selected applications."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Application Names List"
+msgstr "Lista de aplicaciones"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "List of Names of application to ignore notifications from."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Scripts List"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "List of sripts for selected applications."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "When a new notification arrive."
+msgstr "Personaliza el indicador cuando llega una nueva notificación."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Use Script"
+msgstr "Selecciona un archivo de script"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Run scripts on new notification."
+msgstr "Esta es una notificación de prueba."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Signals the extension to reload"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Signals the extension to reload."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Signals the extension to reload Application Profiles"
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Signals the extension to reload Application Profiles."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+#, fuzzy
+msgid "Try out how the notification banners look."
+msgstr "Personaliza los banners de notificación."
