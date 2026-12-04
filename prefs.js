@@ -164,14 +164,14 @@ const PrefsForAppList = GObject.registerClass(
     createSettingsGroup() {
       return this._utils.createPreferencesGroup({
         title: _("For all apps on the list"),
-        description: _("Apply these settings to for all apps in the list."),
+        description: _("Apply these settings to all apps in the list."),
       });
     }
 
     createScriptGroup() {
       const data = {
         title: _("For selected app"),
-        description: _("Select a app from the list to set up a script."),
+        description: _("Select an app from the list to set up a script."),
         label: _("Browse"),
       };
 
@@ -1378,7 +1378,7 @@ const PrefsForNotifications = GObject.registerClass(
     _createSettingsPanelGroup() {
       return this._utils.createPreferencesGroup({
         title: _("Main panel settings"),
-        description: _("Custome the main panel."),
+        description: _("Customize the main panel."),
       });
     }
 

@@ -1,580 +1,490 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
+# This file is distributed under the same license as the Re: Notification Center package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Re: Notification Center 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-05-31 12:04+0530\n"
+"POT-Creation-Date: 2026-12-04 00:13-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: notification-center@Selenium-H/extension.js:100
-#: notification-center@Selenium-H/prefsGtk3.js:556
-#: notification-center@Selenium-H/prefsGtk4.js:550
+#: extension.js:179 prefs.js:301
 msgid "Clear"
 msgstr ""
 
-#: notification-center@Selenium-H/extension.js:102
+#: extension.js:185
 msgid "No Notifications"
 msgstr ""
 
-#: notification-center@Selenium-H/extension.js:440
-msgid "No Events"
+#: extension.js:929
+msgid "Do Not Disturb mode enabled"
 msgstr ""
 
-#: notification-center@Selenium-H/prefsGtk3.js:68
-#: notification-center@Selenium-H/prefsGtk3.js:77
-#: notification-center@Selenium-H/prefsGtk4.js:66
-#: notification-center@Selenium-H/prefsGtk4.js:78
-msgid "Preferences"
+#: extension.js:929
+msgid "Do Not Disturb mode disabled"
 msgstr ""
 
-#: notification-center@Selenium-H/prefsGtk3.js:69
-#: notification-center@Selenium-H/prefsGtk3.js:87
-#: notification-center@Selenium-H/prefsGtk4.js:67
-#: notification-center@Selenium-H/prefsGtk4.js:87
-msgid "Help"
+#: extension.js:951
+msgid "This is a test notification."
 msgstr ""
 
-#: notification-center@Selenium-H/prefsGtk3.js:70
-#: notification-center@Selenium-H/prefsGtk4.js:68
-msgid "About"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:126
-#: notification-center@Selenium-H/prefsGtk4.js:121
-msgid "Reset Notification Center Extension"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:138
-#: notification-center@Selenium-H/prefsGtk4.js:133
-msgid "Reset Notification Center to defaults?"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:139
-#: notification-center@Selenium-H/prefsGtk4.js:134
-msgid ""
-"Resetting the extension will discard the current preferences configuration "
-"and restore default one."
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:214
-#: notification-center@Selenium-H/prefsGtk4.js:209
-msgid "Update"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:218
-#: notification-center@Selenium-H/prefsGtk4.js:213
-msgid "Notifications"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:219
-#: notification-center@Selenium-H/prefsGtk4.js:214
-msgid "Calendar"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:220
-#: notification-center@Selenium-H/prefsGtk4.js:215
-msgid "Indicator"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:221
-#: notification-center@Selenium-H/prefsGtk4.js:216
-msgid "Profiles"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:352
-#: notification-center@Selenium-H/prefsGtk4.js:346
-msgid "Custom script location for"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:375
-#: notification-center@Selenium-H/prefsGtk4.js:369
-msgid "Choose an application"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:433
-#: notification-center@Selenium-H/prefsGtk4.js:427
+#: prefs.js:159
 msgid "Application List"
 msgstr ""
 
-#: notification-center@Selenium-H/prefsGtk3.js:532
-#: notification-center@Selenium-H/prefsGtk4.js:526
-msgid "Choose a Script file"
+#: prefs.js:160
+msgid "Add or remove apps from the list."
 msgstr ""
 
-#: notification-center@Selenium-H/prefsGtk3.js:533
-#: notification-center@Selenium-H/prefsGtk3.js:555
-#: notification-center@Selenium-H/prefsGtk4.js:527
-#: notification-center@Selenium-H/prefsGtk4.js:549
-msgid "Set"
+#: prefs.js:166
+msgid "For all apps on the list"
 msgstr ""
 
-#: notification-center@Selenium-H/prefsGtk3.js:552
-#: notification-center@Selenium-H/prefsGtk4.js:546
-msgid "     Add    "
+#: prefs.js:167
+msgid "Apply these settings to all apps in the list."
 msgstr ""
 
-#: notification-center@Selenium-H/prefsGtk3.js:553
-#: notification-center@Selenium-H/prefsGtk4.js:547
-msgid " Remove "
+#: prefs.js:173
+msgid "For selected app"
 msgstr ""
 
-#: notification-center@Selenium-H/prefsGtk3.js:557
-#: notification-center@Selenium-H/prefsGtk4.js:551
+#: prefs.js:174
+msgid "Select an app from the list to set up a script."
+msgstr ""
+
+#: prefs.js:175
 msgid "Browse"
 msgstr ""
 
-#: notification-center@Selenium-H/prefsGtk3.js:564
-#: notification-center@Selenium-H/prefsGtk4.js:558
-msgid "No application selected"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:599
-#: notification-center@Selenium-H/prefsGtk4.js:593
-msgid "For All Applications on the List"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:601
-#: notification-center@Selenium-H/prefsGtk4.js:595
-msgid "Show them"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:601
-#: notification-center@Selenium-H/prefsGtk4.js:595
-msgid "Show counts only"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:601
-#: notification-center@Selenium-H/prefsGtk4.js:595
-msgid "Show banner only"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:601
-#: notification-center@Selenium-H/prefsGtk4.js:595
-msgid "Ignore them"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:604
-#: notification-center@Selenium-H/prefsGtk4.js:598
-msgid "For Selected Application"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:645
-#: notification-center@Selenium-H/prefsGtk4.js:639
-msgid "Only In Notification Center"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:645
-#: notification-center@Selenium-H/prefsGtk4.js:639
-msgid "Below Calendar"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:645
-#: notification-center@Selenium-H/prefsGtk4.js:639
-msgid "Beside Calendar"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:684
-#: notification-center@Selenium-H/prefsGtk3.js:784
-#: notification-center@Selenium-H/prefsGtk4.js:677
-#: notification-center@Selenium-H/prefsGtk4.js:776
-msgid "Left"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:684
-#: notification-center@Selenium-H/prefsGtk3.js:784
-#: notification-center@Selenium-H/prefsGtk4.js:677
-#: notification-center@Selenium-H/prefsGtk4.js:776
-msgid "Center"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:684
-#: notification-center@Selenium-H/prefsGtk3.js:784
-#: notification-center@Selenium-H/prefsGtk4.js:677
-#: notification-center@Selenium-H/prefsGtk4.js:776
-msgid "Right"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:688
-#: notification-center@Selenium-H/prefsGtk4.js:681
-msgid "No"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:688
-#: notification-center@Selenium-H/prefsGtk4.js:681
-msgid "Yes"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:688
-#: notification-center@Selenium-H/prefsGtk4.js:681
-msgid "If Do Not Disturb is Off"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:689
-#: notification-center@Selenium-H/prefsGtk4.js:682
-msgid "Show Nothing"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:689
-#: notification-center@Selenium-H/prefsGtk4.js:682
-msgid "Show Dot"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:689
-#: notification-center@Selenium-H/prefsGtk4.js:682
-msgid "Show Count"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:780
-#: notification-center@Selenium-H/prefsGtk3.js:781
-#: notification-center@Selenium-H/prefsGtk3.js:782
-#: notification-center@Selenium-H/prefsGtk3.js:783
-#: notification-center@Selenium-H/prefsGtk3.js:784
-#: notification-center@Selenium-H/prefsGtk4.js:772
-#: notification-center@Selenium-H/prefsGtk4.js:773
-#: notification-center@Selenium-H/prefsGtk4.js:774
-#: notification-center@Selenium-H/prefsGtk4.js:775
-#: notification-center@Selenium-H/prefsGtk4.js:776
-msgid "Don't Show"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:780
-#: notification-center@Selenium-H/prefsGtk3.js:781
-#: notification-center@Selenium-H/prefsGtk3.js:782
-#: notification-center@Selenium-H/prefsGtk4.js:772
-#: notification-center@Selenium-H/prefsGtk4.js:773
-#: notification-center@Selenium-H/prefsGtk4.js:774
-msgid "At The Top"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:780
-#: notification-center@Selenium-H/prefsGtk3.js:781
-#: notification-center@Selenium-H/prefsGtk3.js:782
-#: notification-center@Selenium-H/prefsGtk4.js:772
-#: notification-center@Selenium-H/prefsGtk4.js:773
-#: notification-center@Selenium-H/prefsGtk4.js:774
-msgid "In The Middle"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:780
-#: notification-center@Selenium-H/prefsGtk3.js:781
-#: notification-center@Selenium-H/prefsGtk3.js:782
-#: notification-center@Selenium-H/prefsGtk4.js:772
-#: notification-center@Selenium-H/prefsGtk4.js:773
-#: notification-center@Selenium-H/prefsGtk4.js:774
-msgid "At The Bottom"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:783
-#: notification-center@Selenium-H/prefsGtk4.js:775
-msgid "On Top"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:783
-#: notification-center@Selenium-H/prefsGtk4.js:775
-msgid "At Bottom"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:786
-#: notification-center@Selenium-H/prefsGtk4.js:778
-msgid "Alt Key"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:786
-#: notification-center@Selenium-H/prefsGtk4.js:778
-msgid "Ctrl Key"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:786
-#: notification-center@Selenium-H/prefsGtk4.js:778
-msgid "Shift Key"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:786
-#: notification-center@Selenium-H/prefsGtk4.js:778
-msgid "Super Key"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Top Left"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Top Center"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Top Right"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Middle Left"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Middle Center"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Middle Right"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Bottom Left"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Bottom Center"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Bottom Right"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:864
-#: notification-center@Selenium-H/prefsGtk4.js:856
-msgid "Extension is upgraded to Version  "
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:865
-#: notification-center@Selenium-H/prefsGtk4.js:857
-msgid ""
-"A Reset to default preferences is needed for upgrading to this version. "
-"Please Reset the extension by clicking the button below."
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:883
-#: notification-center@Selenium-H/prefsGtk4.js:875
-msgid "Upgraded Successfully"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:884
-#: notification-center@Selenium-H/prefsGtk4.js:876
-msgid "Version"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk4.js:373
+#: prefs.js:192 prefs.js:483
 msgid "Add"
 msgstr ""
 
-#: notification-center@Selenium-H/prefsGtk4.js:530
+#: prefs.js:193
+msgid "Remove"
+msgstr ""
+
+#: prefs.js:210
+msgid "Show them"
+msgstr ""
+
+#: prefs.js:210
+msgid "Show counts only"
+msgstr ""
+
+#: prefs.js:210
+msgid "Show banner only"
+msgstr ""
+
+#: prefs.js:210
+msgid "Ignore them"
+msgstr ""
+
+#: prefs.js:261 prefs.js:366
+msgid "No application selected"
+msgstr ""
+
+#: prefs.js:280
+msgid "Select the file location"
+msgstr ""
+
+#: prefs.js:281
+msgid "/home/Documents/"
+msgstr ""
+
+#: prefs.js:302 prefs.js:565
+msgid "Set"
+msgstr ""
+
+#: prefs.js:360
+msgid "Custom script location for"
+msgstr ""
+
+#: prefs.js:465
+msgid "Choose an application"
+msgstr ""
+
+#: prefs.js:482 prefs.js:566 prefs.js:778
 msgid "Cancel"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:57
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:58
-msgid "Show Media Section on Notification Center"
+#: prefs.js:556
+msgid "Choose a Script file"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:63
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:64
-msgid "Show Notifications list on Notification Center"
+#: prefs.js:635
+msgid "Information"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:69
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:70
-msgid "Show Events list on Notification Center"
+#: prefs.js:636
+msgid "Get all the official documentation."
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:75
-msgid "Also, Show Events List"
+#: prefs.js:643 prefs.js:715
+msgid "Reset preferences"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:76
-msgid "Also, show Events List"
+#: prefs.js:644
+msgid "Restore the extension's settings to their default values."
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:81
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:82
-msgid "Hide space beside Calendar if empty"
+#: prefs.js:651
+msgid "Support and Help"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:87
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:88
-msgid "Show Calendar on Left"
+#: prefs.js:652
+msgid "Report a problem or request help."
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:93
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:94
-msgid "Hide Events List If Empty"
+#: prefs.js:701
+msgid "Github Repository"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:99
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:100
-msgid "Order of sections in Notification Center"
+#: prefs.js:702
+msgid "Go to the extension's developer page."
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:105
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:106
-msgid "Do Not Disturb menu position"
+#: prefs.js:716
+msgid "Reset RE: Notification Center Extension."
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:111
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:112
-msgid "Clear All Button position"
+#: prefs.js:717
+msgid "Reset settings"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:117
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:118
-msgid "Close Notification Center when focus is switched"
+#: prefs.js:744
+msgid "Generate a report"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:125
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:126
-msgid "Shortcut key combiation to show Notification Center"
+#: prefs.js:745
+msgid "Found an issue, and I think I’ve got a fix."
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:131
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:132
-msgid "Maximum height of Notification Center ( in % )"
+#: prefs.js:758
+msgid "Get Help"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:137
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:138
-msgid "Hide Clock Section"
+#: prefs.js:759
+msgid "Ask about a problem with the extension."
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:143
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:144
-msgid "Hide Weather Section"
+#: prefs.js:772
+msgid "Reset preferences?"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:149
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:150
-msgid "Hide Date Section"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:155
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:156
-msgid "Notification Banner position"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:161
-msgid "Notification Center icon position on panel"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:162
-msgid "Notifications Center icon position"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:167
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:168
-msgid "Position of notification icon in panel box"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:173
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:174
-msgid "Show individual icons for each section on panel"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:179
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:180
-msgid "Change icons depending if there is notification or not"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:185
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:186
-msgid "AutoHide notification indicator on panel"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:191
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:192
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:251
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:252
-msgid "When new notification arrives"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:197
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:198
-msgid "Include events in above case"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:203
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:204
-msgid "Number of times panel icon blinks on new notification"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:209
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:210
-msgid "Blink Time Interval ( in milliseconds )"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:215
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:216
-msgid "Animate icon when new notification arrives"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:221
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:222
-msgid "Show Dots or Counts till all notifications are cleared"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:227
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:228
-msgid "Middle click panel icon to toggle Do Not Disturb"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:233
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:234
-msgid "List of applications"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:239
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:240
-msgid "List of Names of application to ignore notifications from"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:245
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:246
-msgid "List of Scripts for applications"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:257
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:258
-msgid "Run scripts on new notification"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:265
-msgid "Version of Current Extension"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:266
+#: prefs.js:773
 msgid ""
-"Provided to ensure that extension is stopped incase of autoupdate from "
-"previous version to prevent unwanted effects"
+"This will discard your current configuration and restore the default "
+"preferences."
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:271
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:272
-msgid "Signals the extension to reload"
+#: prefs.js:779
+msgid "Reset"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:277
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:278
-msgid "Signals the extension to reload Application Profiles"
+#: prefs.js:797
+msgid "Preferences reset"
 msgstr ""
 
-msgid "Detach notification center to top panel and customizations.Please reset the extension after updating.\nThe Extension will stop when upgraded to an incompatible version.\nIn that case an Update tab is created to easily reset the extension.\nA Reset button is also always present in Preferences option in the Top Right Application menu of the extension preferences window."
+#: prefs.js:798
+msgid "All preferences have been restored to their default values."
 msgstr ""
 
-msgid "Detach notification center to top panel and customizations."
+#: prefs.js:807
+msgid "OK"
+msgstr ""
+
+#: prefs.js:855
+msgid "Calendar Panel Sections"
+msgstr ""
+
+#: prefs.js:856
+msgid ""
+"Customize the Calendar panel to display clocks, weather, and date sections."
+msgstr ""
+
+#: prefs.js:904
+msgid "Calendar settings"
+msgstr ""
+
+#: prefs.js:905
+msgid "Customize the Calendar settings."
+msgstr ""
+
+#: prefs.js:917
+msgid "Only In Notification Center"
+msgstr ""
+
+#: prefs.js:917
+msgid "Below Calendar"
+msgstr ""
+
+#: prefs.js:917
+msgid "Beside Calendar"
+msgstr ""
+
+#: prefs.js:1028
+msgid "Indicator Settings"
+msgstr ""
+
+#: prefs.js:1029
+msgid "Customize the indicator on the top panel."
+msgstr ""
+
+#: prefs.js:1035
+msgid "Indicator Notifications"
+msgstr ""
+
+#: prefs.js:1036
+msgid "Customize the indicator when a new notification arrives."
+msgstr ""
+
+#: prefs.js:1042
+msgid "Indicator Animations"
+msgstr ""
+
+#: prefs.js:1043
+msgid "Configure the indicator's animation when a new notification arrives."
+msgstr ""
+
+#: prefs.js:1062 prefs.js:1413
+msgid "Left"
+msgstr ""
+
+#: prefs.js:1062 prefs.js:1413
+msgid "Center"
+msgstr ""
+
+#: prefs.js:1062 prefs.js:1413
+msgid "Right"
+msgstr ""
+
+#: prefs.js:1163
+msgid "No"
+msgstr ""
+
+#: prefs.js:1163
+msgid "Yes"
+msgstr ""
+
+#: prefs.js:1163
+msgid "If Do Not Disturb is Off"
+msgstr ""
+
+#: prefs.js:1183
+msgid "Show Nothing"
+msgstr ""
+
+#: prefs.js:1183
+msgid "Show Dot"
+msgstr ""
+
+#: prefs.js:1183
+msgid "Show Count"
+msgstr ""
+
+#: prefs.js:1309
+msgid "Section order"
+msgstr ""
+
+#: prefs.js:1310
+msgid ""
+"Customize the order of the multimedia, events, and notifications sections."
+msgstr ""
+
+#: prefs.js:1335 prefs.js:1352 prefs.js:1369 prefs.js:1393 prefs.js:1413
+msgid "Don't Show"
+msgstr ""
+
+#: prefs.js:1335 prefs.js:1352 prefs.js:1369
+msgid "At The Top"
+msgstr ""
+
+#: prefs.js:1335 prefs.js:1352 prefs.js:1369
+msgid "In The Middle"
+msgstr ""
+
+#: prefs.js:1335 prefs.js:1352 prefs.js:1369
+msgid "At The Bottom"
+msgstr ""
+
+#: prefs.js:1380
+msgid "Main panel settings"
+msgstr ""
+
+#: prefs.js:1381
+msgid "Customize the main panel."
+msgstr ""
+
+#: prefs.js:1393
+msgid "On Top"
+msgstr ""
+
+#: prefs.js:1393
+msgid "At Bottom"
+msgstr ""
+
+#: prefs.js:1488
+msgid "Notification Center Hotkeys"
+msgstr ""
+
+#: prefs.js:1489
+msgid "Customize the hotkeys in the Notification Center."
+msgstr ""
+
+#: prefs.js:1501 prefs.js:1515 prefs.js:1529
+msgid "Alt Key"
+msgstr ""
+
+#: prefs.js:1501 prefs.js:1515 prefs.js:1529
+msgid "Ctrl Key"
+msgstr ""
+
+#: prefs.js:1501 prefs.js:1515 prefs.js:1529
+msgid "Shift Key"
+msgstr ""
+
+#: prefs.js:1501 prefs.js:1515 prefs.js:1529
+msgid "Super Key"
+msgstr ""
+
+#: prefs.js:1641
+msgid "Banner Settings"
+msgstr ""
+
+#: prefs.js:1642
+msgid "Customize the notification banners."
+msgstr ""
+
+#: prefs.js:1648
+msgid "Animation"
+msgstr ""
+
+#: prefs.js:1649
+msgid "Enable or disable the animations for notification banners."
+msgstr ""
+
+#: prefs.js:1655
+msgid "Animation Options"
+msgstr ""
+
+#: prefs.js:1656
+msgid "Customize the direction, duration, and animation curve."
+msgstr ""
+
+#: prefs.js:1662
+msgid "Preview Notification"
+msgstr ""
+
+#: prefs.js:1663
+msgid "Display a temporary notification preview."
+msgstr ""
+
+#: prefs.js:1676
+msgid "Top Left"
+msgstr ""
+
+#: prefs.js:1677
+msgid "Top Center"
+msgstr ""
+
+#: prefs.js:1678
+msgid "Top Right"
+msgstr ""
+
+#: prefs.js:1679
+msgid "Middle Left"
+msgstr ""
+
+#: prefs.js:1680
+msgid "Middle Center"
+msgstr ""
+
+#: prefs.js:1681
+msgid "Middle Right"
+msgstr ""
+
+#: prefs.js:1682
+msgid "Bottom Left"
+msgstr ""
+
+#: prefs.js:1683
+msgid "Bottom Center"
+msgstr ""
+
+#: prefs.js:1684
+msgid "Bottom Right"
+msgstr ""
+
+#: prefs.js:1778
+msgid "On the left"
+msgstr ""
+
+#: prefs.js:1778
+msgid "From the top"
+msgstr ""
+
+#: prefs.js:1778
+msgid "On the right"
+msgstr ""
+
+#: prefs.js:1778
+msgid "From the bottom"
+msgstr ""
+
+#: prefs.js:1821
+msgid "Smooth"
+msgstr ""
+
+#: prefs.js:1821
+msgid "Smooth Plus"
+msgstr ""
+
+#: prefs.js:1821
+msgid "Overshoot"
+msgstr ""
+
+#: prefs.js:1821
+msgid "Elastic"
+msgstr ""
+
+#: prefs.js:1821
+msgid "Bounce"
+msgstr ""
+
+#: prefs.js:1838
+msgid "Show"
+msgstr ""
+
+#: prefs.js:1892
+msgid "Panel"
+msgstr ""
+
+#: prefs.js:1898
+msgid "Banner"
+msgstr ""
+
+#: prefs.js:1904
+msgid "Calendar"
+msgstr ""
+
+#: prefs.js:1910
+msgid "Indicator"
+msgstr ""
+
+#: prefs.js:1916
+msgid "Profiles"
+msgstr ""
+
+#: prefs.js:1922
+msgid "About"
 msgstr ""

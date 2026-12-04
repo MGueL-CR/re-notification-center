@@ -1,0 +1,490 @@
+# Spanish translations for Re: Notification Center package.
+# Copyright (C) 2026 THE Re: Notification Center'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Re: Notification Center package.
+# Miguel Mejías A. <mguel.dev@proton.me>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Re: Notification Center 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 00:13-0600\n"
+"PO-Revision-Date: 2026-12-04 00:29-0600\n"
+"Last-Translator: Miguel Mejías A. <mguel.dev@proton.me>\n"
+"Language-Team: Spanish <es@tp.org.es>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: extension.js:179 prefs.js:301
+msgid "Clear"
+msgstr ""
+
+#: extension.js:185
+msgid "No Notifications"
+msgstr ""
+
+#: extension.js:929
+msgid "Do Not Disturb mode enabled"
+msgstr ""
+
+#: extension.js:929
+msgid "Do Not Disturb mode disabled"
+msgstr ""
+
+#: extension.js:951
+msgid "This is a test notification."
+msgstr ""
+
+#: prefs.js:159
+msgid "Application List"
+msgstr ""
+
+#: prefs.js:160
+msgid "Add or remove apps from the list."
+msgstr ""
+
+#: prefs.js:166
+msgid "For all apps on the list"
+msgstr ""
+
+#: prefs.js:167
+msgid "Apply these settings to all apps in the list."
+msgstr ""
+
+#: prefs.js:173
+msgid "For selected app"
+msgstr ""
+
+#: prefs.js:174
+msgid "Select an app from the list to set up a script."
+msgstr ""
+
+#: prefs.js:175
+msgid "Browse"
+msgstr ""
+
+#: prefs.js:192 prefs.js:483
+msgid "Add"
+msgstr ""
+
+#: prefs.js:193
+msgid "Remove"
+msgstr ""
+
+#: prefs.js:210
+msgid "Show them"
+msgstr ""
+
+#: prefs.js:210
+msgid "Show counts only"
+msgstr ""
+
+#: prefs.js:210
+msgid "Show banner only"
+msgstr ""
+
+#: prefs.js:210
+msgid "Ignore them"
+msgstr ""
+
+#: prefs.js:261 prefs.js:366
+msgid "No application selected"
+msgstr ""
+
+#: prefs.js:280
+msgid "Select the file location"
+msgstr ""
+
+#: prefs.js:281
+msgid "/home/Documents/"
+msgstr ""
+
+#: prefs.js:302 prefs.js:565
+msgid "Set"
+msgstr ""
+
+#: prefs.js:360
+msgid "Custom script location for"
+msgstr ""
+
+#: prefs.js:465
+msgid "Choose an application"
+msgstr ""
+
+#: prefs.js:482 prefs.js:566 prefs.js:778
+msgid "Cancel"
+msgstr ""
+
+#: prefs.js:556
+msgid "Choose a Script file"
+msgstr ""
+
+#: prefs.js:635
+msgid "Information"
+msgstr ""
+
+#: prefs.js:636
+msgid "Get all the official documentation."
+msgstr ""
+
+#: prefs.js:643 prefs.js:715
+msgid "Reset preferences"
+msgstr ""
+
+#: prefs.js:644
+msgid "Restore the extension's settings to their default values."
+msgstr ""
+
+#: prefs.js:651
+msgid "Support and Help"
+msgstr ""
+
+#: prefs.js:652
+msgid "Report a problem or request help."
+msgstr ""
+
+#: prefs.js:701
+msgid "Github Repository"
+msgstr ""
+
+#: prefs.js:702
+msgid "Go to the extension's developer page."
+msgstr ""
+
+#: prefs.js:716
+msgid "Reset RE: Notification Center Extension."
+msgstr ""
+
+#: prefs.js:717
+msgid "Reset settings"
+msgstr ""
+
+#: prefs.js:744
+msgid "Generate a report"
+msgstr ""
+
+#: prefs.js:745
+msgid "Found an issue, and I think I’ve got a fix."
+msgstr ""
+
+#: prefs.js:758
+msgid "Get Help"
+msgstr ""
+
+#: prefs.js:759
+msgid "Ask about a problem with the extension."
+msgstr ""
+
+#: prefs.js:772
+msgid "Reset preferences?"
+msgstr ""
+
+#: prefs.js:773
+msgid ""
+"This will discard your current configuration and restore the default "
+"preferences."
+msgstr ""
+
+#: prefs.js:779
+msgid "Reset"
+msgstr ""
+
+#: prefs.js:797
+msgid "Preferences reset"
+msgstr ""
+
+#: prefs.js:798
+msgid "All preferences have been restored to their default values."
+msgstr ""
+
+#: prefs.js:807
+msgid "OK"
+msgstr ""
+
+#: prefs.js:855
+msgid "Calendar Panel Sections"
+msgstr ""
+
+#: prefs.js:856
+msgid ""
+"Customize the Calendar panel to display clocks, weather, and date sections."
+msgstr ""
+
+#: prefs.js:904
+msgid "Calendar settings"
+msgstr ""
+
+#: prefs.js:905
+msgid "Customize the Calendar settings."
+msgstr ""
+
+#: prefs.js:917
+msgid "Only In Notification Center"
+msgstr ""
+
+#: prefs.js:917
+msgid "Below Calendar"
+msgstr ""
+
+#: prefs.js:917
+msgid "Beside Calendar"
+msgstr ""
+
+#: prefs.js:1028
+msgid "Indicator Settings"
+msgstr ""
+
+#: prefs.js:1029
+msgid "Customize the indicator on the top panel."
+msgstr ""
+
+#: prefs.js:1035
+msgid "Indicator Notifications"
+msgstr ""
+
+#: prefs.js:1036
+msgid "Customize the indicator when a new notification arrives."
+msgstr ""
+
+#: prefs.js:1042
+msgid "Indicator Animations"
+msgstr ""
+
+#: prefs.js:1043
+msgid "Configure the indicator's animation when a new notification arrives."
+msgstr ""
+
+#: prefs.js:1062 prefs.js:1413
+msgid "Left"
+msgstr ""
+
+#: prefs.js:1062 prefs.js:1413
+msgid "Center"
+msgstr ""
+
+#: prefs.js:1062 prefs.js:1413
+msgid "Right"
+msgstr ""
+
+#: prefs.js:1163
+msgid "No"
+msgstr ""
+
+#: prefs.js:1163
+msgid "Yes"
+msgstr ""
+
+#: prefs.js:1163
+msgid "If Do Not Disturb is Off"
+msgstr ""
+
+#: prefs.js:1183
+msgid "Show Nothing"
+msgstr ""
+
+#: prefs.js:1183
+msgid "Show Dot"
+msgstr ""
+
+#: prefs.js:1183
+msgid "Show Count"
+msgstr ""
+
+#: prefs.js:1309
+msgid "Section order"
+msgstr ""
+
+#: prefs.js:1310
+msgid ""
+"Customize the order of the multimedia, events, and notifications sections."
+msgstr ""
+
+#: prefs.js:1335 prefs.js:1352 prefs.js:1369 prefs.js:1393 prefs.js:1413
+msgid "Don't Show"
+msgstr ""
+
+#: prefs.js:1335 prefs.js:1352 prefs.js:1369
+msgid "At The Top"
+msgstr ""
+
+#: prefs.js:1335 prefs.js:1352 prefs.js:1369
+msgid "In The Middle"
+msgstr ""
+
+#: prefs.js:1335 prefs.js:1352 prefs.js:1369
+msgid "At The Bottom"
+msgstr ""
+
+#: prefs.js:1380
+msgid "Main panel settings"
+msgstr ""
+
+#: prefs.js:1381
+msgid "Customize the main panel."
+msgstr ""
+
+#: prefs.js:1393
+msgid "On Top"
+msgstr ""
+
+#: prefs.js:1393
+msgid "At Bottom"
+msgstr ""
+
+#: prefs.js:1488
+msgid "Notification Center Hotkeys"
+msgstr ""
+
+#: prefs.js:1489
+msgid "Customize the hotkeys in the Notification Center."
+msgstr ""
+
+#: prefs.js:1501 prefs.js:1515 prefs.js:1529
+msgid "Alt Key"
+msgstr ""
+
+#: prefs.js:1501 prefs.js:1515 prefs.js:1529
+msgid "Ctrl Key"
+msgstr ""
+
+#: prefs.js:1501 prefs.js:1515 prefs.js:1529
+msgid "Shift Key"
+msgstr ""
+
+#: prefs.js:1501 prefs.js:1515 prefs.js:1529
+msgid "Super Key"
+msgstr ""
+
+#: prefs.js:1641
+msgid "Banner Settings"
+msgstr ""
+
+#: prefs.js:1642
+msgid "Customize the notification banners."
+msgstr ""
+
+#: prefs.js:1648
+msgid "Animation"
+msgstr ""
+
+#: prefs.js:1649
+msgid "Enable or disable the animations for notification banners."
+msgstr ""
+
+#: prefs.js:1655
+msgid "Animation Options"
+msgstr ""
+
+#: prefs.js:1656
+msgid "Customize the direction, duration, and animation curve."
+msgstr ""
+
+#: prefs.js:1662
+msgid "Preview Notification"
+msgstr ""
+
+#: prefs.js:1663
+msgid "Display a temporary notification preview."
+msgstr ""
+
+#: prefs.js:1676
+msgid "Top Left"
+msgstr ""
+
+#: prefs.js:1677
+msgid "Top Center"
+msgstr ""
+
+#: prefs.js:1678
+msgid "Top Right"
+msgstr ""
+
+#: prefs.js:1679
+msgid "Middle Left"
+msgstr ""
+
+#: prefs.js:1680
+msgid "Middle Center"
+msgstr ""
+
+#: prefs.js:1681
+msgid "Middle Right"
+msgstr ""
+
+#: prefs.js:1682
+msgid "Bottom Left"
+msgstr ""
+
+#: prefs.js:1683
+msgid "Bottom Center"
+msgstr ""
+
+#: prefs.js:1684
+msgid "Bottom Right"
+msgstr ""
+
+#: prefs.js:1778
+msgid "On the left"
+msgstr ""
+
+#: prefs.js:1778
+msgid "From the top"
+msgstr ""
+
+#: prefs.js:1778
+msgid "On the right"
+msgstr ""
+
+#: prefs.js:1778
+msgid "From the bottom"
+msgstr ""
+
+#: prefs.js:1821
+msgid "Smooth"
+msgstr ""
+
+#: prefs.js:1821
+msgid "Smooth Plus"
+msgstr ""
+
+#: prefs.js:1821
+msgid "Overshoot"
+msgstr ""
+
+#: prefs.js:1821
+msgid "Elastic"
+msgstr ""
+
+#: prefs.js:1821
+msgid "Bounce"
+msgstr ""
+
+#: prefs.js:1838
+msgid "Show"
+msgstr ""
+
+#: prefs.js:1892
+msgid "Panel"
+msgstr ""
+
+#: prefs.js:1898
+msgid "Banner"
+msgstr ""
+
+#: prefs.js:1904
+msgid "Calendar"
+msgstr ""
+
+#: prefs.js:1910
+msgid "Indicator"
+msgstr ""
+
+#: prefs.js:1916
+msgid "Profiles"
+msgstr ""
+
+#: prefs.js:1922
+msgid "About"
+msgstr ""
