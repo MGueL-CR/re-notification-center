@@ -156,12 +156,12 @@ export class Utils {
     box.append(iconImageBox);
     box.append(widgets.appLabel);
 
-    if (widgets.appVersion) {
-      box.append(widgets.appVersion);
-    }
-
     if (widgets.appDescription) {
       box.append(widgets.appDescription);
+    }
+
+    if (widgets.appVersion) {
+      box.append(widgets.appVersion);
     }
 
     prefsRow.set_child(box);

@@ -608,7 +608,7 @@ msgstr "Activar o desactivar No molestar"
 
 #: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
 msgid "Shortcut key to turn \"Do Not Disturb\" On/Off."
-msgstr "Activar o desactivar el esdado de «No molestar»."
+msgstr "Activar o desactivar el estado de «No molestar»."
 
 #: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
 msgid "Clear All Notifications"

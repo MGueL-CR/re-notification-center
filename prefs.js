@@ -175,10 +175,7 @@ const PrefsForAppList = GObject.registerClass(
         label: _("Browse"),
       };
 
-      const group = this._utils.createPreferencesGroup({
-        title: data.title,
-        description: data.description,
-      });
+      const group = this._utils.createPreferencesGroup(data);
 
       this.browseButton = this._utils.createButtonWithContent(data.label);
       this.browseButton.connect("clicked", () => this._fileManagementDialogWindow(0));
@@ -202,8 +199,8 @@ const PrefsForAppList = GObject.registerClass(
     createActionForBanner(group) {
       const keyData = getKeyMetadata(this._settings, "for-list");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["none", "count", "banner", "both"],
@@ -235,8 +232,8 @@ const PrefsForAppList = GObject.registerClass(
     createToggleRunScripts(group) {
       const keyData = getKeyMetadata(this._settings, "run-script");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -677,8 +674,8 @@ const PrefsForAbout = GObject.registerClass(
         width_chars: 45,
       });
 
-      const versionBadge = new Gtk.Label({
-        label: _(`Version ${this._metadata["version-name"]}`),
+      const versionOthers = new Gtk.Label({
+        label: [_("Version:"), this._metadata["version-name"], " • ", _("License:"), "GPL-3.0"].join(" "),
         css_classes: ["caption-heading", "dim-label"],
         margin_top: 4,
       });
@@ -686,7 +683,7 @@ const PrefsForAbout = GObject.registerClass(
       const widgets = {
         sensitive: true,
         appLabel: extensionName,
-        appVersion: versionBadge,
+        appVersion: versionOthers,
         appIcon: extensionIcon,
         appDescription: extensionDescription,
       };
@@ -860,8 +857,8 @@ const PrefsForCalendar = GObject.registerClass(
     hideClocksSection(group) {
       const keyData = getKeyMetadata(this._settings, "hide-clock-section");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -874,8 +871,8 @@ const PrefsForCalendar = GObject.registerClass(
     hideWeatherSection(group) {
       const keyData = getKeyMetadata(this._settings, "hide-weather-section");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -888,8 +885,8 @@ const PrefsForCalendar = GObject.registerClass(
     hideDateSection(group) {
       const keyData = getKeyMetadata(this._settings, "hide-date-section");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -909,8 +906,8 @@ const PrefsForCalendar = GObject.registerClass(
     changePositionEventsListOption(group) {
       const keyData = getKeyMetadata(this._settings, "events-position");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["dontshow", "below", "beside"],
@@ -929,8 +926,8 @@ const PrefsForCalendar = GObject.registerClass(
     changePositionCalendarOption(group) {
       const keyData = getKeyMetadata(this._settings, "calendar-on-left");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -943,8 +940,8 @@ const PrefsForCalendar = GObject.registerClass(
     showAlwaysEventsListOption(group) {
       const keyData = getKeyMetadata(this._settings, "show-events-section-if-empty");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
       };
@@ -958,8 +955,8 @@ const PrefsForCalendar = GObject.registerClass(
     showSpacesOption(group) {
       const keyData = getKeyMetadata(this._settings, "autohide-space-beside-calendar");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -972,8 +969,8 @@ const PrefsForCalendar = GObject.registerClass(
     applyCalendarTransparency(group) {
       const keyData = getKeyMetadata(this._settings, "calendar-transparency");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1054,8 +1051,8 @@ const PrefsForIndicator = GObject.registerClass(
     indicatorPositionSettings(group) {
       const keyData = getKeyMetadata(this._settings, "indicator-pos");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["left", "center", "right"],
@@ -1074,8 +1071,8 @@ const PrefsForIndicator = GObject.registerClass(
     indicatorIndexSettings(group) {
       const keyData = getKeyMetadata(this._settings, "indicator-index");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1099,8 +1096,8 @@ const PrefsForIndicator = GObject.registerClass(
     individualIconsSettings(group) {
       const keyData = getKeyMetadata(this._settings, "individual-icons");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1113,8 +1110,8 @@ const PrefsForIndicator = GObject.registerClass(
     dotsCountersSettings(group) {
       const keyData = getKeyMetadata(this._settings, "show-label");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1127,8 +1124,8 @@ const PrefsForIndicator = GObject.registerClass(
     middleButtonSettings(group) {
       const keyData = getKeyMetadata(this._settings, "middle-click-dnd");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1141,8 +1138,8 @@ const PrefsForIndicator = GObject.registerClass(
     dynamicIconsNotifications(group) {
       const keyData = getKeyMetadata(this._settings, "change-icons");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1155,8 +1152,8 @@ const PrefsForIndicator = GObject.registerClass(
     autohideIconsNotifications(group) {
       const keyData = getKeyMetadata(this._settings, "autohide");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["0", "1", "2"],
@@ -1175,8 +1172,8 @@ const PrefsForIndicator = GObject.registerClass(
     badgeStyleNotifications(group) {
       const keyData = getKeyMetadata(this._settings, "new-notification");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["none", "dot", "count"],
@@ -1195,8 +1192,8 @@ const PrefsForIndicator = GObject.registerClass(
     includesEventsNotifications(group) {
       const keyData = getKeyMetadata(this._settings, "include-events-count");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1208,8 +1205,8 @@ const PrefsForIndicator = GObject.registerClass(
     animateIconAnimations(group) {
       const keyData = getKeyMetadata(this._settings, "animate-icon");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1222,8 +1219,8 @@ const PrefsForIndicator = GObject.registerClass(
     iconBlinkingAnimations(group) {
       const keyData = getKeyMetadata(this._settings, "blink-icon");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1246,8 +1243,8 @@ const PrefsForIndicator = GObject.registerClass(
     blinkIntervalAnimations(group) {
       const keyData = getKeyMetadata(this._settings, "blink-time");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1327,8 +1324,8 @@ const PrefsForNotifications = GObject.registerClass(
     showMediaSection(group) {
       const keyData = getKeyMetadata(this._settings, "show-media");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["none", "top", "middle", "bottom"],
@@ -1344,8 +1341,8 @@ const PrefsForNotifications = GObject.registerClass(
     showNotifSection(group) {
       const keyData = getKeyMetadata(this._settings, "show-notification");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["none", "top", "middle", "bottom"],
@@ -1361,8 +1358,8 @@ const PrefsForNotifications = GObject.registerClass(
     showEventsSection(group) {
       const keyData = getKeyMetadata(this._settings, "show-events");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["none", "top", "middle", "bottom"],
@@ -1385,8 +1382,8 @@ const PrefsForNotifications = GObject.registerClass(
     showDndPositionOption(group) {
       const keyData = getKeyMetadata(this._settings, "dnd-position");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["none", "top", "bottom"],
@@ -1405,8 +1402,8 @@ const PrefsForNotifications = GObject.registerClass(
     showClearButtomOption(group) {
       const keyData = getKeyMetadata(this._settings, "clear-button-alignment");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["left", "center", "right", "hide"],
@@ -1425,8 +1422,8 @@ const PrefsForNotifications = GObject.registerClass(
     showAutoCloseOption(group) {
       const keyData = getKeyMetadata(this._settings, "autoclose-menu");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1442,8 +1439,8 @@ const PrefsForNotifications = GObject.registerClass(
     showMaxHeightOption(group) {
       const keyData = getKeyMetadata(this._settings, "max-height");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1468,8 +1465,8 @@ const PrefsForNotifications = GObject.registerClass(
     applyMainMenuTransparency(group) {
       const keyData = getKeyMetadata(this._settings, "main-menu-transparency");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1493,8 +1490,8 @@ const PrefsForNotifications = GObject.registerClass(
     showTogglePanelHotkey(group) {
       const keyData = getKeyMetadata(this._settings, "indicator-shortcut");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["<Alt>", "<Ctrl>", "<Shift>", "<Super>"],
@@ -1507,8 +1504,8 @@ const PrefsForNotifications = GObject.registerClass(
     showClearNotifsHotkey(group) {
       const keyData = getKeyMetadata(this._settings, "notifs-clear-shortcut");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["<Alt>", "<Ctrl>", "<Shift>", "<Super>"],
@@ -1521,8 +1518,8 @@ const PrefsForNotifications = GObject.registerClass(
     showToggleDndHotkey(group) {
       const keyData = getKeyMetadata(this._settings, "dnd-toggle-shortcut");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["<Alt>", "<Ctrl>", "<Shift>", "<Super>"],
@@ -1667,8 +1664,8 @@ const PrefsForBanner = GObject.registerClass(
     bannerPosition(group) {
       const keyData = getKeyMetadata(this._settings, "banner-pos");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["11", "12", "13", "21", "22", "23", "31", "32", "33"],
@@ -1697,8 +1694,8 @@ const PrefsForBanner = GObject.registerClass(
     bannerTransparency(group) {
       const keyData = getKeyMetadata(this._settings, "banner-transparency");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1714,8 +1711,8 @@ const PrefsForBanner = GObject.registerClass(
     bannerTransparencyLevel(group) {
       const keyData = getKeyMetadata(this._settings, "banner-transparency-level");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         switch: false,
         expanded: false,
@@ -1737,8 +1734,8 @@ const PrefsForBanner = GObject.registerClass(
     bannerAnimation(group) {
       const keyData = getKeyMetadata(this._settings, "banner-animation");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1753,8 +1750,8 @@ const PrefsForBanner = GObject.registerClass(
     bannerExitAnimation(group) {
       const keyData = getKeyMetadata(this._settings, "banner-exit-animation");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1770,8 +1767,8 @@ const PrefsForBanner = GObject.registerClass(
     bannerDirection(group) {
       const keyData = getKeyMetadata(this._settings, "banner-direction");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["left", "top", "right", "bottom"],
@@ -1789,8 +1786,8 @@ const PrefsForBanner = GObject.registerClass(
     bannerDuration(group) {
       const keyData = getKeyMetadata(this._settings, "banner-duration");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
       };
 
@@ -1799,7 +1796,7 @@ const PrefsForBanner = GObject.registerClass(
         upper: 1500,
         step_increment: 50,
         page_increment: 100,
-        value: keyData.currentValue, // this._settings.get_int(data.name),
+        value: keyData.currentValue,
       };
 
       const durationRow = this._utils.createSpinRow(data, values);
@@ -1813,8 +1810,8 @@ const PrefsForBanner = GObject.registerClass(
     bannerCurve(group) {
       const keyData = getKeyMetadata(this._settings, "banner-curve");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         type: keyData.type,
         items: ["ease-out-quad", "ease-out-cubic", "ease-out-back", "ease-out-elastic", "ease-out-bounce"],
@@ -1832,8 +1829,8 @@ const PrefsForBanner = GObject.registerClass(
     bannerPreview(group) {
       const keyData = getKeyMetadata(this._settings, "preview-notification-signal");
       const data = {
-        title: keyData.summary,
-        subtitle: keyData.description,
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
         name: keyData.name,
         label: _("Show"),
       };
@@ -1859,7 +1856,7 @@ export default class Prefs extends ExtensionPreferences {
 
     const toolbarView = this._createToolbarView();
 
-    window.set_default_size(750, 860);
+    window.set_default_size(-1, 860);
     window.set_content(toolbarView);
   }
 

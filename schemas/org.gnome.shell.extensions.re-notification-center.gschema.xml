@@ -206,7 +206,7 @@
 
     <key name="banner-curve" type="s">
       <default>"ease-out-quad"</default>
-      <summary>Style</summary>
+      <summary>Animation</summary>
       <description>Select the animation style for the incoming notification.</description>
     </key>
 
@@ -341,7 +341,7 @@
 
     <key name="preview-notification-signal" type="i">
       <default>0</default>
-      <summary>Preview Notification</summary>
+      <summary>Notification Banner</summary>
       <description>Try out how the notification banners look.</description>
     </key>
 
