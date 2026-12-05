@@ -32,11 +32,9 @@ export class Utils {
 
     switch (data.type) {
       case "i":
-      case true:
         value = this._settings.get_int(data.name);
         break;
       case "s":
-      case false:
         value = data.items.indexOf(this._settings.get_string(data.name));
         break;
       default:

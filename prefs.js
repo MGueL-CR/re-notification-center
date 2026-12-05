@@ -9,10 +9,10 @@ import { Utils } from "./prefsUtils.js";
 
 let gSettings = null;
 
-function reloadExtension() {
-  gSettings.get_boolean("reload-signal")
-    ? gSettings.set_boolean("reload-signal", false)
-    : gSettings.set_boolean("reload-signal", true);
+function reloadExtension(settings) {
+  settings.get_boolean("reload-signal")
+    ? settings.set_boolean("reload-signal", false)
+    : settings.set_boolean("reload-signal", true);
 }
 
 function reloadApplicationProfiles() {
@@ -43,6 +43,37 @@ function getKeyMetadata(settings, keyName) {
       values: rangeVariant.deepUnpack(),
     },
   };
+}
+
+function getSimpleComboRow(settings, utils, data, reload) {
+  const comboRow = utils.createComboRow(data);
+  comboRow.connect("notify::selected", () => {
+    if (data.type === "i") {
+      settings.set_int(data.name, comboRow.selected);
+    } else {
+      settings.set_string(data.name, data.items[comboRow.selected]);
+    }
+    if (reload) reloadExtension(settings);
+  });
+  return comboRow;
+}
+
+function getSimpleSwitchRow(settings, utils, data, reload) {
+  const switchRow = utils.createSwitchRow(data);
+  switchRow.connect("notify::active", () => {
+    settings.set_boolean(data.name, switchRow.active);
+    if (reload) reloadExtension(settings);
+  });
+  return switchRow;
+}
+
+function getSimpleSpinRow(settings, utils, data, values, reload) {
+  const spinRow = utils.createSpinRow(data, values);
+  spinRow.connect("notify::value", () => {
+    settings.set_int(data.name, spinRow.value);
+    if (reload) reloadExtension(settings);
+  });
+  return spinRow;
 }
 
 const ApplicationItem = GObject.registerClass(
@@ -237,11 +268,8 @@ const PrefsForAppList = GObject.registerClass(
         name: keyData.name,
       };
 
-      const switchRow = this._utils.createSwitchRow(data);
-      switchRow.connect("notify::active", () => {
-        this._settings.set_boolean(data.name, switchRow.active);
-        reloadExtension();
-      });
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
+
       group.add(switchRow);
     }
 
@@ -675,7 +703,7 @@ const PrefsForAbout = GObject.registerClass(
       });
 
       const versionOthers = new Gtk.Label({
-        label: [_("Version:"), this._metadata["version-name"], " • ", _("License:"), "GPL-3.0"].join(" "),
+        label: [_("Version:"), this._metadata["version-name"], " \u2022 ", _("License:"), "GPL-3.0"].join(" "),
         css_classes: ["caption-heading", "dim-label"],
         margin_top: 4,
       });
@@ -788,7 +816,7 @@ const PrefsForAbout = GObject.registerClass(
           this._settings.reset(key);
         }
 
-        reloadExtension();
+        reloadExtension(this._settings);
 
         const confirmationDialog = new Adw.MessageDialog({
           heading: _("Preferences reset"),
@@ -840,13 +868,6 @@ const PrefsForCalendar = GObject.registerClass(
       this.add(sectionsGroup);
     }
 
-    _triggerEvent(switchRow, data) {
-      switchRow.connect("notify::active", () => {
-        this._settings.set_boolean(data.name, switchRow.active);
-        reloadExtension();
-      });
-    }
-
     createSectionGroup() {
       return this._utils.createPreferencesGroup({
         title: _("Calendar Panel Sections"),
@@ -862,8 +883,7 @@ const PrefsForCalendar = GObject.registerClass(
         name: keyData.name,
       };
 
-      const switchRow = this._utils.createSwitchRow(data);
-      this._triggerEvent(switchRow, data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
 
       group.add(switchRow);
     }
@@ -876,8 +896,7 @@ const PrefsForCalendar = GObject.registerClass(
         name: keyData.name,
       };
 
-      const switchRow = this._utils.createSwitchRow(data);
-      this._triggerEvent(switchRow, data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
 
       group.add(switchRow);
     }
@@ -890,8 +909,7 @@ const PrefsForCalendar = GObject.registerClass(
         name: keyData.name,
       };
 
-      const switchRow = this._utils.createSwitchRow(data);
-      this._triggerEvent(switchRow, data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
 
       group.add(switchRow);
     }
@@ -914,11 +932,7 @@ const PrefsForCalendar = GObject.registerClass(
         model: [_("Only In Notification Center") + "  ", _("Below Calendar"), _("Beside Calendar")],
       };
 
-      const comboRow = this._utils.createComboRow(data);
-      comboRow.connect("notify::selected", () => {
-        this._settings.set_string(data.name, data.items[comboRow.selected]);
-        reloadExtension();
-      });
+      const comboRow = getSimpleComboRow(this._settings, this._utils, data, true);
 
       group.add(comboRow);
     }
@@ -931,8 +945,7 @@ const PrefsForCalendar = GObject.registerClass(
         name: keyData.name,
       };
 
-      const switchRow = this._utils.createSwitchRow(data);
-      this._triggerEvent(switchRow, data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
 
       group.add(switchRow);
     }
@@ -943,11 +956,9 @@ const PrefsForCalendar = GObject.registerClass(
         title: _(keyData.summary),
         subtitle: _(keyData.description),
         name: keyData.name,
-        type: keyData.type,
       };
 
-      const switchRow = this._utils.createSwitchRow(data);
-      this._triggerEvent(switchRow, data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
 
       group.add(switchRow);
     }
@@ -960,8 +971,7 @@ const PrefsForCalendar = GObject.registerClass(
         name: keyData.name,
       };
 
-      const switchRow = this._utils.createSwitchRow(data);
-      this._triggerEvent(switchRow, data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
 
       group.add(switchRow);
     }
@@ -974,13 +984,9 @@ const PrefsForCalendar = GObject.registerClass(
         name: keyData.name,
       };
 
-      const transparencySwitch = this._utils.createSwitchRow(data);
-      transparencySwitch.connect("notify::active", () => {
-        this._settings.set_boolean(data.name, transparencySwitch.active);
-        reloadExtension();
-      });
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
 
-      group.add(transparencySwitch);
+      group.add(switchRow);
     }
   },
 );
@@ -1041,13 +1047,6 @@ const PrefsForIndicator = GObject.registerClass(
       });
     }
 
-    _triggerEvent(switchRow, data) {
-      switchRow.connect("notify::active", () => {
-        this._settings.set_boolean(data.name, switchRow.active);
-        reloadExtension();
-      });
-    }
-
     indicatorPositionSettings(group) {
       const keyData = getKeyMetadata(this._settings, "indicator-pos");
       const data = {
@@ -1059,11 +1058,7 @@ const PrefsForIndicator = GObject.registerClass(
         model: [_("Left"), _("Center"), _("Right")],
       };
 
-      const comboRow = this._utils.createComboRow(data);
-      comboRow.connect("notify::selected", () => {
-        this._settings.set_string(data.name, data.items[comboRow.selected]);
-        reloadExtension();
-      });
+      const comboRow = getSimpleComboRow(this._settings, this._utils, data, true);
 
       group.add(comboRow);
     }
@@ -1084,11 +1079,7 @@ const PrefsForIndicator = GObject.registerClass(
         value: keyData.currentValue,
       };
 
-      const spinRow = this._utils.createSpinRow(data, values);
-      spinRow.connect("notify::value", () => {
-        this._settings.set_int(data.name, spinRow.value);
-        reloadExtension();
-      });
+      const spinRow = getSimpleSpinRow(this._settings, this._utils, data, values, true);
 
       group.add(spinRow);
     }
@@ -1101,8 +1092,7 @@ const PrefsForIndicator = GObject.registerClass(
         name: keyData.name,
       };
 
-      const switchRow = this._utils.createSwitchRow(data);
-      this._triggerEvent(switchRow, data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
 
       group.add(switchRow);
     }
@@ -1115,8 +1105,7 @@ const PrefsForIndicator = GObject.registerClass(
         name: keyData.name,
       };
 
-      const switchRow = this._utils.createSwitchRow(data);
-      this._triggerEvent(switchRow, data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
 
       group.add(switchRow);
     }
@@ -1129,8 +1118,7 @@ const PrefsForIndicator = GObject.registerClass(
         name: keyData.name,
       };
 
-      const switchRow = this._utils.createSwitchRow(data);
-      this._triggerEvent(switchRow, data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
 
       group.add(switchRow);
     }
@@ -1143,8 +1131,7 @@ const PrefsForIndicator = GObject.registerClass(
         name: keyData.name,
       };
 
-      const switchRow = this._utils.createSwitchRow(data);
-      this._triggerEvent(switchRow, data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
 
       group.add(switchRow);
     }
@@ -1160,11 +1147,7 @@ const PrefsForIndicator = GObject.registerClass(
         model: [_("No"), _("Yes"), _("If Do Not Disturb is Off")],
       };
 
-      const comboRow = this._utils.createComboRow(data);
-      comboRow.connect("notify::selected", () => {
-        this._settings.set_int(data.name, comboRow.selected);
-        reloadExtension();
-      });
+      const comboRow = getSimpleComboRow(this._settings, this._utils, data, true);
 
       group.add(comboRow);
     }
@@ -1180,11 +1163,7 @@ const PrefsForIndicator = GObject.registerClass(
         model: [_("Show Nothing"), _("Show Dot"), _("Show Count")],
       };
 
-      const comboRow = this._utils.createComboRow(data);
-      comboRow.connect("notify::selected", () => {
-        this._settings.set_string(data.name, data.items[comboRow.selected]);
-        reloadExtension();
-      });
+      const comboRow = getSimpleComboRow(this._settings, this._utils, data, true);
 
       group.add(comboRow);
     }
@@ -1197,8 +1176,8 @@ const PrefsForIndicator = GObject.registerClass(
         name: keyData.name,
       };
 
-      const switchRow = this._utils.createSwitchRow(data);
-      this._triggerEvent(switchRow, data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
+
       group.add(switchRow);
     }
 
@@ -1210,8 +1189,7 @@ const PrefsForIndicator = GObject.registerClass(
         name: keyData.name,
       };
 
-      const switchRow = this._utils.createSwitchRow(data);
-      this._triggerEvent(switchRow, data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
 
       group.add(switchRow);
     }
@@ -1232,10 +1210,7 @@ const PrefsForIndicator = GObject.registerClass(
         value: keyData.currentValue,
       };
 
-      const spinRow = this._utils.createSpinRow(data, values);
-      spinRow.connect("notify::value", () => {
-        this._settings.set_int(data.name, spinRow.value);
-      });
+      const spinRow = getSimpleSpinRow(this._settings, this._utils, data, values, true);
 
       group.add(spinRow);
     }
@@ -1256,11 +1231,7 @@ const PrefsForIndicator = GObject.registerClass(
         value: keyData.currentValue,
       };
 
-      const spinRow = this._utils.createSpinRow(data, values);
-      spinRow.connect("notify::value", () => {
-        this._settings.set_int(data.name, spinRow.value);
-        reloadExtension();
-      });
+      const spinRow = getSimpleSpinRow(this._settings, this._utils, data, values, true);
 
       group.add(spinRow);
     }
@@ -1308,17 +1279,20 @@ const PrefsForNotifications = GObject.registerClass(
       });
     }
 
-    _triggerEvent(comboRow, data) {
+    _getSpecialComboRow(data) {
+      const comboRow = this._utils.createComboRow(data);
       comboRow.connect("notify::selected", (option) => {
         this._settings.set_int(data.name, option.selected);
         this._adjustOtherSectionsKeepingThisKeyValueSame(data.name);
         this._reorderOrderOfSections();
-        reloadExtension();
+        reloadExtension(this._settings);
       });
 
       this._settings.connect(`changed::${data.name}`, () => {
         comboRow.set_selected(this._settings.get_int(data.name));
       });
+
+      return comboRow;
     }
 
     showMediaSection(group) {
@@ -1332,10 +1306,7 @@ const PrefsForNotifications = GObject.registerClass(
         model: [_("Don't Show"), _("At The Top"), _("In The Middle"), _("At The Bottom")],
       };
 
-      const comboRow = this._utils.createComboRow(data);
-      this._triggerEvent(comboRow, keyData);
-
-      group.add(comboRow);
+      group.add(this._getSpecialComboRow(data));
     }
 
     showNotifSection(group) {
@@ -1349,10 +1320,7 @@ const PrefsForNotifications = GObject.registerClass(
         model: [_("Don't Show"), _("At The Top"), _("In The Middle"), _("At The Bottom")],
       };
 
-      const comboRow = this._utils.createComboRow(data);
-      this._triggerEvent(comboRow, keyData);
-
-      group.add(comboRow);
+      group.add(this._getSpecialComboRow(data));
     }
 
     showEventsSection(group) {
@@ -1366,10 +1334,7 @@ const PrefsForNotifications = GObject.registerClass(
         model: [_("Don't Show"), _("At The Top"), _("In The Middle"), _("At The Bottom")],
       };
 
-      const comboRow = this._utils.createComboRow(data);
-      this._triggerEvent(comboRow, keyData);
-
-      group.add(comboRow);
+      group.add(this._getSpecialComboRow(data));
     }
 
     _createSettingsPanelGroup() {
@@ -1390,11 +1355,7 @@ const PrefsForNotifications = GObject.registerClass(
         model: [_("Don't Show"), _("On Top"), _("At Bottom")],
       };
 
-      const comboRow = this._utils.createComboRow(data);
-      comboRow.connect("notify::selected", () => {
-        this._settings.set_string(data.name, data.items[comboRow.selected]);
-        reloadExtension();
-      });
+      const comboRow = getSimpleComboRow(this._settings, this._utils, data, true);
 
       group.add(comboRow);
     }
@@ -1410,11 +1371,7 @@ const PrefsForNotifications = GObject.registerClass(
         model: [_("Left"), _("Center"), _("Right"), _("Don't Show")],
       };
 
-      const comboRow = this._utils.createComboRow(data);
-      comboRow.connect("notify::selected", () => {
-        this._settings.set_string(data.name, data.items[comboRow.selected]);
-        reloadExtension();
-      });
+      const comboRow = getSimpleComboRow(this._settings, this._utils, data, true);
 
       group.add(comboRow);
     }
@@ -1427,11 +1384,7 @@ const PrefsForNotifications = GObject.registerClass(
         name: keyData.name,
       };
 
-      const switchRow = this._utils.createSwitchRow(data);
-      switchRow.connect("notify::active", () => {
-        this._settings.set_boolean(data.name, switchRow.active);
-        reloadExtension();
-      });
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
 
       group.add(switchRow);
     }
@@ -1452,12 +1405,7 @@ const PrefsForNotifications = GObject.registerClass(
         value: keyData.currentValue,
       };
 
-      const spinRow = this._utils.createSpinRow(data, values);
-
-      spinRow.connect("notify::value", () => {
-        this._settings.set_int(data.name, spinRow.value);
-        reloadExtension();
-      });
+      const spinRow = getSimpleSpinRow(this._settings, this._utils, data, values, true);
 
       group.add(spinRow);
     }
@@ -1470,14 +1418,9 @@ const PrefsForNotifications = GObject.registerClass(
         name: keyData.name,
       };
 
-      const transparencySwitch = this._utils.createSwitchRow(data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
 
-      transparencySwitch.connect("notify::active", () => {
-        this._settings.set_boolean(data.name, transparencySwitch.active);
-        reloadExtension();
-      });
-
-      group.add(transparencySwitch);
+      group.add(switchRow);
     }
 
     _createShortcutGroup() {
@@ -1682,13 +1625,9 @@ const PrefsForBanner = GObject.registerClass(
         ],
       };
 
-      const positionRow = this._utils.createComboRow(data);
-      positionRow.connect("notify::selected", () => {
-        this._settings.set_string(data.name, data.items[positionRow.selected]);
-        reloadExtension();
-      });
+      const comboRow = getSimpleComboRow(this._settings, this._utils, data, true);
 
-      group.add(positionRow);
+      group.add(comboRow);
     }
 
     bannerTransparency(group) {
@@ -1699,13 +1638,9 @@ const PrefsForBanner = GObject.registerClass(
         name: keyData.name,
       };
 
-      const transparencySwitch = this._utils.createSwitchRow(data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, false);
 
-      transparencySwitch.connect("notify::active", () =>
-        this._settings.set_boolean(data.name, transparencySwitch.active),
-      );
-
-      group.add(transparencySwitch);
+      group.add(switchRow);
     }
 
     bannerTransparencyLevel(group) {
@@ -1739,12 +1674,9 @@ const PrefsForBanner = GObject.registerClass(
         name: keyData.name,
       };
 
-      const animationSwitch = this._utils.createSwitchRow(data);
-      animationSwitch.connect("notify::active", () => {
-        this._settings.set_boolean(data.name, animationSwitch.active);
-      });
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, false);
 
-      group.add(animationSwitch);
+      group.add(switchRow);
     }
 
     bannerExitAnimation(group) {
@@ -1755,13 +1687,9 @@ const PrefsForBanner = GObject.registerClass(
         name: keyData.name,
       };
 
-      const animationSwitch = this._utils.createSwitchRow(data);
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, false);
 
-      animationSwitch.connect("notify::active", () => {
-        this._settings.set_boolean(data.name, animationSwitch.active);
-      });
-
-      group.add(animationSwitch);
+      group.add(switchRow);
     }
 
     bannerDirection(group) {
@@ -1775,12 +1703,9 @@ const PrefsForBanner = GObject.registerClass(
         model: [_("On the left"), _("From the top"), _("On the right"), _("From the bottom")],
       };
 
-      const directionRow = this._utils.createComboRow(data);
-      directionRow.connect("notify::selected", () =>
-        this._settings.set_string(data.name, data.items[directionRow.selected]),
-      );
+      const comboRow = getSimpleComboRow(this._settings, this._utils, data, false);
 
-      group.add(directionRow);
+      group.add(comboRow);
     }
 
     bannerDuration(group) {
@@ -1799,12 +1724,9 @@ const PrefsForBanner = GObject.registerClass(
         value: keyData.currentValue,
       };
 
-      const durationRow = this._utils.createSpinRow(data, values);
-      durationRow.connect("notify::value", () => {
-        this._settings.set_int(data.name, durationRow.value);
-      });
+      const spinRow = getSimpleSpinRow(this._settings, this._utils, data, values, false);
 
-      group.add(durationRow);
+      group.add(spinRow);
     }
 
     bannerCurve(group) {
@@ -1818,12 +1740,9 @@ const PrefsForBanner = GObject.registerClass(
         model: [_("Smooth"), _("Smooth Plus"), _("Overshoot"), _("Elastic"), _("Bounce")],
       };
 
-      const curveRow = this._utils.createComboRow(data);
-      curveRow.connect("notify::selected", () => {
-        this._settings.set_string(data.name, data.items[curveRow.selected]);
-      });
+      const comboRow = getSimpleComboRow(this._settings, this._utils, data, false);
 
-      group.add(curveRow);
+      group.add(comboRow);
     }
 
     bannerPreview(group) {
