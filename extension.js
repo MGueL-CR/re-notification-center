@@ -127,7 +127,7 @@ const NotificationCenter = GObject.registerClass(
 
       this.eventsIcon = new St.Icon({
         style_class: "system-status-icon",
-        visible: false,
+        visible: true,
         icon_name: "x-office-calendar-symbolic",
       });
       this.mediaIcon = new St.Icon({
@@ -137,7 +137,7 @@ const NotificationCenter = GObject.registerClass(
       });
       this.notificationIcon = new St.Icon({
         style_class: "system-status-icon",
-        visible: false,
+        visible: true,
       });
       this.eventsLabel = new St.Label({
         text: "",
@@ -238,7 +238,7 @@ const NotificationCenter = GObject.registerClass(
     }
 
     animateOnNewNotification(times, op = 254, angle = 3) {
-      [this.visible, this.notificationIcon.visible] = [true, true];
+      [this.visible, this.notificationIndicatorBin.visible] = [true, true];
       if (times == 0 || this.notAnimateIcon) {
         this.notificationIcon.ease({
           duration: 150,
@@ -552,13 +552,38 @@ const NotificationCenter = GObject.registerClass(
       return isEnabled ? "notifications-disabled-symbolic" : "preferences-system-notifications-symbolic";
     }
 
+    _keepDNDIconVisible() {
+      let dndCondition = false;
+
+      switch (this.autohide) {
+        case 0:
+          dndCondition = this.showThreeIcons && (this.eventIndicatorBin.visible || this.mediaIcon.visible);
+          break;
+        case 1:
+          if (this.showThreeIcons) {
+            dndCondition = this.showThreeIcons;
+          } else {
+            dndCondition = !this.showThreeIcons && !this.notificationIndicatorBin.visible;
+          }
+          break;
+        case 2:
+        default:
+          dndCondition = dndCondition;
+          break;
+      }
+
+      if (dndCondition) {
+        this.notificationIndicatorBin.visible = dndCondition;
+        this.visible = dndCondition;
+      }
+    }
+
     loadDndStatus() {
       this.isDndOff = this.dndpref.get_boolean("show-banners");
       this.dndItem.setToggleState(!this.isDndOff);
 
       this.blinkIconStopIfBlinking();
       this.manageAutohide();
-
       this.manageIconChange("none");
 
       if (this.isDndOff) {
@@ -616,19 +641,27 @@ const NotificationCenter = GObject.registerClass(
     manageAutohide() {
       if (!this.menu.isOpen) {
         this.mediaIcon.visible = this.mediaSection._shouldShow() && this.showThreeIcons && this.mediaSectionToBeShown;
-        this.eventsIcon.visible = this.shouldShowEventsSection() && this.showThreeIcons && this.eventsSectionToBeShown;
-        this.notificationIcon.visible =
+        this.eventIndicatorBin.visible =
+          this.shouldShowEventsSection() && this.showThreeIcons && this.eventsSectionToBeShown;
+        this.notificationIndicatorBin.visible =
           (this.notificationSection._list.get_children().length && this.notificationSectionToBeShown) ||
           (this.mediaSection._shouldShow() && this.mediaSectionToBeShown && !this.showThreeIcons) ||
           (this.shouldShowEventsSection() && this.eventsSectionToBeShown && !this.showThreeIcons) ||
           !this.isDndOff * this.autohide > 1;
-        if (this.mediaIcon.visible || this.eventsIcon.visible || this.notificationIcon.visible || !this.autohide) {
+        if (
+          this.mediaIcon.visible ||
+          this.eventIndicatorBin.visible ||
+          this.notificationIndicatorBin.visible ||
+          !this.autohide
+        ) {
           this.visible = true;
-          this.notificationIcon.visible =
-            this.mediaIcon.visible || this.eventsIcon.visible ? this.notificationIcon.visible : true;
+          this.notificationIndicatorBin.visible =
+            this.mediaIcon.visible || this.eventIndicatorBin.visible ? this.notificationIndicatorBin.visible : true;
+          if (!this.isDndOff) this._keepDNDIconVisible();
           return;
         }
         this.visible = false;
+        if (!this.isDndOff) this._keepDNDIconVisible();
       } else {
         this.noNotificationsPlaceholder.visible = !(
           (this.mediaSection._shouldShow() && this.mediaSectionToBeShown) ||
@@ -767,7 +800,7 @@ const NotificationCenter = GObject.registerClass(
         Meta.KeyBindingFlags.NONE,
         Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.POPUP,
         () => {
-          this.notificationIcon.visible = !(this.mediaIcon.visible || this.eventsIcon.visible);
+          this.notificationIndicatorBin.visible = !(this.mediaIcon.visible || this.eventIndicatorBin.visible);
           this.visible = true;
           this.menu.toggle();
         },
