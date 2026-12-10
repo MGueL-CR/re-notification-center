@@ -1033,7 +1033,7 @@ const NotificationCenter = GObject.registerClass(
       this._messageListParent.remove_actor(this._messageList);
       if (this.prefs.get_boolean("calendar-on-left")) {
         this._messageListParent.insert_child_at_index(this._messageList, 1);
-        this.dateMenuVbox.add_style_class_name("notification-center-datemenu-vbox");
+        this._messageList.add_style_class_name("notification-center-message-list-vbox");
       } else {
         this._messageListParent.insert_child_at_index(this._messageList, 0);
       }
@@ -1239,7 +1239,7 @@ const NotificationCenter = GObject.registerClass(
       this._messageListParent.remove_actor(this._messageList);
       this._messageListParent.insert_child_at_index(this._messageList, 0);
       this.dateMenuVbox.style = "";
-      this.dateMenuVbox.remove_style_class_name("notification-center-datemenu-vbox");
+      this._messageList.remove_style_class_name("notification-center-message-list-vbox");
       [this._messageList._dndSwitch.visible, this._messageList._dndButton.label_actor.visible] = [true, true];
 
       this.manageEvents(0);

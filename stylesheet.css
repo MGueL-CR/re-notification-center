@@ -19,12 +19,17 @@
 .notification-center-message-list-empty {
   padding: 8px 8px 0 20px;
   min-height: 128px;
+}
+
+.notification-center-message-list-empty StLabel {
+  color: #9a9a9a;
   font-weight: bolder;
 }
 
 .notification-center-message-list-empty StIcon {
-  icon-size: 48px;
   margin-bottom: 12px;
+  color: #9a9a9a;
+  icon-size: 3.27em;
   -st-icon-style: symbolic;
 }
 
@@ -51,7 +56,7 @@
 }
 
 .notification-center-panel-badge {
-  background-color: #e01b24;
+  background-color: #3584e4;
   border-color: transparent;
   border-radius: 4px;
   width: 8px;
@@ -60,7 +65,11 @@
   margin-right: 0px;
 }
 
-.notification-center-datemenu-vbox {
-  border-left-width: 0px;
-  border-right-width: 1px;
+.notification-center-message-list-vbox {
+  margin-right: 0;
+  margin-left: 12px;
+  padding-left: 16px;
+  padding-right: 0px;
+  border-left-width: 1px;
+  border-right: none
 }
