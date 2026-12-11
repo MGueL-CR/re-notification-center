@@ -1281,7 +1281,11 @@ const PrefsForNotifications = GObject.registerClass(
 
     _getSpecialComboRow(data) {
       const comboRow = this._utils.createComboRow(data);
+      let updatingFromSettings = false;
+
       comboRow.connect("notify::selected", (option) => {
+        if (updatingFromSettings) return;
+
         this._settings.set_int(data.name, option.selected);
         this._adjustOtherSectionsKeepingThisKeyValueSame(data.name);
         this._reorderOrderOfSections();
@@ -1289,7 +1293,16 @@ const PrefsForNotifications = GObject.registerClass(
       });
 
       this._settings.connect(`changed::${data.name}`, () => {
-        comboRow.set_selected(this._settings.get_int(data.name));
+        const selected = this._settings.get_int(data.name);
+
+        if (comboRow.selected === selected) return;
+
+        updatingFromSettings = true;
+        try {
+          comboRow.set_selected(selected);
+        } finally {
+          updatingFromSettings = false;
+        }
       });
 
       return comboRow;
