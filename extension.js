@@ -180,7 +180,11 @@ const NotificationCenter = GObject.registerClass(
         can_focus: true,
         visible: false,
       });
-      this.dndItem = new PopupMenu.PopupSwitchMenuItem(this._messageList._dndButton.label_actor.text, true, {});
+      this.dndItem = new PopupMenu.PopupSwitchMenuItem(_("Do Not Disturb"), false, {
+        can_focus: false,
+        hover: true,
+        reactive: true,
+      });
       this.noNotificationLabel = new St.Label({
         text: _("No Notifications"),
         x_align: Clutter.ActorAlign.CENTER,
