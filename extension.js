@@ -1220,9 +1220,18 @@ const NotificationCenter = GObject.registerClass(
 
       const alpha = state.hovered ? 0.9 : 1 - this.bannerTransparencyLevel / 100;
 
-      const backgroundStyle = `background-color: rgba(${state.red}, ${state.green}, ${state.blue}, ${alpha});`;
+      const backgroundColor = `rgba(
+        ${Math.round(state.red)},
+        ${Math.round(state.green)},
+        ${Math.round(state.blue)},
+        ${alpha}
+        )`;
 
-      banner.set_style([state.originalStyle, backgroundStyle].filter(Boolean).join(" "));
+      banner.set_style(
+        [state.originalStyle, `background-color: ${backgroundColor};`, "transition-duration: 250ms;"]
+          .filter(Boolean)
+          .join(" "),
+      );
     }
 
     undoChanges() {

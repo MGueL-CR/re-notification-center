@@ -9,7 +9,22 @@
   background-color: rgba(53, 53, 53, 0.9);
 }
 
-.notification-center-banner {}
+.notification-center-banner {
+  text-shadow: 0px 1px 3px #353535;
+}
+
+.notification-center-banner .message-title {
+  text-shadow: 0px 1px 3px #353535;
+}
+
+.notification-center-banner .message-content,
+.notification-center-banner .message-body {
+  text-shadow: 0px 0px 4px #353535;
+}
+
+.notification-center-banner .notification-button {
+  text-shadow: 0px 0px 3px #353535;
+}
 
 .notification-center-message-list {
   padding: 8px 8px 10px 20px;
