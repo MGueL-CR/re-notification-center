@@ -1030,6 +1030,7 @@ const NotificationCenter = GObject.registerClass(
       Main.uiGroup.add_child(this.contextMenu.actor);
       this.contextMenu.actor.close();
       Main.panel.menuManager.addMenu(this.contextMenu);
+      this.contextMenu.connectObject("open-state-changed", () => this._syncActiveState(), this);
 
       this._applyTransparencyPanels();
       this.eventsSection.allowed = true; // Compatibility with this._messageList
@@ -1231,6 +1232,16 @@ const NotificationCenter = GObject.registerClass(
       this._installHideNotificationWrapper();
     }
 
+    _syncActiveState() {
+      const isMenuOpen = this.menu.isOpen || this.contextMenu.isOpen;
+
+      if (isMenuOpen) {
+        this.add_style_pseudo_class("active");
+      } else {
+        this.remove_style_pseudo_class("active");
+      }
+    }
+
     _updateAllBannerTransparency() {
       for (const banner of this.bannerTransparencyStates.keys()) {
         this._applyBannerTransparency(banner);
@@ -1277,6 +1288,7 @@ const NotificationCenter = GObject.registerClass(
       this._removeTransparencyPanels();
 
       if (this.contextMenu) {
+        this.contextMenu.disconnectObject(this);
         this.contextMenu.destroy();
         this.contextMenu = null;
       }
