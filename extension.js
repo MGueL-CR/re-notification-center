@@ -207,29 +207,6 @@ const NotificationCenter = GObject.registerClass(
       this.notificationIcon.set_pivot_point(0.5, 0);
     }
 
-    _onOpenStateChanged(menu, open) {
-      if (!open) {
-        this.resetIndicator();
-        this.remove_style_pseudo_class("active");
-        return;
-      }
-      Main.panel.statusArea.dateMenu._calendar.setDate(new Date());
-      this.add_style_pseudo_class("active");
-      this.manageEvents(0);
-      [this.mediaSection.visible, this.notificationSection.visible] = [
-        this.mediaSection._shouldShow(),
-        this.notificationSection._list.get_children().length,
-      ];
-      this.blinkIconStopIfBlinking();
-
-      if (!this.showLabel) {
-        this.notificationCount = 0;
-        this.eventsCount = 0;
-      }
-      this.seenEvents = true;
-      this.resetIndicator();
-    }
-
     animateOnNewNotification(times, op = 254, angle = 3) {
       [this.visible, this.notificationIndicatorBin.visible] = [true, true];
       if (times == 0 || this.notAnimateIcon) {
@@ -787,6 +764,29 @@ const NotificationCenter = GObject.registerClass(
           ];
           break;
       }
+      this.resetIndicator();
+    }
+
+    _onOpenStateChanged(menu, open) {
+      super._onOpenStateChanged(menu, open);
+
+      if (!open) {
+        this.resetIndicator();
+        return;
+      }
+      Main.panel.statusArea.dateMenu._calendar.setDate(new Date());
+      this.manageEvents(0);
+      [this.mediaSection.visible, this.notificationSection.visible] = [
+        this.mediaSection._shouldShow(),
+        this.notificationSection._list.get_children().length,
+      ];
+      this.blinkIconStopIfBlinking();
+
+      if (!this.showLabel) {
+        this.notificationCount = 0;
+        this.eventsCount = 0;
+      }
+      this.seenEvents = true;
       this.resetIndicator();
     }
 
