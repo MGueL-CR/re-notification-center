@@ -1,11 +1,13 @@
 .popup-menu-boxpointer.notification-center-main,
-.popup-menu-boxpointer.notification-center-calendar {
+.popup-menu-boxpointer.notification-center-calendar,
+.popup-menu-boxpointer.notification-center-context-menu {
   -arrow-background-color: transparent;
   background-color: transparent;
 }
 
 .notification-center-main .popup-menu-content,
-.notification-center-calendar .popup-menu-content {
+.notification-center-calendar .popup-menu-content,
+.notification-center-context-menu .popup-menu-content {
   background-color: rgba(53, 53, 53, 0.9);
 }
 

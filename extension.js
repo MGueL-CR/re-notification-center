@@ -26,7 +26,7 @@ export default class ReNotificationCenter extends Extension {
   }
 
   _enableNotificationCenter() {
-    this.notificationCenter = new NotificationCenter(this.prefs);
+    this.notificationCenter = new NotificationCenter(this.prefs, () => this.openPreferences());
     this.notificationCenter.startNotificationCenter();
 
     this.prefs.connectObject(
@@ -61,10 +61,11 @@ export default class ReNotificationCenter extends Extension {
 
 const NotificationCenter = GObject.registerClass(
   class NotificationCenter extends PanelMenu.Button {
-    _init(prefs) {
-      super._init(1 - 0.5 * prefs.get_enum("indicator-pos"), "NotificationCenter", false);
+    constructor(prefs, openPreferences) {
+      super(1 - 0.5 * prefs.get_enum("indicator-pos"), "NotificationCenter", false);
 
       this.prefs = prefs;
+      this.openPreferences = openPreferences;
       this._messageList = Main.panel.statusArea.dateMenu._messageList;
       this._messageListParent = this._messageList.get_parent();
       this.mediaSection = this._messageList._mediaSection;
@@ -166,9 +167,13 @@ const NotificationCenter = GObject.registerClass(
       });
       this.dndItem = new PopupMenu.PopupSwitchMenuItem(_("Do Not Disturb"), false, {
         can_focus: false,
-        hover: true,
-        reactive: true,
       });
+
+      this.contextMenu = new PopupMenu.PopupMenu(this, 0.5, St.Side.TOP);
+      this.contextDndItem = new PopupMenu.PopupSwitchMenuItem(_("Do Not Disturb"), false);
+      this.contextPreferencesItem = new PopupMenu.PopupMenuItem(_("Preferences"));
+      this.contextClearItem = new PopupMenu.PopupMenuItem(_("Clear Notifications"));
+
       this.noNotificationLabel = new St.Label({
         text: _("No Notifications"),
         x_align: Clutter.ActorAlign.CENTER,
@@ -258,6 +263,7 @@ const NotificationCenter = GObject.registerClass(
 
       if (this.MainMenuTransparency) {
         this.menu.actor.add_style_class_name("notification-center-main");
+        this.contextMenu.actor.add_style_class_name("notification-center-context-menu");
       }
     }
 
@@ -571,6 +577,7 @@ const NotificationCenter = GObject.registerClass(
     loadDndStatus() {
       this.isDndOff = this.dndpref.get_boolean("show-banners");
       this.dndItem.setToggleState(!this.isDndOff);
+      this.contextDndItem.setToggleState(!this.isDndOff);
 
       this.blinkIconStopIfBlinking();
       this.manageAutohide();
@@ -860,6 +867,7 @@ const NotificationCenter = GObject.registerClass(
       }
       if (this.MainMenuTransparency) {
         this.menu.actor.remove_style_class_name("notification-center-main");
+        this.contextMenu.actor.remove_style_class_name("notification-center-context-menu");
       }
     }
 
@@ -999,6 +1007,15 @@ const NotificationCenter = GObject.registerClass(
       this.notificationIndicatorBin.add_child(this.notificationIcon);
       this.notificationIndicatorBin.add_child(this.notificationLabel);
 
+      this.contextMenu.addMenuItem(this.contextDndItem);
+      this.contextMenu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+      this.contextMenu.addMenuItem(this.contextClearItem);
+      this.contextMenu.addMenuItem(this.contextPreferencesItem);
+
+      this.contextDndItem.connectObject("toggled", () => this.dndToggle(), this);
+      this.contextPreferencesItem.connectObject("activate", () => this.openPreferences(), this);
+      this.contextClearItem.connectObject("activate", () => this.notificationSection.clear(), this);
+
       this.setNotificationIconName();
       this.textureCache.connectObject("icon-theme-changed", this.iconThemeChanged.bind(this), this);
 
@@ -1009,6 +1026,10 @@ const NotificationCenter = GObject.registerClass(
         this.prefs.get_int("indicator-index"),
         this.prefs.get_string("indicator-pos"),
       );
+
+      Main.uiGroup.add_child(this.contextMenu.actor);
+      this.contextMenu.actor.close();
+      Main.panel.menuManager.addMenu(this.contextMenu);
 
       this._applyTransparencyPanels();
       this.eventsSection.allowed = true; // Compatibility with this._messageList
@@ -1239,11 +1260,26 @@ const NotificationCenter = GObject.registerClass(
       );
     }
 
+    vfunc_event(event) {
+      if (event.type() === Clutter.EventType.BUTTON_PRESS && event.get_button() === Clutter.BUTTON_SECONDARY) {
+        this.contextMenu.open();
+        return Clutter.EVENT_STOP;
+      }
+
+      return super.vfunc_event(event);
+    }
+
     undoChanges() {
       this.prefs.disconnectObject(this);
       this._restoreAllBannerTransparency();
       this._restoreBannerAnimationWrappers();
       this._destroyPreviewNotification();
+      this._removeTransparencyPanels();
+
+      if (this.contextMenu) {
+        this.contextMenu.destroy();
+        this.contextMenu = null;
+      }
 
       if (this._indicator.get_children().length == 0) {
         return;
@@ -1313,7 +1349,6 @@ const NotificationCenter = GObject.registerClass(
         Main.wm.removeKeybinding(keybinding);
       });
 
-      this._removeTransparencyPanels();
       Main.panel.statusArea.dateMenu._date.visible = true;
 
       this.notificationLabel.destroy();
@@ -1328,6 +1363,9 @@ const NotificationCenter = GObject.registerClass(
       this.clearButton.destroy();
       this.box.destroy();
       this.scrollView.destroy();
+      this.contextDndItem = null;
+      this.contextPreferencesItem = null;
+      this.contextClearItem = null;
     }
   },
 );
