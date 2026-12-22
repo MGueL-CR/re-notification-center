@@ -122,6 +122,7 @@ const NotificationCenter = GObject.registerClass(
       });
       this.notificationIcon = new St.Icon({
         style_class: "system-status-icon",
+        icon_name: "preferences-system-notifications-symbolic",
         visible: true,
       });
       this.eventsLabel = new St.Label({
@@ -529,8 +530,9 @@ const NotificationCenter = GObject.registerClass(
       this.messageTray._hideNotification = this.hideNotificationWrapper;
     }
 
-    _getIconName(isEnabled) {
-      return isEnabled ? "notifications-disabled-symbolic" : "preferences-system-notifications-symbolic";
+    iconThemeChanged() {
+      this.setNotificationIconName();
+      this.loadDndStatus();
     }
 
     _keepDNDIconVisible() {
@@ -702,31 +704,31 @@ const NotificationCenter = GObject.registerClass(
     }
 
     manageIconChange(typeIcon) {
-      let iconName;
-
       switch (typeIcon) {
         case "dnd":
-          iconName = "notifications-disabled-symbolic";
+          this.notificationIcon.icon_name = "notifications-disabled-symbolic";
           break;
 
         case "empty":
-          iconName = "user-invisible-symbolic";
+          this.notificationIcon.icon_name = "preferences-system-notifications-symbolic";
           break;
 
         case "notifications":
-          iconName = "user-available-symbolic";
+          this.notificationIcon.icon_name = "no-notifications-symbolic";
           break;
 
-        case "none":
-          iconName = this.notificationIconName;
+        case "normal":
+          this.notificationIconName = "no-notifications-symbolic";
+          break;
+
+        case "legacy":
+          this.notificationIconName = "preferences-system-notifications-symbolic";
           break;
 
         default:
-          iconName = "preferences-system-notifications-symbolic";
+          this.notificationIcon.icon_name = this.notificationIconName;
           break;
       }
-
-      this.notificationIcon.icon_name = iconName;
     }
 
     middleClickDndToggle(actor, event) {
@@ -940,14 +942,8 @@ const NotificationCenter = GObject.registerClass(
     }
 
     setNotificationIconName() {
-      this.notificationIconName = this.iconTheme.has_icon("preferences-system-notifications-symbolic")
-        ? "preferences-system-notifications-symbolic"
-        : "user-available-symbolic";
-    }
-
-    iconThemeChanged() {
-      this.setNotificationIconName();
-      this.loadDndStatus();
+      const type = this.iconTheme.has_icon("no-notifications-symbolic") ? "legacy" : "normal";
+      this.manageIconChange(type);
     }
 
     shouldShowEventsSection() {
@@ -962,7 +958,7 @@ const NotificationCenter = GObject.registerClass(
     }
 
     _showOSDNotification(isEnabled) {
-      const icon = new Gio.ThemedIcon({ name: this._getIconName(isEnabled) });
+      const icon = new Gio.ThemedIcon({ name: this.notificationIcon.icon_name });
       const label = isEnabled ? _("Do Not Disturb mode enabled") : _("Do Not Disturb mode disabled");
       const index = Main.layoutManager.primaryIndex;
 
