@@ -337,6 +337,14 @@ const NotificationCenter = GObject.registerClass(
       this.bannerTransparencyStates.delete(banner);
     }
 
+    _getSignalLookup(action) {
+      const getAction = action ? "added" : "removed";
+
+      return GObject.signal_lookup(`child-${getAction}`, new St.BoxLayout())
+        ? `child-${getAction}`
+        : `actor-${getAction}`;
+    }
+
     _installShowNotificationWrapper() {
       const notificationCenter = this;
 
@@ -841,11 +849,11 @@ const NotificationCenter = GObject.registerClass(
 
     removeSection(section) {
       if (section == this.eventsSection) {
-        this.newEventsSectionParent.remove_actor(this.eventsSection);
+        this.newEventsSectionParent.remove_child(this.eventsSection);
         return;
       }
 
-      this._messageList._sectionList.remove_actor(section);
+      this._messageList._sectionList.remove_child(section);
       this._messageList._sync();
     }
 
@@ -1036,7 +1044,7 @@ const NotificationCenter = GObject.registerClass(
       this.eventsSection.allowed = true; // Compatibility with this._messageList
       if (this.eventsSectionPosition == 2) {
         // Shows Events Section beside Calendar
-        this.newEventsSectionParent.remove_actor(this.eventsSection);
+        this.newEventsSectionParent.remove_child(this.eventsSection);
         this.newEventsSectionParent = this._messageList._sectionList;
         this.newEventsSectionParent.insert_child_at_index(this.eventsSection, 2);
       }
@@ -1044,32 +1052,35 @@ const NotificationCenter = GObject.registerClass(
       if (this.showingSections.length == 3 && !this.showEventsInCalendarAlso) {
         this.dateMenuVbox.style = "border-width: 0px";
       }
-      this._messageListParent.remove_actor(this._messageList);
+      this._messageListParent.remove_child(this._messageList);
       if (this.prefs.get_boolean("calendar-on-left")) {
         this._messageListParent.insert_child_at_index(this._messageList, 1);
         this._messageList.add_style_class_name("notification-center-message-list-vbox");
       } else {
         this._messageListParent.insert_child_at_index(this._messageList, 0);
       }
+
+      const addedSignal = this._getSignalLookup(true);
+      const removedSignal = this._getSignalLookup(false);
       for (let i = 0; i < this.showingSections.length; i++) {
         if (this.showingSections[i] == "events") {
-          this.newEventsSectionParent.remove_actor(this.eventsSection);
-          this.box.add(this.eventsSection);
+          this.newEventsSectionParent.remove_child(this.eventsSection);
+          this.box.add_child(this.eventsSection);
           this.eventsSection._eventsList.connectObject(
-            "actor-added",
+            addedSignal,
             () => this.newNotif(this.showingSections[i]),
-            "actor-removed",
+            removedSignal,
             () => this.remNotif(this.showingSections[i]),
             this,
           );
           this.eventsSection.setDate(new Date());
         } else {
           this.removeSection(this[this.showingSections[i] + "Section"]);
-          this.box.add(this[this.showingSections[i] + "Section"]);
+          this.box.add_child(this[this.showingSections[i] + "Section"]);
           this[this.showingSections[i] + "Section"]._list.connectObject(
-            "actor-added",
+            addedSignal,
             () => this.newNotif(this.showingSections[i]),
-            "actor-removed",
+            removedSignal,
             () => this.remNotif(this.showingSections[i]),
             this,
           );
@@ -1079,7 +1090,11 @@ const NotificationCenter = GObject.registerClass(
 
       //this.arrangeItems();
       this.scrollView._delegate = this;
-      this.scrollView.add_actor(this.box);
+      if (this.scrollView.add_actor) {
+        this.scrollView.add_actor(this.box);
+      } else {
+        this.scrollView.set_child(this.box);
+      }
       this.noNotificationsPlaceholder.add_child(this.noNotificationsIcon);
       this.noNotificationsPlaceholder.add_child(this.noNotificationLabel);
       this.box.add_child(this.noNotificationsPlaceholder);
@@ -1123,9 +1138,9 @@ const NotificationCenter = GObject.registerClass(
       Main.messageTray._bannerBin.set_y_align(bannerPos[0]);
       Main.messageTray.bannerAlignment = bannerPos[1];
       //this.removeDotAndBorderFromDateMenu();
-      Main.panel.statusArea.dateMenu.get_children()[0].remove_actor(Main.panel.statusArea.dateMenu._indicator);
+      Main.panel.statusArea.dateMenu.get_children()[0].remove_child(Main.panel.statusArea.dateMenu._indicator);
       this.dtActors = Main.panel.statusArea.dateMenu.get_children()[0].get_children();
-      Main.panel.statusArea.dateMenu.get_children()[0].remove_actor(this.dtActors[0]);
+      Main.panel.statusArea.dateMenu.get_children()[0].remove_child(this.dtActors[0]);
 
       this.registerKeybindings();
 
@@ -1202,10 +1217,10 @@ const NotificationCenter = GObject.registerClass(
 
       Main.panel.statusArea.dateMenu._date.visible = !this.prefs.get_boolean("hide-date-section");
       if (this.prefs.get_boolean("hide-weather-section")) {
-        this.originalEventsSectionParent.remove_actor(Main.panel.statusArea.dateMenu._weatherItem);
+        this.originalEventsSectionParent.remove_child(Main.panel.statusArea.dateMenu._weatherItem);
       }
       if (this.prefs.get_boolean("hide-clock-section")) {
-        this.originalEventsSectionParent.remove_actor(Main.panel.statusArea.dateMenu._clocksItem);
+        this.originalEventsSectionParent.remove_child(Main.panel.statusArea.dateMenu._clocksItem);
       }
 
       [
@@ -1298,7 +1313,7 @@ const NotificationCenter = GObject.registerClass(
       }
 
       this.blinkIconStopIfBlinking();
-      this._messageListParent.remove_actor(this._messageList);
+      this._messageListParent.remove_child(this._messageList);
       this._messageListParent.insert_child_at_index(this._messageList, 0);
       this.dateMenuVbox.style = "";
       this._messageList.remove_style_class_name("notification-center-message-list-vbox");
@@ -1311,7 +1326,7 @@ const NotificationCenter = GObject.registerClass(
         if (this.showingSections[len - 1] == "events") {
           this.eventsSection._eventsList.disconnectObject(this);
           this.box.remove_child(this.box.get_children()[len - 1]);
-          this.newEventsSectionParent.add_actor(this.eventsSection);
+          this.newEventsSectionParent.add_child(this.eventsSection);
         } else {
           this[this.showingSections[len - 1] + "Section"]._list.disconnectObject(this);
           this.box.remove_child(this.box.get_children()[len - 1]);
