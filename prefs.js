@@ -1003,47 +1003,47 @@ const PrefsForIndicator = GObject.registerClass(
     }
 
     _displayPrefs() {
-      const settingsGroup = this.createSettingsGroup();
-      this.indicatorPositionSettings(settingsGroup);
-      this.indicatorIndexSettings(settingsGroup);
-      this.individualIconsSettings(settingsGroup);
-      this.dotsCountersSettings(settingsGroup);
-      this.middleButtonSettings(settingsGroup);
+      const indicatorGroup = this.createIndicatorGroup();
+      this.indicatorPositionSettings(indicatorGroup);
+      this.indicatorIndexSettings(indicatorGroup);
+      this.middleButtonSettings(indicatorGroup);
+      this.autohideIconsNotifications(indicatorGroup);
 
-      const notificationsGroup = this.createNotificationsGroup();
-      this.dynamicIconsNotifications(notificationsGroup);
-      this.autohideIconsNotifications(notificationsGroup);
-      this.badgeStyleNotifications(notificationsGroup);
-      this.includesEventsNotifications(notificationsGroup);
+      const iconGroup = this.createIconGroup();
+      this.dynamicIconsNotifications(iconGroup);
+      this.individualIconsSettings(iconGroup);
+      this.animateIconAnimations(iconGroup);
 
-      const animationsGroup = this.createAnimationsGroup();
-      this.animateIconAnimations(animationsGroup);
-      this.iconBlinkingAnimations(animationsGroup);
-      this.blinkIntervalAnimations(animationsGroup);
+      const badgeGroup = this.createBadgeGroup();
+      this.badgeStyleNotifications(badgeGroup);
+      this.includesEventsNotifications(badgeGroup);
+      this.dotsCountersSettings(badgeGroup);
+      this.iconBlinkingAnimations(badgeGroup);
+      this.blinkIntervalAnimations(badgeGroup);
 
-      this.add(settingsGroup);
-      this.add(notificationsGroup);
-      this.add(animationsGroup);
+      this.add(indicatorGroup);
+      this.add(iconGroup);
+      this.add(badgeGroup);
     }
 
-    createSettingsGroup() {
+    createIndicatorGroup() {
       return this._utils.createPreferencesGroup({
         title: _("Indicator Settings"),
-        description: _("Customize the indicator on the top panel."),
+        description: _("Customize the indicator zone on the top panel."),
       });
     }
 
-    createNotificationsGroup() {
+    createIconGroup() {
       return this._utils.createPreferencesGroup({
-        title: _("Indicator Notifications"),
-        description: _("Customize the indicator when a new notification arrives."),
+        title: _("Icon Settings"),
+        description: _("Customize the icon when a new notification arrives."),
       });
     }
 
-    createAnimationsGroup() {
+    createBadgeGroup() {
       return this._utils.createPreferencesGroup({
-        title: _("Indicator Animations"),
-        description: _("Configure the indicator's animation when a new notification arrives."),
+        title: _("Badge Settings"),
+        description: _("Customize the badge when a new notification arrives."),
       });
     }
 
