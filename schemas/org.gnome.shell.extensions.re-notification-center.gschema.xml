@@ -265,22 +265,40 @@
       <description>It also includes events in the notifications.</description>
     </key>
 
-    <key name="blink-icon" type="i">
-      <default>0</default>
-      <summary>Icon Blinking</summary>
-      <description>Number of times panel icon blinks on new notification.</description>
+    <key name="animate-icon" type="b">
+      <default>false</default>
+      <summary>Animate Icon</summary>
+      <description>Show an animation when a new notification arrives.</description>
+    </key>
+
+    <key name="swing-icon" type="i">
+      <default>5</default>
+      <summary>Icon Swinging</summary>
+      <description>Number of times panel icon swing on new notification.</description>
+    </key>
+
+    <key name="swing-time" type="i">
+      <default>250</default>
+      <summary>Swing Interval (ms)</summary>
+      <description>Swing time interval (in milliseconds).</description>
+    </key>
+
+    <key name="animate-badge" type="b">
+      <default>false</default>
+      <summary>Animate Badge</summary>
+      <description>Show an animation when a new notification arrives.</description>
+    </key>
+
+    <key name="blink-badge" type="i">
+      <default>6</default>
+      <summary>Badge Blinking</summary>
+      <description>Number of times panel badge blink on new notification.</description>
     </key>
 
     <key name="blink-time" type="i">
       <default>500</default>
       <summary>Blink Interval (ms)</summary>
       <description>Blink time interval (in milliseconds).</description>
-    </key>
-
-    <key name="animate-icon" type="b">
-      <default>false</default>
-      <summary>Animate Icon</summary>
-      <description>Show an animation when a new notification arrives.</description>
     </key>
 
     <key name="show-label" type="b">

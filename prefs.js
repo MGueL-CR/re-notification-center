@@ -1013,12 +1013,15 @@ const PrefsForIndicator = GObject.registerClass(
       this.dynamicIconsNotifications(iconGroup);
       this.individualIconsSettings(iconGroup);
       this.animateIconAnimations(iconGroup);
+      this.iconSwingingAnimations(iconGroup);
+      this.swingIntervalAnimations(iconGroup);
 
       const badgeGroup = this.createBadgeGroup();
       this.badgeStyleNotifications(badgeGroup);
       this.includesEventsNotifications(badgeGroup);
       this.dotsCountersSettings(badgeGroup);
-      this.iconBlinkingAnimations(badgeGroup);
+      this.animateBadgeAnimations(badgeGroup);
+      this.badgeBlinkingAnimations(badgeGroup);
       this.blinkIntervalAnimations(badgeGroup);
 
       this.add(indicatorGroup);
@@ -1194,8 +1197,21 @@ const PrefsForIndicator = GObject.registerClass(
       group.add(switchRow);
     }
 
-    iconBlinkingAnimations(group) {
-      const keyData = getKeyMetadata(this._settings, "blink-icon");
+    animateBadgeAnimations(group) {
+      const keyData = getKeyMetadata(this._settings, "animate-badge");
+      const data = {
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
+        name: keyData.name,
+      };
+
+      const switchRow = getSimpleSwitchRow(this._settings, this._utils, data, true);
+
+      group.add(switchRow);
+    }
+
+    iconSwingingAnimations(group) {
+      const keyData = getKeyMetadata(this._settings, "swing-icon");
       const data = {
         title: _(keyData.summary),
         subtitle: _(keyData.description),
@@ -1205,6 +1221,27 @@ const PrefsForIndicator = GObject.registerClass(
       const values = {
         lower: 0,
         upper: 100,
+        step_increment: 1,
+        page_increment: 10,
+        value: keyData.currentValue,
+      };
+
+      const spinRow = getSimpleSpinRow(this._settings, this._utils, data, values, true);
+
+      group.add(spinRow);
+    }
+
+    badgeBlinkingAnimations(group) {
+      const keyData = getKeyMetadata(this._settings, "blink-badge");
+      const data = {
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
+        name: keyData.name,
+      };
+
+      const values = {
+        lower: 0,
+        upper: 150,
         step_increment: 1,
         page_increment: 10,
         value: keyData.currentValue,
@@ -1225,7 +1262,28 @@ const PrefsForIndicator = GObject.registerClass(
 
       const values = {
         lower: 100,
-        upper: 10000,
+        upper: 1500,
+        step_increment: 10,
+        page_increment: 100,
+        value: keyData.currentValue,
+      };
+
+      const spinRow = getSimpleSpinRow(this._settings, this._utils, data, values, true);
+
+      group.add(spinRow);
+    }
+
+    swingIntervalAnimations(group) {
+      const keyData = getKeyMetadata(this._settings, "swing-time");
+      const data = {
+        title: _(keyData.summary),
+        subtitle: _(keyData.description),
+        name: keyData.name,
+      };
+
+      const values = {
+        lower: 100,
+        upper: 1500,
         step_increment: 10,
         page_increment: 100,
         value: keyData.currentValue,

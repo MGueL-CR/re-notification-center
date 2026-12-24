@@ -213,23 +213,27 @@ const NotificationCenter = GObject.registerClass(
       this.notificationIcon.set_pivot_point(0.5, 0);
     }
 
-    animateOnNewNotification(times, op = 254, angle = 3) {
+    animateOnNewNotification(times, op = 254, angle = 5) {
       [this.visible, this.notificationBin.visible] = [true, true];
-      if (times == 0 || this.notAnimateIcon) {
+      this.notificationLabel.opacity = 0;
+      if (times == 0) {
+        this.notificationLabel.opacity = 255;
         this.notificationIcon.ease({
-          duration: 150,
+          duration: this.swingTime,
           scale_x: 1.0,
           scale_y: 1.0,
           translation_y: 0,
           opacity: 255,
           rotation_angle_z: 0,
-          onComplete: () => this.blinkIcon(!this.menu.isOpen * this.blinkCount, this.blinkTime, 0),
+          onComplete: () => {
+            if (this.animateBadge) this.blinkIcon(this.blinkCount, 0);
+          },
         });
         return;
       }
 
       this.notificationIcon.ease({
-        duration: 150,
+        duration: this.swingTime,
         scale_x: 1.2,
         scale_y: 1.2,
         translation_y: -4,
@@ -304,13 +308,13 @@ const NotificationCenter = GObject.registerClass(
       this._updateBannerTransparency(banner);
     }
 
-    blinkIcon(blinkTimes, interval, opacity) {
+    blinkIcon(blinkCount, opacity) {
       this.manageAutohide();
-      if (blinkTimes > 0) {
+      if (blinkCount > 0) {
         this.notificationLabel.ease({
-          duration: interval,
+          duration: this.blinkTime,
           opacity: opacity,
-          onComplete: () => this.blinkIcon(--blinkTimes, interval, opacity == 255 ? 100 : 255),
+          onComplete: () => this.blinkIcon(--blinkCount, opacity == 255 ? 100 : 255),
         });
       }
     }
@@ -611,10 +615,12 @@ const NotificationCenter = GObject.registerClass(
       this.scriptList = this.prefs.get_strv("script-list");
       this.allowRunningScript = this.prefs.get_boolean("run-script");
       this.blackListAction = this.prefs.get_enum("for-list");
-      this.notAnimateIcon = !this.prefs.get_boolean("animate-icon");
+      this.animateIcon = this.prefs.get_boolean("animate-icon");
+      this.animateBadge = this.prefs.get_boolean("animate-badge") && !!this.newNotificationAction;
+      this.swingTime = this.prefs.get_int("swing-time");
       this.blinkTime = this.prefs.get_int("blink-time");
-      this.blinkCount = this.prefs.get_int("blink-icon") * 2;
-      this.showLabel = this.prefs.get_boolean("show-label");
+      this.swingCount = this.prefs.get_int("swing-icon") * 2;
+      this.blinkCount = this.prefs.get_int("blink-badge") * 2;
       this.changeIcons = this.prefs.get_boolean("change-icons");
       this.bannerAnimation = this.prefs.get_boolean("banner-animation");
       this.bannerExitAnimation = this.prefs.get_boolean("banner-exit-animation");
@@ -690,10 +696,6 @@ const NotificationCenter = GObject.registerClass(
         this.manageIconChange(typeIcon);
       }
 
-      if (!!this.newNotificationAction) {
-        this.notificationLabel.opacity = 0;
-      }
-
       if (this.newNotificationAction == 2) {
         if (nCount > 0) {
           this.notificationLabel.text = nCount.toString();
@@ -767,7 +769,11 @@ const NotificationCenter = GObject.registerClass(
                   this.notificationCount--;
               }
             }
-            this.animateOnNewNotification(5);
+            if (this.animateIcon) {
+              this.animateOnNewNotification(this.swingCount);
+            } else {
+              if (this.animateBadge) this.animateOnNewNotification(0);
+            }
           }
           break;
         case "events":
