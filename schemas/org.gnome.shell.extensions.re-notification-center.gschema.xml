@@ -79,7 +79,7 @@
     </key>
 
     <key enum="org.gnome.shell.extensions.re-notification-center.events-position" name="events-position">
-      <default>'below'</default>
+      <default>'beside'</default>
       <summary>Calendar Events</summary>
       <description>Select a position for the Calendar's list of events.</description>
     </key>    
@@ -87,21 +87,21 @@
     <key name="autohide-space-beside-calendar" type="b">
       <default>false</default>
       <summary>Side Panel</summary>
-      <description>Hide panel beside Calendar if empty.</description>
+      <description>If it's empty, hide the “Calendar” side panel.</description>
     </key>
 
     <key name="calendar-on-left" type="b">
       <default>false</default>
       <summary>Position</summary>
-      <description>Show Calendar on the left.</description>
+      <description>Place the calendar on the left.</description>
     </key>    
 
     <key name="show-events-section-if-empty" type="b">
       <default>true</default>
       <summary>Events List</summary>
-      <description>Show events only if there are any.</description>
-    </key>    
-          
+      <description>If it's empty, keep showing the list of events.</description>
+    </key>
+
     <key name="sections-order" type="as">
       <default>['media','notification','events']</default>
       <summary>Sections Order</summary>
@@ -109,13 +109,13 @@
     </key>        
 
     <key enum="org.gnome.shell.extensions.re-notification-center.dnd-position" name="dnd-position">
-      <default>'bottom'</default>
+      <default>'top'</default>
       <summary>Do Not Disturb Toggle</summary>
       <description>Select the position for show on Notification Center.</description>
     </key>
 
     <key enum="org.gnome.shell.extensions.re-notification-center.clear-button-alignment" name="clear-button-alignment">
-      <default>'right'</default>
+      <default>'center'</default>
       <summary>Clear All Button</summary>
       <description>Select the alignment to display in the Notification Center.</description>
     </key>
@@ -231,8 +231,8 @@
 
     <key name="indicator-index" type="i">
       <default>2</default>
-      <summary>Icon Index</summary>
-      <description>Location of the notification icon within the panel.</description>
+      <summary>Indicator Index</summary>
+      <description>Location of the notification indicator within the panel.</description>
     </key>
 
     <key name="individual-icons" type="b">
@@ -249,20 +249,20 @@
         
     <key name="autohide" type="i">
       <default>1</default>
-      <summary>Autohide Icons</summary>
+      <summary>Autohide Indicator</summary>
       <description>Autohide notification indicator on panel.</description>
     </key>
 
     <key enum="org.gnome.shell.extensions.re-notification-center.new-notification" name="new-notification">
       <default>'dot'</default>
-      <summary>Badge Style</summary>
-      <description>When new notification arrives.</description>
+      <summary>Show Badge</summary>
+      <description>Show when a new notification arrives..</description>
     </key>
 
     <key name="include-events-count" type="b">
       <default>false</default>
-      <summary>Include Events</summary>
-      <description>It also includes events in the notifications.</description>
+      <summary>Event Badge</summary>
+      <description>Also display badges in event notifications.</description>
     </key>
 
     <key name="animate-icon" type="b">
@@ -279,8 +279,8 @@
 
     <key name="swing-time" type="i">
       <default>250</default>
-      <summary>Swing Interval (ms)</summary>
-      <description>Swing time interval (in milliseconds).</description>
+      <summary>Swing Duration (ms)</summary>
+      <description>Swing time duration (in milliseconds).</description>
     </key>
 
     <key name="animate-badge" type="b">
@@ -303,14 +303,14 @@
 
     <key name="show-label" type="b">
       <default>false</default>
-      <summary>Dots or Counters</summary>
+      <summary>Keep track of dots or Counters</summary>
       <description>Show Dots or Counts till all notifications are cleared.</description>
     </key>
 
     <key name="middle-click-dnd" type="b"> 
       <default>true</default>
-      <summary>Use Middle Button</summary>
-      <description>Middle click panel icon to toggle Do Not Disturb.</description>
+      <summary>Toggle Do Not Disturb</summary>
+      <description>Click whit the middle button over panel icon to turn on/off.</description>
     </key>
 
     <key name="application-list" type="as">
@@ -334,7 +334,7 @@
     <key enum="org.gnome.shell.extensions.re-notification-center.for-list" name="for-list">
       <default>'none'</default>
       <summary>Banner</summary>
-      <description>When a new notification arrive.</description>
+      <description>Show banner when a new notification arrive.</description>
     </key>
 
     <key name="run-script" type="b">
