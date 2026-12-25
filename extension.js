@@ -15,13 +15,11 @@ import { Extension, gettext as _ } from "resource:///org/gnome/shell/extensions/
 export default class ReNotificationCenter extends Extension {
   enable() {
     this.prefs = this.getSettings();
-
     this._enableNotificationCenter();
   }
 
   disable() {
     this._disableNotificationCenter();
-
     this.prefs = null;
   }
 
@@ -32,13 +30,10 @@ export default class ReNotificationCenter extends Extension {
     this.prefs.connectObject(
       "changed::reload-profiles-signal",
       () => this.notificationCenter.loadPreferences(),
-
       "changed::reload-signal",
       () => this._reloadNotificationCenter(),
-
       "changed::preview-notification-signal",
       () => this.notificationCenter.showPreviewNotification(),
-
       this,
     );
   }
@@ -112,13 +107,13 @@ const NotificationCenter = GObject.registerClass(
 
       this.eventsIcon = new St.Icon({
         style_class: "system-status-icon",
-        visible: true,
         icon_name: "x-office-calendar-symbolic",
+        visible: true,
       });
       this.mediaIcon = new St.Icon({
         style_class: "system-status-icon",
-        visible: false,
         icon_name: "audio-x-generic-symbolic",
+        visible: false,
       });
       this.notificationIcon = new St.Icon({
         style_class: "system-status-icon",
@@ -127,33 +122,31 @@ const NotificationCenter = GObject.registerClass(
       });
 
       this.eventsLabel = new St.Label({
-        text: "",
-        visible: false,
         style_class: "notification-center-panel-badge",
         x_align: Clutter.ActorAlign.END,
         y_align: Clutter.ActorAlign.START,
         x_expand: true,
         y_expand: true,
+        visible: false,
       });
       this.notificationLabel = new St.Label({
-        text: "",
-        visible: false,
         style_class: "notification-center-panel-badge",
         x_align: Clutter.ActorAlign.END,
         y_align: Clutter.ActorAlign.START,
         x_expand: true,
         y_expand: true,
+        visible: false,
       });
 
       this.notificationBin = new St.Widget({
-        name: "notification-bin",
         layout_manager: new Clutter.BinLayout(),
+        name: "notification-bin",
         x_expand: true,
         y_expand: true,
       });
       this.eventsBin = new St.Widget({
-        name: "event-bin",
         layout_manager: new Clutter.BinLayout(),
+        name: "event-bin",
         x_expand: true,
         y_expand: true,
       });
@@ -188,27 +181,24 @@ const NotificationCenter = GObject.registerClass(
         icon_name: "no-notifications-symbolic",
       });
       this.noNotificationsPlaceholder = new St.BoxLayout({
-        vertical: true,
-        x_expand: true,
-        y_expand: true,
         x_align: Clutter.ActorAlign.CENTER,
         y_align: Clutter.ActorAlign.CENTER,
+        x_expand: true,
+        y_expand: true,
+        vertical: true,
       });
 
-      let scaleFactor = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+      const scaleFactor = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+      const minWidth = this._messageList.width / scaleFactor;
+      const maxHeight = 0.01 * this.prefs.get_int("max-height") * Main.layoutManager.monitors[0].height;
       this.scrollView = new St.ScrollView({
         hscrollbar_policy: 2,
-        style:
-          "min-width:" +
-          this._messageList.width / scaleFactor +
-          "px;max-height: " +
-          0.01 * this.prefs.get_int("max-height") * Main.layoutManager.monitors[0].height +
-          "px; max-width: " +
-          this._messageList.width / scaleFactor +
-          "px; padding: 0px;",
+        style: `min-width: ${minWidth}px;
+          max-height: ${maxHeight}px; 
+          max-width: ${minWidth}px; 
+          padding: 0px;`,
       });
-      Main.panel.statusArea.dateMenu.menu.box.style =
-        "max-height: " + 0.01 * this.prefs.get_int("max-height") * Main.layoutManager.monitors[0].height + "px;";
+      Main.panel.statusArea.dateMenu.menu.box.style = `max-height: ${maxHeight}px;`;
       this.add_style_class_name("notification-center-panel-button");
       this.notificationIcon.set_pivot_point(0.5, 0);
     }
@@ -255,9 +245,7 @@ const NotificationCenter = GObject.registerClass(
     }
 
     _applyBannerTransparency(banner) {
-      if (!banner) {
-        return;
-      }
+      if (!banner) return;
 
       if (!this.bannerTransparency) {
         this._restoreBannerTransparency(banner);
@@ -338,12 +326,9 @@ const NotificationCenter = GObject.registerClass(
     _forgetBannerTransparency(banner) {
       const state = this.bannerTransparencyStates.get(banner);
 
-      if (!state) {
-        return;
-      }
+      if (!state) return;
 
       banner.disconnectObject(this);
-
       this.bannerTransparencyStates.delete(banner);
     }
 
@@ -415,26 +400,21 @@ const NotificationCenter = GObject.registerClass(
                     property = "translation_x";
                     offset = workArea.x - binX;
                     break;
-
                   case "right":
                     property = "translation_x";
                     offset = workArea.x + workArea.width - binWidth - binX;
                     break;
-
                   case "top":
                     property = "translation_y";
                     offset = workArea.y - binY;
                     break;
-
                   case "bottom":
                     property = "translation_y";
                     offset = workArea.y + workArea.height - binHeight - binY;
                     break;
                 }
 
-                if (!property) {
-                  return;
-                }
+                if (!property) return;
 
                 bannerBin[property] = offset;
 
@@ -456,7 +436,6 @@ const NotificationCenter = GObject.registerClass(
             );
           }
         }
-
         return result;
       };
 
@@ -488,17 +467,14 @@ const NotificationCenter = GObject.registerClass(
             property = "translation_x";
             offset = workArea.x - binX;
             break;
-
           case "right":
             property = "translation_x";
             offset = workArea.x + workArea.width - binWidth - binX;
             break;
-
           case "top":
             property = "translation_y";
             offset = workArea.y - binY;
             break;
-
           case "bottom":
             property = "translation_y";
             offset = workArea.y + workArea.height - binHeight - binY;
@@ -599,12 +575,12 @@ const NotificationCenter = GObject.registerClass(
 
     loadPreferences() {
       this.autohide = this.prefs.get_int("autohide");
-      this.mediaSectionToBeShown = this.prefs.get_int("show-media") > 0 ? true : false;
-      this.notificationSectionToBeShown = this.prefs.get_int("show-notification") > 0 ? true : false;
-      this.eventsSectionToBeShown = this.prefs.get_int("show-events") > 0 ? true : false;
-      this.eventsSectionPosition = this.prefs.get_enum("events-position"); // 0 = below, 1 = dont show, 2 = beside
+      this.mediaSectionToBeShown = this.prefs.get_int("show-media") > 0;
+      this.notificationSectionToBeShown = this.prefs.get_int("show-notification") > 0;
+      this.eventsSectionToBeShown = this.prefs.get_int("show-events") > 0;
+      this.eventsSectionPosition = this.prefs.get_enum("events-position");
       this.hideEmptySpace = this.prefs.get_boolean("autohide-space-beside-calendar");
-      this.showEventsInCalendarAlso = this.eventsSectionToBeShown && this.eventsSectionPosition != 1 ? true : false;
+      this.showEventsInCalendarAlso = this.eventsSectionToBeShown && this.eventsSectionPosition != 1;
       this.showEventsSectionIfEmpty = this.prefs.get_boolean("show-events-section-if-empty");
       this.showThreeIcons = this.prefs.get_boolean("individual-icons");
       this.includeEventsCount = this.prefs.get_boolean("include-events-count");
@@ -668,17 +644,13 @@ const NotificationCenter = GObject.registerClass(
       if (this.showEventsInCalendarAlso == true) {
         switch (action) {
           case 0:
-            if (this.eventsSectionhere == true) {
-              return;
-            }
+            if (this.eventsSectionhere == true) return;
             this.removeSection(this.eventsSection);
             this.box.insert_child_at_index(this.eventsSection, this.showingSections.indexOf("events"));
             this.eventsSectionhere = true;
             return;
           case 1:
-            if (this.eventsSectionhere == false) {
-              return;
-            }
+            if (this.eventsSectionhere == false) return;
             this.box.remove_child(this.box.get_children()[this.showingSections.indexOf("events")]);
             this.newEventsSectionParent.insert_child_at_index(this.eventsSection, this.eventsSectionPosition);
             this.eventsSectionhere = false;
@@ -713,23 +685,18 @@ const NotificationCenter = GObject.registerClass(
         case "dnd":
           this.notificationIcon.icon_name = "notifications-disabled-symbolic";
           break;
-
         case "empty":
           this.notificationIcon.icon_name = "preferences-system-notifications-symbolic";
           break;
-
         case "notifications":
           this.notificationIcon.icon_name = "no-notifications-symbolic";
           break;
-
         case "normal":
           this.notificationIconName = "no-notifications-symbolic";
           break;
-
         case "legacy":
           this.notificationIconName = "preferences-system-notifications-symbolic";
           break;
-
         default:
           this.notificationIcon.icon_name = this.notificationIconName;
           break;
@@ -755,9 +722,8 @@ const NotificationCenter = GObject.registerClass(
           break;
         case "notification":
           this.notificationCount = this.notificationCount + !this.menu.isOpen;
-          //this.filterNotifications();
-          let source = Main.messageTray.getSources();
-          let applicationIndex = this.appBlackList.indexOf(source[source.length - 1].title);
+          const source = Main.messageTray.getSources();
+          const applicationIndex = this.appBlackList.indexOf(source[source.length - 1].title);
           if (this.allowRunningScript && applicationIndex > 0 && this.scriptList[applicationIndex] != "") {
             Util.spawn(["sh", this.scriptList[applicationIndex]]);
           }
@@ -935,9 +901,7 @@ const NotificationCenter = GObject.registerClass(
     _restoreBannerTransparency(banner) {
       const state = this.bannerTransparencyStates.get(banner);
 
-      if (!state) {
-        return;
-      }
+      if (!state) return;
 
       banner.set_style(state.originalStyle);
 
@@ -956,13 +920,12 @@ const NotificationCenter = GObject.registerClass(
     }
 
     shouldShowEventsSection() {
-      switch (this.eventsSection._eventsList.get_children().length) {
-        case 0:
-          return 0;
-        default:
-          return this.eventsSection._eventsList.get_children()[0].style_class == "event-placeholder"
-            ? 0
-            : this.eventsSection._eventsList.get_children().length;
+      if (this.eventsSection._eventsList.get_children().length !== 0) {
+        return this.eventsSection._eventsList.get_children()[0].style_class == "event-placeholder"
+          ? 0
+          : this.eventsSection._eventsList.get_children().length;
+      } else {
+        return 0;
       }
     }
 
@@ -1046,14 +1009,12 @@ const NotificationCenter = GObject.registerClass(
       this.contextMenu.connectObject("open-state-changed", () => this._syncActiveState(), this);
 
       this._applyTransparencyPanels();
-      this.eventsSection.allowed = true; // Compatibility with this._messageList
+      this.eventsSection.allowed = true;
       if (this.eventsSectionPosition == 2) {
-        // Shows Events Section beside Calendar
         this.newEventsSectionParent.remove_child(this.eventsSection);
         this.newEventsSectionParent = this._messageList._sectionList;
         this.newEventsSectionParent.insert_child_at_index(this.eventsSection, 2);
       }
-      //this.rebuildMessageList();
       if (this.showingSections.length == 3 && !this.showEventsInCalendarAlso) {
         this.dateMenuVbox.style = "border-width: 0px";
       }
@@ -1093,7 +1054,6 @@ const NotificationCenter = GObject.registerClass(
         }
       }
 
-      //this.arrangeItems();
       this.scrollView._delegate = this;
       if (this.scrollView.add_actor) {
         this.scrollView.add_actor(this.box);
@@ -1104,8 +1064,8 @@ const NotificationCenter = GObject.registerClass(
       this.noNotificationsPlaceholder.add_child(this.noNotificationLabel);
       this.box.add_child(this.noNotificationsPlaceholder);
       this.menu.box.add_child(this.scrollView);
-      //this.addClearButton()
-      let clearButtonPos = this.prefs.get_enum("clear-button-alignment");
+
+      const clearButtonPos = this.prefs.get_enum("clear-button-alignment");
       if (clearButtonPos != 3) {
         this.clearButton.connectObject(
           "clicked",
@@ -1139,10 +1099,10 @@ const NotificationCenter = GObject.registerClass(
       this.loadDndStatus();
       this.resetIndicator();
 
-      let bannerPos = this.prefs.get_string("banner-pos");
-      Main.messageTray._bannerBin.set_y_align(bannerPos[0]);
-      Main.messageTray.bannerAlignment = bannerPos[1];
-      //this.removeDotAndBorderFromDateMenu();
+      const [bannerPosY, bannerPosX] = this.prefs.get_string("banner-pos");
+      Main.messageTray._bannerBin.set_y_align(bannerPosY);
+      Main.messageTray.bannerAlignment = bannerPosX;
+
       Main.panel.statusArea.dateMenu.get_children()[0].remove_child(Main.panel.statusArea.dateMenu._indicator);
       this.dtActors = Main.panel.statusArea.dateMenu.get_children()[0].get_children();
       Main.panel.statusArea.dateMenu.get_children()[0].remove_child(this.dtActors[0]);
@@ -1186,7 +1146,6 @@ const NotificationCenter = GObject.registerClass(
         () => {
           if (Main.panel.statusArea.dateMenu.menu.isOpen) {
             if (this.eventsSectionPosition != 1) {
-              // Also show Events Section in Calendar menu
               this.manageEvents(1);
               if (this.showLabel == false) {
                 this.eventsCount = 0;
@@ -1195,7 +1154,6 @@ const NotificationCenter = GObject.registerClass(
             }
             this._messageList._sync();
             if (this.hideEmptySpace) {
-              // Autohide Empty Space beside Calendar
               this._messageList.visible = !this._messageList._placeholder.visible;
             }
             this.dateMenuVbox.style = this._messageList.visible ? "" : "border-width: 0px";
@@ -1271,9 +1229,7 @@ const NotificationCenter = GObject.registerClass(
     _updateBannerTransparency(banner) {
       const state = this.bannerTransparencyStates.get(banner);
 
-      if (!state) {
-        return;
-      }
+      if (!state) return;
 
       const alpha = state.hovered ? 0.9 : 1 - this.bannerTransparencyLevel / 100;
 
@@ -1313,9 +1269,7 @@ const NotificationCenter = GObject.registerClass(
         this.contextMenu = null;
       }
 
-      if (this._indicator.get_children().length == 0) {
-        return;
-      }
+      if (this._indicator.get_children().length == 0) return;
 
       this.blinkIconStopIfBlinking();
       this._messageListParent.remove_child(this._messageList);
@@ -1325,7 +1279,7 @@ const NotificationCenter = GObject.registerClass(
       [this._messageList._dndSwitch.visible, this._messageList._dndButton.label_actor.visible] = [true, true];
 
       this.manageEvents(0);
-      //this.removeAndDisconnectSections();
+
       let len = this.showingSections.length;
       while (len != 0) {
         if (this.showingSections[len - 1] == "events") {
@@ -1351,7 +1305,7 @@ const NotificationCenter = GObject.registerClass(
 
       this._messageList._addSection(this.mediaSection);
       this._messageList._addSection(this.notificationSection);
-      this.originalEventsSectionParent.insert_child_at_index(this.eventsSection, 0); // Using this.originalEventsSectionParent since original this.newEventsSectionParent may be changed due to this.eventsSectionPosition.
+      this.originalEventsSectionParent.insert_child_at_index(this.eventsSection, 0);
       this._messageList._clearButton.opacity = 255;
       Main.messageTray.bannerAlignment = 2;
       Main.messageTray._bannerBin.set_y_align(1);
