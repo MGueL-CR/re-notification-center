@@ -12,6 +12,8 @@ import * as PopupMenu from "resource:///org/gnome/shell/ui/popupMenu.js";
 import * as Util from "resource:///org/gnome/shell/misc/util.js";
 import { Extension, gettext as _ } from "resource:///org/gnome/shell/extensions/extension.js";
 
+import { ANIMATES } from "./extensionConstants.js";
+
 export default class ReNotificationCenter extends Extension {
   enable() {
     this.prefs = this.getSettings();
@@ -203,7 +205,7 @@ const NotificationCenter = GObject.registerClass(
       this.notificationIcon.set_pivot_point(0.5, 0);
     }
 
-    animateOnNewNotification(times, op = 254, angle = 5) {
+    animateOnNewNotification(times, op = ANIMATES.ICON_SWING_INITIAL_OPACITY, angle = ANIMATES.ICON_SWING_ANGLE) {
       [this.visible, this.notificationBin.visible] = [true, true];
       this.notificationLabel.opacity = 0;
       if (times == 0) {
@@ -224,9 +226,9 @@ const NotificationCenter = GObject.registerClass(
 
       this.notificationIcon.ease({
         duration: this.swingTime,
-        scale_x: 1.2,
-        scale_y: 1.2,
-        translation_y: -4,
+        scale_x: ANIMATES.ICON_SWING_SCALE,
+        scale_y: ANIMATES.ICON_SWING_SCALE,
+        translation_y: ANIMATES.ICON_SWING_TRANSLATION_Y,
         opacity: op,
         rotation_angle_z: angle,
         onComplete: () => this.animateOnNewNotification(--times, op - 1, -angle),
@@ -490,7 +492,7 @@ const NotificationCenter = GObject.registerClass(
         bannerBin.remove_transition("y");
         bannerBin.remove_transition("opacity");
 
-        const exitDuration = 350;
+        const exitDuration = ANIMATES.BANNER_EXIT_DURATION_MS;
 
         bannerBin.ease({
           [property]: offset,
@@ -1231,7 +1233,7 @@ const NotificationCenter = GObject.registerClass(
 
       if (!state) return;
 
-      const alpha = state.hovered ? 0.9 : 1 - this.bannerTransparencyLevel / 100;
+      const alpha = state.hovered ? ANIMATES.BANNER_HOVER_OPACITY : 1 - this.bannerTransparencyLevel / 100;
 
       const backgroundColor = `rgba(
         ${Math.round(state.red)},
@@ -1241,7 +1243,11 @@ const NotificationCenter = GObject.registerClass(
         )`;
 
       banner.set_style(
-        [state.originalStyle, `background-color: ${backgroundColor};`, "transition-duration: 250ms;"]
+        [
+          state.originalStyle,
+          `background-color: ${backgroundColor};`,
+          `transition-duration: ${ANIMATES.BANNER_TRANSPARENCY_TRANSITION_DURATION_MS}ms;`,
+        ]
           .filter(Boolean)
           .join(" "),
       );
