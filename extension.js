@@ -910,6 +910,21 @@ const NotificationCenter = GObject.registerClass(
       this.hideNotificationWrapper = null;
     }
 
+    _restoreBannerPosition() {
+      const bannerBin = Main.messageTray._bannerBin;
+
+      Main.messageTray.bannerAlignment = Clutter.ActorAlign.CENTER;
+      bannerBin.set_y_align(Clutter.ActorAlign.START);
+
+      if (this.bannerExitAnimation) {
+        bannerBin.remove_transition("translation_x");
+        bannerBin.remove_transition("translation_y");
+
+        bannerBin.translation_x = 0;
+        bannerBin.translation_y = 0;
+      }
+    }
+
     _restoreBannerTransparency(banner) {
       const state = this.bannerTransparencyStates.get(banner);
 
@@ -1324,8 +1339,7 @@ const NotificationCenter = GObject.registerClass(
       this._messageList._addSection(this.notificationSection);
       this.originalEventsSectionParent.insert_child_at_index(this.eventsSection, 0);
       this._messageList._clearButton.opacity = 255;
-      Main.messageTray.bannerAlignment = Clutter.ActorAlign.CENTER;
-      Main.messageTray._bannerBin.set_y_align(Clutter.ActorAlign.START);
+      this._restoreBannerPosition();
 
       Main.panel.statusArea.dateMenu.menu.disconnectObject(this);
       Main.panel.statusArea.dateMenu._calendar.disconnectObject(this);
