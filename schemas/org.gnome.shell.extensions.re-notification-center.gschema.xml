@@ -256,7 +256,7 @@
     <key enum="org.gnome.shell.extensions.re-notification-center.new-notification" name="new-notification">
       <default>'dot'</default>
       <summary>Show Badge</summary>
-      <description>Show when a new notification arrives..</description>
+      <description>Show when a new notification arrives.</description>
     </key>
 
     <key name="include-events-count" type="b">
@@ -310,7 +310,7 @@
     <key name="middle-click-dnd" type="b"> 
       <default>true</default>
       <summary>Toggle Do Not Disturb</summary>
-      <description>Click whit the middle button over panel icon to turn on/off.</description>
+      <description>Click with the middle button over panel icon to turn on/off.</description>
     </key>
 
     <key name="application-list" type="as">
