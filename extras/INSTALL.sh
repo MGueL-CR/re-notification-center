@@ -63,7 +63,7 @@ packArgs=(
 )
 
 # Include auxiliary source files when available
-for file in prefsGtk3.js prefsGtk4.js prefsUtils.js; do
+for file in prefsGtk3.js prefsGtk4.js prefsUtils.js extensionConstants.js; do
     if [ -f "$sourceDir/$file" ]; then
         packArgs+=("--extra-source=$sourceDir/$file")
     fi
