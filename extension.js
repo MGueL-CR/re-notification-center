@@ -209,7 +209,7 @@ const NotificationCenter = GObject.registerClass(
           max-width: ${minWidth}px; 
           padding: 0px;`,
       });
-      Main.panel.statusArea.dateMenu.menu.box.style = `max-height: ${maxHeight}px;`;
+
       this.add_style_class_name("notification-center-panel-button");
       this.notificationIcon.set_pivot_point(0.5, 0);
     }
