@@ -177,27 +177,13 @@
 
 <p>This extension is inspired from:</p>
 
-- [Notification Center](https://extensions.gnome.org/extension/1526/notification-centerselenium-h/) by Selenium-H
-- [Extend Panel Menu Extension](https://extensions.gnome.org/extension/1201/extend-panel-menu/) by julio641742
-- [Notifications Alert Extension](https://extensions.gnome.org/extension/258/notifications-alert-on-user-menu/) by hackedbellini
-- [Files View Extension](https://extensions.gnome.org/extension/1395/files-view/) by abakkk
+- **Notification Center** by _Selenium-H_
 
-<br>
-<h2 align="center">Thanks to</h2>
+  > [Github](https://github.com/Selenium-H/Notification-Center) | [Extension](https://extensions.gnome.org/extension/1526/notification-centerselenium-h/)
 
-<div style="display: flex; gap: 16px; ">
-  <div style="display: flex; flex-direction: column; gap: 12px; flex: 1;">
-    <span>@amivaleo (Italian translation)</span>
-    <span>@Vistaus (Dutch translation)</span>
-    <span>@kuroehanako (Korean translation)</span>
-  </div>
-  <div style="display: flex; flex-direction: column; gap: 12px; flex: 1;">
-    <span>@goodwillcoding</span>
-    <span>@GorrillaRibs</span>
-    <span>@hlechner</span>
-  </div>
-    <div style="display: flex; flex-direction: column; gap: 12px; flex: 1;">
-    <span>@scottste</span>
-    <span>@Sa2908</span>
-  </div>
-</div>
+- **Transparent Notification** by _ipaq3870_
+
+  > [Github](https://github.com/ipaq3870/gsext-transparent-notification) | [Extension](https://extensions.gnome.org/extension/1080/transparent-notification/)
+
+- **Notification Banner Reloaded** by _Marcin Jakubowski_
+  > [Github](https://github.com/marcinjakubowski/notification-position-reloaded) | [Extension](https://extensions.gnome.org/extension/258/notifications-alert-on-user-menu/)
