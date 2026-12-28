@@ -49,13 +49,13 @@
   <schema id="org.gnome.shell.extensions.re-notification-center" path="/org/gnome/shell/extensions/re-notification-center/">
 
     <key name="main-menu-transparency" type="b">
-      <default>true</default>
+      <default>false</default>
       <summary>Semitransparency</summary>
       <description>Enable semitransparency for the Notification Center panel.</description>
     </key>
 
     <key name="calendar-transparency" type="b">
-      <default>true</default>
+      <default>false</default>
       <summary>Semitransparency</summary>
       <description>Enable semitransparency for the Calendar menu.</description>
     </key>
@@ -66,15 +66,15 @@
       <description>Select the position for show on Notification Center.</description>
     </key>
 
-    <key name="show-notification" type="i">
+    <key name="show-events" type="i">
       <default>2</default>
-      <summary>Notifications List</summary>
+      <summary>Events List</summary>
       <description>Select the position for show on Notification Center.</description>
     </key>
 
-    <key name="show-events" type="i">
+    <key name="show-notification" type="i">
       <default>3</default>
-      <summary>Events List</summary>
+      <summary>Notifications List</summary>
       <description>Select the position for show on Notification Center.</description>
     </key>
 
@@ -91,7 +91,7 @@
     </key>
 
     <key name="calendar-on-left" type="b">
-      <default>false</default>
+      <default>true</default>
       <summary>Position</summary>
       <description>Place the calendar on the left.</description>
     </key>    
@@ -103,7 +103,7 @@
     </key>
 
     <key name="sections-order" type="as">
-      <default>['media','notification','events']</default>
+      <default>['media', 'events', 'notification']</default>
       <summary>Sections Order</summary>
       <description>Order of sections in Notification Center.</description>
     </key>        
@@ -157,13 +157,13 @@
     </key>
 
     <key name="hide-clock-section" type="b">
-      <default>false</default>
+      <default>true</default>
       <summary>Clock Section</summary>
       <description>Hide the world clock section in the calendar.</description>
     </key>    
 
     <key name="hide-weather-section" type="b">
-      <default>false</default>
+      <default>true</default>
       <summary>Weather Section</summary>
       <description>Hide the Weather section in the calendar.</description>
     </key>   
@@ -175,7 +175,7 @@
     </key>  
 
     <key name="banner-pos" type="s">
-      <default>"13"</default>
+      <default>"33"</default>
       <summary>Position</summary>
       <description>Select where notification banners appear on the screen.</description>
     </key>
@@ -193,7 +193,7 @@
     </key>
 
     <key name="banner-direction" type="s">
-      <default>"bottom"</default>
+      <default>"top"</default>
       <summary>Direction</summary>
       <description>Where notification banners should start moving on the screen.</description>
     </key>
@@ -230,7 +230,7 @@
     </key>
 
     <key name="indicator-index" type="i">
-      <default>2</default>
+      <default>0</default>
       <summary>Indicator Index</summary>
       <description>Location of the notification indicator within the panel.</description>
     </key>
@@ -248,7 +248,7 @@
     </key>    
         
     <key name="autohide" type="i">
-      <default>1</default>
+      <default>0</default>
       <summary>Autohide Indicator</summary>
       <description>Autohide notification indicator on panel.</description>
     </key>
