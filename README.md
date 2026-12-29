@@ -2,7 +2,7 @@
   <img src=eicon.png>
   <h1 align="center">Re: Notification Center</h1>
 
-  <p align="center">Version: <kbd><big>1.0.0</big></kbd></p>
+  <p align="center"><b>Version:</b> <big><code>1.0.0</code></big></p>
   <p align="center">A GNOME Shell extension for detaching notification center and customization.</p>
   <p align="center">Re: Notification Center is a continuation of the original Notification Center project by Selenium-H,
     focused on maintaining compatibility with newer GNOME Shell releases while preserving the original experience.</p>
@@ -146,60 +146,24 @@
 
 <br>
 <h2 align="center">Installations</h2>
-<div align="center" width="100%">
-  <table style="border:none; border-collapse: collapse;" width="100%">
-    <thead width="100%">
-      <tr style="border:none; border-bottom: 2px solid">
-        <td>
-          <h3>GNOME Shell Extension Website</h3>
-        </td>
-      </tr>
-    </thead>
-    <tbody width="100%">
-      <tr>
-        <td align="center"><del><a href="#">Get this extension from here</a></del> <mark>* Pending</mark></td>
-      </tr>
-    </tbody>
-  </table>
 
-  <table style="border:none; border-collapse: collapse;" width="100%">
-    <thead width="100%">
-      <tr style="border:none; border-bottom: 2px solid">
-        <td style="border:none;">
-          <h3>GitHub</h3>
-        </td>
-      </tr>
-    </thead>
-    <tbody width="100%">
-      <tr>
-        <td align="left" style="border:none;">
-          <p>Download/clone this repository and extract <code>.zip</code> file.</p>
-        </td>
-      </tr>
-      <tr>
-        <td align="left">
-          <p>Open <code>Terminal</code> in extracted folder and run</p>
-          <pre><code>chmod +x INSTALL.sh && ./INSTALL.sh</code></pre>
-        </td>
-      </tr>
-      <tr>
-        <td align="left">
-          <p>Restart <code>GNOME Shell</code>.</p>
-          <ul>
-            <li>In <code>Xorg</code>, press <kbd>Alt</kbd>+<kbd>F2</kbd>, press <kbd>r</kbd>, press <kbd>Enter</kbd>.
-            </li>
-            <li>In <code>Wayland</code>, log out and log in back.</li>
-          </ul>
-        </td>
-      </tr>
-      <tr>
-        <td align="left">
-          <p>Enable it in <code>GNOME Tweaks</code> or <code>Extensions</code> application.</p>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+### GNOME Shell Extension Website
+
+Get this extension from ~~[here](#)~~ <mark>\*\* Pending</mark></td>
+
+### Github
+
+1. Download/clone this repository and extract `.zip` file.
+
+1. Open `Terminal` in extracted folder and run:
+   ```
+   chmod +x extras/INSTALL.sh && ./extras/INSTALL.sh
+   ```
+1. Restart `GNOME Shell`.
+   - In `Xorg`, press <kbd>Alt</kbd>+<kbd>F2</kbd>, press <kbd>r</kbd>, press <kbd>Enter</kbd>.
+   - In `Wayland`, log out and log in back.
+1. Enable it in `GNOME Tweaks` or `Extensions` application.
+
 <br>
 <h2 align="center">Credits</h2>
 
