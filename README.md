@@ -1,14 +1,17 @@
 <div align="center">
   <img src=eicon.png>
   <h1 align="center">Re: Notification Center</h1>
-
   <p align="center"><b>Version:</b> <big><code>1.0.0</code></big></p>
   <p align="center">A GNOME Shell extension for detaching notification center and customization.</p>
   <p align="center">Re: Notification Center is a continuation of the original Notification Center project by Selenium-H,
     focused on maintaining compatibility with newer GNOME Shell releases while preserving the original experience.</p>
-
-  <p align="center"><img src=extras/Screenshots/Image_01.png></p>
+  <video controls width="100%" height="480" poster="extras/Screenshots/Screencast01.gif">
+    <source src="extras/Screenshots/Screencast01.webm" type="video/webm" />
+    Your browser does not support HTML video. You can 
+    <a href="extras/Screenshots/Screencast01.webm" download="Screencast01.webm">download it here!</a>.
+  </video>
 </div>
+
 <br>
 <h2 align="center">Versions, Branches & Compatibility</h2>
 <div align="center">
@@ -87,10 +90,29 @@
 <br>
 <h2 align="center"> Customizations</h2>
 
-<p align="center"><img src=extras/Screenshots/Image_03.png></p>
-<p align="center"><img src=extras/Screenshots/Image_04.png></p>
-<p align="center"><img src=extras/Screenshots/Image_05.png></p>
-<p align="center"><img src=extras/Screenshots/Image_06.png></p>
+![Original Calendar](extras/Screenshots/Screenshot01.png)
+
+---
+
+![Custom Calendar](extras/Screenshots/Screenshot02.png)
+
+---
+
+![Notification Center](extras/Screenshots/Screenshot03.png)
+
+---
+
+![Position of the notification banner](extras/Screenshots/Screenshot04.png)
+
+---
+
+![Notification Center Full](extras/Screenshots/Screenshot05.png)
+
+---
+
+<div align="center">
+<img src="extras/Screenshots/Screenshot06.png" alt="About Preferences">
+</div>
 
 <br>
 <h2 align="center">Compatibility and publication policy</h2>
@@ -178,4 +200,4 @@ Get this extension from ~~[here](#)~~ <mark>\*\* Pending</mark></td>
   > [Github](https://github.com/ipaq3870/gsext-transparent-notification) | [Extension](https://extensions.gnome.org/extension/1080/transparent-notification/)
 
 - **Notification Banner Reloaded** by _Marcin Jakubowski_
-  > [Github](https://github.com/marcinjakubowski/notification-position-reloaded) | [Extension](https://extensions.gnome.org/extension/258/notifications-alert-on-user-menu/)
+  > [Github](https://github.com/marcinjakubowski/notification-position-reloaded) | [Extension](https://extensions.gnome.org/extension/4651/notification-banner-reloaded/)
