@@ -1,0 +1,52 @@
+export const ANIMATES = {
+  BANNER_EXIT_DURATION_MS: 350,
+  BANNER_TRANSPARENCY_TRANSITION_DURATION_MS: 250,
+  BANNER_HOVER_OPACITY: 0.9,
+  ICON_SWING_INITIAL_OPACITY: 254,
+  ICON_SWING_ANGLE: 5,
+  ICON_SWING_SCALE: 1.2,
+  ICON_SWING_TRANSLATION_Y: -4,
+};
+
+export const EVENTS_POSITION = {
+  BELOW: 0,
+  DONT_SHOW: 1,
+  BESIDE: 2,
+};
+
+export const DND_POSITION = {
+  NONE: 0,
+  TOP: 1,
+  BOTTOM: 2,
+};
+
+export const CLEAR_BUTTON_ALIGNMENT = {
+  LEFT: 0,
+  CENTER: 1,
+  RIGHT: 2,
+  HIDE: 3,
+};
+
+export const NEW_NOTIFICATION = {
+  NONE: 0,
+  DOT: 1,
+  COUNT: 2,
+};
+
+export const BLACKLIST_ACTION = {
+  NONE: 0,
+  COUNT: 1,
+  BANNER: 2,
+  BOTH: 3,
+};
+
+export const AUTOHIDE = {
+  NO: 0,
+  YES: 1,
+  DND_OFF: 2,
+};
+
+export const EVENTS_ACTION = {
+  SHOW_IN_NOTIFICATIONS: 0,
+  SHOW_IN_CALENDAR: 1,
+};

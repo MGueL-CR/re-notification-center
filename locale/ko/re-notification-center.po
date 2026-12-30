@@ -7,583 +7,948 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-05-31 12:04+0530\n"
+"POT-Creation-Date: 2026-12-27 21:48-0600\n"
 "PO-Revision-Date: 2021-08-31 10:08+0900\n"
+"Last-Translator: \n"
 "Language-Team: \n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.0\n"
-"Last-Translator: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: ko\n"
 
-#: notification-center@Selenium-H/extension.js:100
-#: notification-center@Selenium-H/prefsGtk3.js:556
-#: notification-center@Selenium-H/prefsGtk4.js:550
+#: extension.js:174 prefs.js:326
 msgid "Clear"
 msgstr "모두 지우기"
 
-#: notification-center@Selenium-H/extension.js:102
-msgid "No Notifications"
-msgstr "알림 없음"
+#: extension.js:178 extension.js:183
+msgid "Do Not Disturb"
+msgstr "방해 금지 메뉴 위치"
 
-#: notification-center@Selenium-H/extension.js:440
-msgid "No Events"
-msgstr "행사 없음"
-
-#: notification-center@Selenium-H/prefsGtk3.js:68
-#: notification-center@Selenium-H/prefsGtk3.js:77
-#: notification-center@Selenium-H/prefsGtk4.js:66
-#: notification-center@Selenium-H/prefsGtk4.js:78
+#: extension.js:184
 msgid "Preferences"
 msgstr "설정"
 
-#: notification-center@Selenium-H/prefsGtk3.js:69
-#: notification-center@Selenium-H/prefsGtk3.js:87
-#: notification-center@Selenium-H/prefsGtk4.js:67
-#: notification-center@Selenium-H/prefsGtk4.js:87
-msgid "Help"
-msgstr "도움말"
+#: extension.js:185
+msgid "Clear Notifications"
+msgstr "알림 없음"
 
-#: notification-center@Selenium-H/prefsGtk3.js:70
-#: notification-center@Selenium-H/prefsGtk4.js:68
-msgid "About"
-msgstr "정보"
+#: extension.js:188
+msgid "No Notifications"
+msgstr "알림 없음"
 
-#: notification-center@Selenium-H/prefsGtk3.js:126
-#: notification-center@Selenium-H/prefsGtk4.js:121
-msgid "Reset Notification Center Extension"
-msgstr "알림 센터 확장 초기화"
+#: extension.js:961
+msgid "Do Not Disturb mode enabled"
+msgstr "방해 금지 메뉴 위치"
 
-#: notification-center@Selenium-H/prefsGtk3.js:138
-#: notification-center@Selenium-H/prefsGtk4.js:133
-msgid "Reset Notification Center to defaults?"
-msgstr "기본값으로 초기화하시겠습니까?"
+#: extension.js:961
+msgid "Do Not Disturb mode disabled"
+msgstr "방해 금지 메뉴 위치"
 
-#: notification-center@Selenium-H/prefsGtk3.js:139
-#: notification-center@Selenium-H/prefsGtk4.js:134
-msgid ""
-"Resetting the extension will discard the current preferences configuration "
-"and restore default one."
-msgstr "확장을 초기화하면 모든 설정값이 기본으로 돌아갑니다."
+#: extension.js:983
+msgid "This is a test notification."
+msgstr "새 알림 도착 시 스크립트 실행"
 
-#: notification-center@Selenium-H/prefsGtk3.js:214
-#: notification-center@Selenium-H/prefsGtk4.js:209
-msgid "Update"
-msgstr "업데이트"
-
-#: notification-center@Selenium-H/prefsGtk3.js:218
-#: notification-center@Selenium-H/prefsGtk4.js:213
-msgid "Notifications"
-msgstr "알림"
-
-#: notification-center@Selenium-H/prefsGtk3.js:219
-#: notification-center@Selenium-H/prefsGtk4.js:214
-msgid "Calendar"
-msgstr "달력"
-
-#: notification-center@Selenium-H/prefsGtk3.js:220
-#: notification-center@Selenium-H/prefsGtk4.js:215
-msgid "Indicator"
-msgstr "표시기"
-
-#: notification-center@Selenium-H/prefsGtk3.js:221
-#: notification-center@Selenium-H/prefsGtk4.js:216
-msgid "Profiles"
-msgstr "프로필"
-
-#: notification-center@Selenium-H/prefsGtk3.js:352
-#: notification-center@Selenium-H/prefsGtk4.js:346
-msgid "Custom script location for"
-msgstr "커스텀 스크립트 위치"
-
-#: notification-center@Selenium-H/prefsGtk3.js:375
-#: notification-center@Selenium-H/prefsGtk4.js:369
-msgid "Choose an application"
-msgstr "프로그램 선택"
-
-#: notification-center@Selenium-H/prefsGtk3.js:433
-#: notification-center@Selenium-H/prefsGtk4.js:427
+#: prefs.js:190
 msgid "Application List"
 msgstr "프로그램 목록"
 
-#: notification-center@Selenium-H/prefsGtk3.js:532
-#: notification-center@Selenium-H/prefsGtk4.js:526
-msgid "Choose a Script file"
-msgstr "스크립트 파일 선택"
+#: prefs.js:191
+msgid "Add or remove apps from the list."
+msgstr "목록에서 프로그램을 추가하거나 삭제합니다."
 
-#: notification-center@Selenium-H/prefsGtk3.js:533
-#: notification-center@Selenium-H/prefsGtk3.js:555
-#: notification-center@Selenium-H/prefsGtk4.js:527
-#: notification-center@Selenium-H/prefsGtk4.js:549
-msgid "Set"
-msgstr "설정"
+#: prefs.js:197
+msgid "For all apps on the list"
+msgstr "목록의 모든 프로그램"
 
-#: notification-center@Selenium-H/prefsGtk3.js:552
-#: notification-center@Selenium-H/prefsGtk4.js:546
-msgid "     Add    "
-msgstr "     추가    "
+#: prefs.js:198
+msgid "Apply these settings to all apps in the list."
+msgstr "이 설정을 목록의 모든 프로그램에 적용합니다."
 
-#: notification-center@Selenium-H/prefsGtk3.js:553
-#: notification-center@Selenium-H/prefsGtk4.js:547
-msgid " Remove "
-msgstr " 삭제 "
+#: prefs.js:204
+msgid "For selected app"
+msgstr "선택된 프로그램"
 
-#: notification-center@Selenium-H/prefsGtk3.js:557
-#: notification-center@Selenium-H/prefsGtk4.js:551
+#: prefs.js:205
+msgid "Select an app from the list to set up a script."
+msgstr "스크립트를 설정할 프로그램을 목록에서 선택합니다."
+
+#: prefs.js:206
 msgid "Browse"
 msgstr "찾기"
 
-#: notification-center@Selenium-H/prefsGtk3.js:564
-#: notification-center@Selenium-H/prefsGtk4.js:558
-msgid "No application selected"
-msgstr "선택된 프로그램 없음"
-
-#: notification-center@Selenium-H/prefsGtk3.js:599
-#: notification-center@Selenium-H/prefsGtk4.js:593
-msgid "For All Applications on the List"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:601
-#: notification-center@Selenium-H/prefsGtk4.js:595
-msgid "Show them"
-msgstr ""
-
-#: notification-center@Selenium-H/prefsGtk3.js:601
-#: notification-center@Selenium-H/prefsGtk4.js:595
-msgid "Show counts only"
-msgstr "숫자만"
-
-#: notification-center@Selenium-H/prefsGtk3.js:601
-#: notification-center@Selenium-H/prefsGtk4.js:595
-msgid "Show banner only"
-msgstr "알림 배너만"
-
-#: notification-center@Selenium-H/prefsGtk3.js:601
-#: notification-center@Selenium-H/prefsGtk4.js:595
-msgid "Ignore them"
-msgstr "무시하기"
-
-#: notification-center@Selenium-H/prefsGtk3.js:604
-#: notification-center@Selenium-H/prefsGtk4.js:598
-msgid "For Selected Application"
-msgstr "선택된 프로그램"
-
-#: notification-center@Selenium-H/prefsGtk3.js:645
-#: notification-center@Selenium-H/prefsGtk4.js:639
-msgid "Only In Notification Center"
-msgstr "알림 센터에서만"
-
-#: notification-center@Selenium-H/prefsGtk3.js:645
-#: notification-center@Selenium-H/prefsGtk4.js:639
-msgid "Below Calendar"
-msgstr "달력 밑"
-
-#: notification-center@Selenium-H/prefsGtk3.js:645
-#: notification-center@Selenium-H/prefsGtk4.js:639
-msgid "Beside Calendar"
-msgstr "달력 옆"
-
-#: notification-center@Selenium-H/prefsGtk3.js:684
-#: notification-center@Selenium-H/prefsGtk3.js:784
-#: notification-center@Selenium-H/prefsGtk4.js:677
-#: notification-center@Selenium-H/prefsGtk4.js:776
-msgid "Left"
-msgstr "왼쪽"
-
-#: notification-center@Selenium-H/prefsGtk3.js:684
-#: notification-center@Selenium-H/prefsGtk3.js:784
-#: notification-center@Selenium-H/prefsGtk4.js:677
-#: notification-center@Selenium-H/prefsGtk4.js:776
-msgid "Center"
-msgstr "가운데"
-
-#: notification-center@Selenium-H/prefsGtk3.js:684
-#: notification-center@Selenium-H/prefsGtk3.js:784
-#: notification-center@Selenium-H/prefsGtk4.js:677
-#: notification-center@Selenium-H/prefsGtk4.js:776
-msgid "Right"
-msgstr "오른쪽"
-
-#: notification-center@Selenium-H/prefsGtk3.js:688
-#: notification-center@Selenium-H/prefsGtk4.js:681
-msgid "No"
-msgstr "아니오"
-
-#: notification-center@Selenium-H/prefsGtk3.js:688
-#: notification-center@Selenium-H/prefsGtk4.js:681
-msgid "Yes"
-msgstr "예"
-
-#: notification-center@Selenium-H/prefsGtk3.js:688
-#: notification-center@Selenium-H/prefsGtk4.js:681
-msgid "If Do Not Disturb is Off"
-msgstr "방해 금지가 꺼져 있을 때만"
-
-#: notification-center@Selenium-H/prefsGtk3.js:689
-#: notification-center@Selenium-H/prefsGtk4.js:682
-msgid "Show Nothing"
-msgstr "표시 안 함"
-
-#: notification-center@Selenium-H/prefsGtk3.js:689
-#: notification-center@Selenium-H/prefsGtk4.js:682
-msgid "Show Dot"
-msgstr "점 표시"
-
-#: notification-center@Selenium-H/prefsGtk3.js:689
-#: notification-center@Selenium-H/prefsGtk4.js:682
-msgid "Show Count"
-msgstr "숫자 표시"
-
-#: notification-center@Selenium-H/prefsGtk3.js:780
-#: notification-center@Selenium-H/prefsGtk3.js:781
-#: notification-center@Selenium-H/prefsGtk3.js:782
-#: notification-center@Selenium-H/prefsGtk3.js:783
-#: notification-center@Selenium-H/prefsGtk3.js:784
-#: notification-center@Selenium-H/prefsGtk4.js:772
-#: notification-center@Selenium-H/prefsGtk4.js:773
-#: notification-center@Selenium-H/prefsGtk4.js:774
-#: notification-center@Selenium-H/prefsGtk4.js:775
-#: notification-center@Selenium-H/prefsGtk4.js:776
-msgid "Don't Show"
-msgstr "숨기기"
-
-#: notification-center@Selenium-H/prefsGtk3.js:780
-#: notification-center@Selenium-H/prefsGtk3.js:781
-#: notification-center@Selenium-H/prefsGtk3.js:782
-#: notification-center@Selenium-H/prefsGtk4.js:772
-#: notification-center@Selenium-H/prefsGtk4.js:773
-#: notification-center@Selenium-H/prefsGtk4.js:774
-msgid "At The Top"
-msgstr "위에 표시"
-
-#: notification-center@Selenium-H/prefsGtk3.js:780
-#: notification-center@Selenium-H/prefsGtk3.js:781
-#: notification-center@Selenium-H/prefsGtk3.js:782
-#: notification-center@Selenium-H/prefsGtk4.js:772
-#: notification-center@Selenium-H/prefsGtk4.js:773
-#: notification-center@Selenium-H/prefsGtk4.js:774
-msgid "In The Middle"
-msgstr "가운데"
-
-#: notification-center@Selenium-H/prefsGtk3.js:780
-#: notification-center@Selenium-H/prefsGtk3.js:781
-#: notification-center@Selenium-H/prefsGtk3.js:782
-#: notification-center@Selenium-H/prefsGtk4.js:772
-#: notification-center@Selenium-H/prefsGtk4.js:773
-#: notification-center@Selenium-H/prefsGtk4.js:774
-msgid "At The Bottom"
-msgstr "밑에 표시"
-
-#: notification-center@Selenium-H/prefsGtk3.js:783
-#: notification-center@Selenium-H/prefsGtk4.js:775
-msgid "On Top"
-msgstr "위"
-
-#: notification-center@Selenium-H/prefsGtk3.js:783
-#: notification-center@Selenium-H/prefsGtk4.js:775
-msgid "At Bottom"
-msgstr "아래"
-
-#: notification-center@Selenium-H/prefsGtk3.js:786
-#: notification-center@Selenium-H/prefsGtk4.js:778
-msgid "Alt Key"
-msgstr "Alt 키"
-
-#: notification-center@Selenium-H/prefsGtk3.js:786
-#: notification-center@Selenium-H/prefsGtk4.js:778
-msgid "Ctrl Key"
-msgstr "Ctrl 키"
-
-#: notification-center@Selenium-H/prefsGtk3.js:786
-#: notification-center@Selenium-H/prefsGtk4.js:778
-msgid "Shift Key"
-msgstr "Shift 키"
-
-#: notification-center@Selenium-H/prefsGtk3.js:786
-#: notification-center@Selenium-H/prefsGtk4.js:778
-msgid "Super Key"
-msgstr "Super 키"
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Top Left"
-msgstr "상단 왼쪽 모서리"
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Top Center"
-msgstr "기본"
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Top Right"
-msgstr "상단 오른쪽 모서리"
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Middle Left"
-msgstr "왼쪽"
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Middle Center"
-msgstr "가운데"
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Middle Right"
-msgstr "오른쪽"
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Bottom Left"
-msgstr "하단 왼쪽 모서리"
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Bottom Center"
-msgstr "하단 가운데"
-
-#: notification-center@Selenium-H/prefsGtk3.js:788
-#: notification-center@Selenium-H/prefsGtk4.js:780
-msgid "Bottom Right"
-msgstr "하단 오른쪽 모서리"
-
-#: notification-center@Selenium-H/prefsGtk3.js:864
-#: notification-center@Selenium-H/prefsGtk4.js:856
-msgid "Extension is upgraded to Version  "
-msgstr "Extension is upgraded to Version  "
-
-#: notification-center@Selenium-H/prefsGtk3.js:865
-#: notification-center@Selenium-H/prefsGtk4.js:857
-msgid ""
-"A Reset to default preferences is needed for upgrading to this version. "
-"Please Reset the extension by clicking the button below."
-msgstr ""
-"확장 업데이트 시 설정 초기화가 필요합니다. 아래에 있는 버튼을 눌러 확장을 초"
-"기화하십시오."
-
-#: notification-center@Selenium-H/prefsGtk3.js:883
-#: notification-center@Selenium-H/prefsGtk4.js:875
-msgid "Upgraded Successfully"
-msgstr "업데이트를 완료했습니다"
-
-#: notification-center@Selenium-H/prefsGtk3.js:884
-#: notification-center@Selenium-H/prefsGtk4.js:876
-msgid "Version"
-msgstr "버전"
-
-#: notification-center@Selenium-H/prefsGtk4.js:373
+#: prefs.js:220 prefs.js:508
 msgid "Add"
 msgstr "추가"
 
-#: notification-center@Selenium-H/prefsGtk4.js:530
+#: prefs.js:221
+msgid "Remove"
+msgstr " 삭제 "
+
+#: prefs.js:238
+msgid "Show them"
+msgstr "모두 표시"
+
+#: prefs.js:238
+msgid "Show counts only"
+msgstr "숫자만"
+
+#: prefs.js:238
+msgid "Show banner only"
+msgstr "알림 배너만"
+
+#: prefs.js:238
+msgid "Ignore them"
+msgstr "무시하기"
+
+#: prefs.js:286 prefs.js:391
+msgid "No application selected"
+msgstr "선택된 프로그램 없음"
+
+#: prefs.js:305
+msgid "Select the file location"
+msgstr "선택된 프로그램"
+
+#: prefs.js:306
+msgid "/home/Documents/"
+msgstr "/home/Documents/"
+
+#: prefs.js:327 prefs.js:590
+msgid "Set"
+msgstr "설정"
+
+#: prefs.js:385
+msgid "Custom script location for"
+msgstr "커스텀 스크립트 위치"
+
+#: prefs.js:490
+msgid "Choose an application"
+msgstr "프로그램 선택"
+
+#: prefs.js:507 prefs.js:591 prefs.js:803
 msgid "Cancel"
 msgstr "취소"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:57
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:58
-msgid "Show Media Section on Notification Center"
-msgstr "알림 센터에 미디어 영역 표시"
+#: prefs.js:581
+msgid "Choose a Script file"
+msgstr "스크립트 파일 선택"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:63
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:64
-msgid "Show Notifications list on Notification Center"
-msgstr "알림 센터에 알림 목록 표시"
+#: prefs.js:660
+msgid "Information"
+msgstr "정보"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:69
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:70
-msgid "Show Events list on Notification Center"
-msgstr "알림 센터에 행사 목록 표시"
+#: prefs.js:661
+msgid "Get all the official documentation."
+msgstr "공식 문서 보기"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:75
-msgid "Also, Show Events List"
-msgstr ""
+#: prefs.js:668 prefs.js:740
+msgid "Reset preferences"
+msgstr "설정"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:76
-msgid "Also, show Events List"
-msgstr ""
+#: prefs.js:669
+msgid "Restore the extension's settings to their default values."
+msgstr "확장 프로그램 설정을 기본값으로 복원합니다."
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:81
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:82
-msgid "Hide space beside Calendar if empty"
-msgstr ""
+#: prefs.js:676
+msgid "Support and Help"
+msgstr "지원 및 도움말"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:87
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:88
-msgid "Show Calendar on Left"
-msgstr "왼쪽에 달력 표시"
+#: prefs.js:677
+msgid "Report a problem or request help."
+msgstr "문제를 신고하거나 도움을 요청합니다."
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:93
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:94
-msgid "Hide Events List If Empty"
-msgstr "행사가 없을 때 행사 목록 숨기기"
+#: prefs.js:706
+msgid "Version:"
+msgstr "버전"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:99
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:100
-msgid "Order of sections in Notification Center"
-msgstr ""
+#: prefs.js:706
+msgid "License:"
+msgstr "라이선스:"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:105
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:106
-msgid "Do Not Disturb menu position"
-msgstr "방해 금지 메뉴 위치"
+#: prefs.js:726
+msgid "Github Repository"
+msgstr "GitHub 저장소"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:111
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:112
-msgid "Clear All Button position"
-msgstr "모두 지우기 버튼 위치"
+#: prefs.js:727
+msgid "Go to the extension's developer page."
+msgstr "확장 프로그램 개발자 페이지로 이동합니다."
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:117
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:118
-msgid "Close Notification Center when focus is switched"
-msgstr ""
+#: prefs.js:741
+msgid "Reset RE: Notification Center Extension."
+msgstr "알림 센터 확장 초기화"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:125
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:126
-msgid "Shortcut key combiation to show Notification Center"
-msgstr "알림 센터를 표시할 바로가기 키 조합"
+#: prefs.js:742
+msgid "Reset settings"
+msgstr "설정 초기화"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:131
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:132
-msgid "Maximum height of Notification Center ( in % )"
-msgstr "알림 센터 높이 (%)"
+#: prefs.js:769
+msgid "Generate a report"
+msgstr "보고서 생성"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:137
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:138
-msgid "Hide Clock Section"
-msgstr "시계 숨기기"
+#: prefs.js:770
+msgid "Found an issue, and I think I’ve got a fix."
+msgstr "문제를 찾았으며 해결 방법이 있습니다."
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:143
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:144
-msgid "Hide Weather Section"
-msgstr "날씨 숨기기"
+#: prefs.js:783
+msgid "Get Help"
+msgstr "도움말"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:149
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:150
-msgid "Hide Date Section"
+#: prefs.js:784
+msgid "Ask about a problem with the extension."
+msgstr "확장 프로그램 문제 문의"
+
+#: prefs.js:797
+msgid "Reset preferences?"
+msgstr "설정"
+
+#: prefs.js:798
+msgid ""
+"This will discard your current configuration and restore the default "
+"preferences."
+msgstr "확장을 초기화하면 모든 설정값이 기본으로 돌아갑니다."
+
+#: prefs.js:804
+msgid "Reset"
+msgstr "초기화"
+
+#: prefs.js:822
+msgid "Preferences reset"
+msgstr "설정"
+
+#: prefs.js:823
+msgid "All preferences have been restored to their default values."
+msgstr "모든 환경설정이 기본값으로 복원되었습니다."
+
+#: prefs.js:832
+msgid "OK"
+msgstr "확인"
+
+#: prefs.js:873
+msgid "Calendar Panel Sections"
 msgstr "날짜 숨기기"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:155
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:156
-msgid "Notification Banner position"
-msgstr "알림 배너 위치"
+#: prefs.js:874
+msgid ""
+"Customize the Calendar panel to display clocks, weather, and date sections."
+msgstr "시계, 날씨 및 날짜 섹션이 표시되도록 달력 패널을 설정합니다."
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:161
-msgid "Notification Center icon position on panel"
-msgstr "패널 내 알림 센터 아이콘 위치"
+#: prefs.js:919
+msgid "Calendar settings"
+msgstr "달력"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:162
-msgid "Notifications Center icon position"
-msgstr "알림 센터 아이콘 위치"
+#: prefs.js:920
+msgid "Customize the Calendar settings."
+msgstr "달력 설정을 사용자 지정합니다."
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:167
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:168
-msgid "Position of notification icon in panel box"
-msgstr "패널 박스 내 알림 센터 아이콘 위치"
+#: prefs.js:932
+msgid "Only In Notification Center"
+msgstr "알림 센터에서만"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:173
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:174
-msgid "Show individual icons for each section on panel"
-msgstr "일정, 알림 아이콘 따로 표시"
+#: prefs.js:932
+msgid "Below Calendar"
+msgstr "달력 밑"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:179
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:180
-msgid "Change icons depending if there is notification or not"
-msgstr ""
+#: prefs.js:932
+msgid "Beside Calendar"
+msgstr "달력 옆"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:185
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:186
-msgid "AutoHide notification indicator on panel"
+#: prefs.js:1034
+msgid "Indicator Settings"
+msgstr "표시기"
+
+#: prefs.js:1035
+msgid "Customize the indicator zone on the top panel."
 msgstr "패널에서 알림 표시 자동으로 숨기기"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:191
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:192
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:251
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:252
-msgid "When new notification arrives"
-msgstr "새 알림이 도착할 때"
+#: prefs.js:1041
+msgid "Icon Settings"
+msgstr "표시기"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:197
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:198
-msgid "Include events in above case"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:203
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:204
-msgid "Number of times panel icon blinks on new notification"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:209
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:210
-msgid "Blink Time Interval ( in milliseconds )"
-msgstr "깜박이는 시간 설정 (밀리초)"
-
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:215
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:216
-msgid "Animate icon when new notification arrives"
+#: prefs.js:1042
+msgid "Customize the icon when a new notification arrives."
 msgstr "새 알림이 있을 시 아이콘에 애니메이션 효과 주기"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:221
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:222
-msgid "Show Dots or Counts till all notifications are cleared"
-msgstr "모든 알림을 지울 때까지 점이나 숫자 표시"
+#: prefs.js:1048
+msgid "Badge Settings"
+msgstr "달력"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:227
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:228
-msgid "Middle click panel icon to toggle Do Not Disturb"
-msgstr "아이콘을 가운데 클릭하여 방해 금지 모드 활성화"
+#: prefs.js:1049
+msgid "Customize the badge when a new notification arrives."
+msgstr "새 알림이 있을 시 아이콘에 애니메이션 효과 주기"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:233
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:234
-msgid "List of applications"
+#: prefs.js:1061 prefs.js:1442
+msgid "Left"
+msgstr "왼쪽"
+
+#: prefs.js:1061 prefs.js:1442
+msgid "Center"
+msgstr "가운데"
+
+#: prefs.js:1061 prefs.js:1442
+msgid "Right"
+msgstr "오른쪽"
+
+#: prefs.js:1150
+msgid "No"
+msgstr "아니오"
+
+#: prefs.js:1150
+msgid "Yes"
+msgstr "예"
+
+#: prefs.js:1150
+msgid "If Do Not Disturb is Off"
+msgstr "방해 금지가 꺼져 있을 때만"
+
+#: prefs.js:1166
+msgid "Show Nothing"
+msgstr "표시 안 함"
+
+#: prefs.js:1166
+msgid "Show Dot"
+msgstr "점 표시"
+
+#: prefs.js:1166
+msgid "Show Count"
+msgstr "숫자 표시"
+
+#: prefs.js:1335
+msgid "Section order"
+msgstr "섹션 순서"
+
+#: prefs.js:1336
+msgid ""
+"Customize the order of the multimedia, events, and notifications sections."
+msgstr "멀티미디어, 일정 및 알림 섹션의 순서를 설정합니다."
+
+#: prefs.js:1377 prefs.js:1391 prefs.js:1405 prefs.js:1426 prefs.js:1442
+msgid "Don't Show"
+msgstr "숨기기"
+
+#: prefs.js:1377 prefs.js:1391 prefs.js:1405
+msgid "At The Top"
+msgstr "위에 표시"
+
+#: prefs.js:1377 prefs.js:1391 prefs.js:1405
+msgid "In The Middle"
+msgstr "가운데"
+
+#: prefs.js:1377 prefs.js:1391 prefs.js:1405
+msgid "At The Bottom"
+msgstr "밑에 표시"
+
+#: prefs.js:1413
+msgid "Main panel settings"
+msgstr "주 패널 설정"
+
+#: prefs.js:1414
+msgid "Customize the main panel."
+msgstr "주 패널을 설정합니다."
+
+#: prefs.js:1426
+msgid "On Top"
+msgstr "위"
+
+#: prefs.js:1426
+msgid "At Bottom"
+msgstr "아래"
+
+#: prefs.js:1499
+msgid "Notification Center Hotkeys"
+msgstr "알림 센터 확장 초기화"
+
+#: prefs.js:1500
+msgid "Customize the hotkeys in the Notification Center."
+msgstr "알림 센터를 표시할 바로가기 키 조합"
+
+#: prefs.js:1512 prefs.js:1526 prefs.js:1540
+msgid "Alt Key"
+msgstr "Alt 키"
+
+#: prefs.js:1512 prefs.js:1526 prefs.js:1540
+msgid "Ctrl Key"
+msgstr "Ctrl 키"
+
+#: prefs.js:1512 prefs.js:1526 prefs.js:1540
+msgid "Shift Key"
+msgstr "Shift 키"
+
+#: prefs.js:1512 prefs.js:1526 prefs.js:1540
+msgid "Super Key"
+msgstr "Super 키"
+
+#: prefs.js:1652
+msgid "Banner Settings"
+msgstr "배너 설정"
+
+#: prefs.js:1653
+msgid "Customize the notification banners."
+msgstr "새 알림이 도착할 때"
+
+#: prefs.js:1659
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Animation"
+msgstr "애니메이션"
+
+#: prefs.js:1660
+msgid "Enable or disable the animations for notification banners."
+msgstr "알림 배너 애니메이션을 켜거나 끕니다."
+
+#: prefs.js:1666
+msgid "Animation Options"
 msgstr "프로그램 목록"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:239
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:240
-msgid "List of Names of application to ignore notifications from"
-msgstr ""
+#: prefs.js:1667
+msgid "Customize the direction, duration, and animation curve."
+msgstr "방향, 시간 및 애니메이션 곡선을 설정합니다."
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:245
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:246
-msgid "List of Scripts for applications"
-msgstr "프로그램용 스크립트 목록"
+#: prefs.js:1673
+msgid "Preview Notification"
+msgstr "알림"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:257
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:258
-msgid "Run scripts on new notification"
+#: prefs.js:1674
+msgid "Display a temporary notification preview."
+msgstr "임시 알림 미리 보기를 표시합니다."
+
+#: prefs.js:1687
+msgid "Top Left"
+msgstr "상단 왼쪽 모서리"
+
+#: prefs.js:1688
+msgid "Top Center"
+msgstr "기본"
+
+#: prefs.js:1689
+msgid "Top Right"
+msgstr "상단 오른쪽 모서리"
+
+#: prefs.js:1690
+msgid "Middle Left"
+msgstr "왼쪽"
+
+#: prefs.js:1691
+msgid "Middle Center"
+msgstr "가운데"
+
+#: prefs.js:1692
+msgid "Middle Right"
+msgstr "오른쪽"
+
+#: prefs.js:1693
+msgid "Bottom Left"
+msgstr "하단 왼쪽 모서리"
+
+#: prefs.js:1694
+msgid "Bottom Center"
+msgstr "하단 가운데"
+
+#: prefs.js:1695
+msgid "Bottom Right"
+msgstr "하단 오른쪽 모서리"
+
+#: prefs.js:1774
+msgid "On the left"
+msgstr "왼쪽"
+
+#: prefs.js:1774
+msgid "From the top"
+msgstr "위에서"
+
+#: prefs.js:1774
+msgid "On the right"
+msgstr "오른쪽"
+
+#: prefs.js:1774
+msgid "From the bottom"
+msgstr "밑에 표시"
+
+#: prefs.js:1811
+msgid "Smooth"
+msgstr "부드럽게"
+
+#: prefs.js:1811
+msgid "Smooth Plus"
+msgstr "부드럽게 Plus"
+
+#: prefs.js:1811
+msgid "Overshoot"
+msgstr "오버슈트"
+
+#: prefs.js:1811
+msgid "Elastic"
+msgstr "탄성"
+
+#: prefs.js:1811
+msgid "Bounce"
+msgstr "바운스"
+
+#: prefs.js:1825
+msgid "Show"
+msgstr "점 표시"
+
+#: prefs.js:1879
+msgid "Panel"
+msgstr "패널"
+
+#: prefs.js:1885
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Banner"
+msgstr "배너"
+
+#: prefs.js:1891
+msgid "Calendar"
+msgstr "달력"
+
+#: prefs.js:1897
+msgid "Indicator"
+msgstr "표시기"
+
+#: prefs.js:1903
+msgid "Profiles"
+msgstr "프로필"
+
+#: prefs.js:1909
+msgid "About"
+msgstr "정보"
+
+#: metadata.json
+msgid "Re: Notification Center"
+msgstr "Re: 알림 센터"
+
+#: metadata.json
+msgid ""
+"Move the notification center to the top panel with customizable appearance, "
+"behavior, and notification management.\n"
+"\n"
+"This is a fork of Notification Center by Selenium-H."
+msgstr "사용자 지정 모양, 동작 및 알림 관리 기능이 있는 알림 센터를 상단 패널로 이동합니다.\n"
+"\n"
+"Selenium-H의 Notification Center를 포크한 확장 프로그램입니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Semitransparency"
+msgstr "반투명"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Enable semitransparency for the Notification Center panel."
+msgstr "알림 센터 패널의 반투명을 활성화합니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Enable semitransparency for the Calendar menu."
+msgstr "달력 메뉴의 반투명을 활성화합니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Media Controls"
+msgstr "미디어 제어"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Select the position for show on Notification Center."
+msgstr "알림 센터에 알림 목록 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Notifications List"
+msgstr "알림 없음"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Events List"
+msgstr "행사가 없을 때 행사 목록 숨기기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Calendar Events"
+msgstr "달력"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Select a position for the Calendar's list of events."
+msgstr "달력 일정 목록의 위치를 선택합니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Side Panel"
+msgstr "사이드 패널"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "If it's empty, hide the “Calendar” side panel."
+msgstr "비어 있으면 ‘달력’ 사이드 패널을 숨깁니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Position"
+msgstr "위치"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Place the calendar on the left."
+msgstr "왼쪽에 달력 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "If it's empty, keep showing the list of events."
+msgstr "비어 있어도 일정 목록을 계속 표시합니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Sections Order"
+msgstr "섹션 순서"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Order of sections in Notification Center."
+msgstr "알림 센터에 알림 목록 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Do Not Disturb Toggle"
+msgstr "방해 금지 메뉴 위치"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Clear All Button"
+msgstr "모두 지우기 버튼 위치"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Select the alignment to display in the Notification Center."
+msgstr "알림 센터를 표시할 바로가기 키 조합"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Autoclose"
+msgstr "자동 닫기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Close Notification Center when focus is switched."
+msgstr "알림 센터 확장 초기화"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Show/Hide Panel"
+msgstr "패널 표시/숨기기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Shortcut key to display the Notification Center panel."
+msgstr "알림 센터에 행사 목록 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Turn On/Off Do Not Disturb"
+msgstr "방해 금지가 꺼져 있을 때만"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Shortcut key to turn \"Do Not Disturb\" On/Off."
+msgstr "‘방해 금지’를 켜거나 끄는 바로 가기 키"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Clear All Notifications"
+msgstr "알림 없음"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Shortcut key to clear all notifications from the Notification Center."
+msgstr "알림 센터에 알림 목록 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Maximum Height"
+msgstr "최대 높이"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Select the maximum height (in %) of Notification Center."
+msgstr "알림 센터 높이 (%)"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Clock Section"
+msgstr "시계 숨기기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Hide the world clock section in the calendar."
+msgstr "달력에서 세계 시계 섹션을 숨깁니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Weather Section"
+msgstr "날씨 숨기기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Hide the Weather section in the calendar."
+msgstr "날씨 숨기기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Date Section"
+msgstr "날씨 숨기기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Hide the Date section in the calendar."
+msgstr "달력에서 날짜 섹션을 숨깁니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Select where notification banners appear on the screen."
+msgstr "화면에 알림 배너가 표시될 위치를 선택합니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Entrance Animation"
+msgstr "표시기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Enable visual effects when new notifications arrive."
+msgstr "새 알림이 있을 시 아이콘에 애니메이션 효과 주기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Exit Animation"
+msgstr "표시기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Enable visual effects when hiding or dismissing notifications."
+msgstr "알림을 숨기거나 해제할 때 시각 효과를 활성화합니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Direction"
+msgstr "방향"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Where notification banners should start moving on the screen."
+msgstr "알림 배너가 화면에서 움직이기 시작할 위치입니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Duration"
+msgstr "시간"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Duration of the banner animation in milliseconds."
+msgstr "배너 애니메이션 시간(밀리초)입니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Select the animation style for the incoming notification."
+msgstr "수신 알림의 애니메이션 스타일을 선택합니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Transparency"
+msgstr "투명도"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Enable transparency for notification banners."
+msgstr "새 알림이 도착할 때"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Transparency Level"
+msgstr "투명도 수준"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Swipe right to increase the transparency of the notification banners."
+msgstr "오른쪽으로 밀어 알림 배너의 투명도를 높입니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Indicator Position"
+msgstr "표시기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Notification Center indicator position on top panel."
+msgstr "패널 내 알림 센터 아이콘 위치"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Indicator Index"
+msgstr "표시기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Location of the notification indicator within the panel."
+msgstr "패널 박스 내 알림 센터 아이콘 위치"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Individual Icons"
+msgstr "개별 아이콘"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Show individual icons for each section on panel."
+msgstr "일정, 알림 아이콘 따로 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Dynamic Icons"
+msgstr "동적 아이콘"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Change icons depending if there is notification or not."
+msgstr "알림 여부에 따라 아이콘을 변경합니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Autohide Indicator"
+msgstr "표시기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Autohide notification indicator on panel."
+msgstr "패널에서 알림 표시 자동으로 숨기기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Show Badge"
+msgstr "배지 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Show when a new notification arrives."
+msgstr "새 알림이 있을 시 아이콘에 애니메이션 효과 주기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Event Badge"
+msgstr "일정 배지"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Also display badges in event notifications."
 msgstr "새 알림 도착 시 스크립트 실행"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:265
-msgid "Version of Current Extension"
-msgstr "현재 버전"
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Animate Icon"
+msgstr "프로그램 목록"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:266
-msgid ""
-"Provided to ensure that extension is stopped incase of autoupdate from "
-"previous version to prevent unwanted effects"
-msgstr ""
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Show an animation when a new notification arrives."
+msgstr "새 알림이 있을 시 아이콘에 애니메이션 효과 주기"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:271
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:272
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Icon Swinging"
+msgstr "아이콘 흔들기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Number of times panel icon swing on new notification."
+msgstr "새 알림 도착 시 스크립트 실행"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Swing Duration (ms)"
+msgstr "흔들림 시간(ms)"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Swing time duration (in milliseconds)."
+msgstr "깜박이는 시간 설정 (밀리초)"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Animate Badge"
+msgstr "프로그램 목록"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Badge Blinking"
+msgstr "배지 깜박임"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Number of times panel badge blink on new notification."
+msgstr "새 알림이 올 때 패널 배지를 깜박이는 횟수입니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Blink Interval (ms)"
+msgstr "깜박이는 시간 설정 (밀리초)"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Blink time interval (in milliseconds)."
+msgstr "깜박이는 시간 설정 (밀리초)"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Keep track of dots or Counters"
+msgstr "하단 가운데"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Show Dots or Counts till all notifications are cleared."
+msgstr "모든 알림을 지울 때까지 점이나 숫자 표시"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Toggle Do Not Disturb"
+msgstr "방해 금지가 꺼져 있을 때만"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Click with the middle button over panel icon to turn on/off."
+msgstr "패널 아이콘을 마우스 가운데 버튼으로 클릭해 켜거나 끕니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Applications List"
+msgstr "프로그램 목록"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "List of all selected applications."
+msgstr "프로그램 목록"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Application Names List"
+msgstr "프로그램 목록"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "List of Names of application to ignore notifications from."
+msgstr "알림을 무시할 프로그램 이름 목록입니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Scripts List"
+msgstr "스크립트 목록"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "List of sripts for selected applications."
+msgstr "프로그램용 스크립트 목록"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Show banner when a new notification arrive."
+msgstr "새 알림이 있을 시 아이콘에 애니메이션 효과 주기"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Use Script"
+msgstr "스크립트 파일 선택"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Run scripts on new notification."
+msgstr "새 알림 도착 시 스크립트 실행"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
 msgid "Signals the extension to reload"
-msgstr ""
+msgstr "Geeft de uitbreiding opdracht opnieuw te laden"
 
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:277
-#: schemas/org.gnome.shell.extensions.notification-center.gschema.xml:278
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Signals the extension to reload."
+msgstr "확장 프로그램에 다시 로드하도록 알립니다."
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
 msgid "Signals the extension to reload Application Profiles"
-msgstr ""
+msgstr "확장 프로그램에 애플리케이션 프로필을 다시 로드하도록 알립니다."
 
-msgid ""
-"Detach notification center to top panel and customizations.Please reset the "
-"extension after updating.\n"
-"The Extension will stop when upgraded to an incompatible version.\n"
-"In that case an Update tab is created to easily reset the extension.\n"
-"A Reset button is also always present in Preferences option in the Top Right "
-"Application menu of the extension preferences window."
-msgstr ""
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Signals the extension to reload Application Profiles."
+msgstr "확장 프로그램에 애플리케이션 프로필을 다시 로드하도록 알립니다."
 
-msgid "Detach notification center to top panel and customizations."
-msgstr ""
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Notification Banner"
+msgstr "알림 배너 위치"
+
+#: schemas/org.gnome.shell.extensions.re-notification-center.gschema.xml
+msgid "Try out how the notification banners look."
+msgstr "새 알림이 도착할 때"
+
+#, fuzzy
+#~ msgid "Indicator Notifications"
+#~ msgstr "알림 없음"
+
+#, fuzzy
+#~ msgid "Indicator Animations"
+#~ msgstr "표시기"
+
+#, fuzzy
+#~ msgid "Configure the indicator's animation when a new notification arrives."
+#~ msgstr "새 알림이 있을 시 아이콘에 애니메이션 효과 주기"
+
+#, fuzzy
+#~ msgid "When new notification arrives."
+#~ msgstr "새 알림이 있을 시 아이콘에 애니메이션 효과 주기"
+
+#, fuzzy
+#~ msgid "Include Events"
+#~ msgstr "행사 없음"
+
+#, fuzzy
+#~ msgid "Middle click panel icon to toggle Do Not Disturb."
+#~ msgstr "아이콘을 가운데 클릭하여 방해 금지 모드 활성화"
+
+#~ msgid "Reset Notification Center to defaults?"
+#~ msgstr "기본값으로 초기화하시겠습니까?"
+
+#~ msgid "Update"
+#~ msgstr "업데이트"
+
+#~ msgid "     Add    "
+#~ msgstr "     추가    "
+
+#~ msgid "Extension is upgraded to Version  "
+#~ msgstr "Extension is upgraded to Version  "
+
+#~ msgid ""
+#~ "A Reset to default preferences is needed for upgrading to this version. "
+#~ "Please Reset the extension by clicking the button below."
+#~ msgstr ""
+#~ "확장 업데이트 시 설정 초기화가 필요합니다. 아래에 있는 버튼을 눌러 확장을 "
+#~ "초기화하십시오."
+
+#~ msgid "Upgraded Successfully"
+#~ msgstr "업데이트를 완료했습니다"
+
+#~ msgid "Show Media Section on Notification Center"
+#~ msgstr "알림 센터에 미디어 영역 표시"
+
+#~ msgid "Notifications Center icon position"
+#~ msgstr "알림 센터 아이콘 위치"
+
+#~ msgid "Version of Current Extension"
+#~ msgstr "현재 버전"

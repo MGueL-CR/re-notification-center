@@ -1,9 +1,32 @@
+.popup-menu-boxpointer.notification-center-main,
+.popup-menu-boxpointer.notification-center-calendar,
+.popup-menu-boxpointer.notification-center-context-menu {
+  -arrow-background-color: transparent;
+  background-color: transparent;
+}
 
-/*
-Version 23.04
-=============
+.notification-center-main .popup-menu-content,
+.notification-center-calendar .popup-menu-content,
+.notification-center-context-menu .popup-menu-content {
+  background-color: rgba(53, 53, 53, 0.9);
+}
 
-*/
+.notification-center-banner {
+  text-shadow: 0px 1px 3px #353535;
+}
+
+.notification-center-banner .message-title {
+  text-shadow: 0px 1px 3px #353535;
+}
+
+.notification-center-banner .message-content,
+.notification-center-banner .message-body {
+  text-shadow: 0px 0px 4px #353535;
+}
+
+.notification-center-banner .notification-button {
+  text-shadow: 0px 0px 3px #353535;
+}
 
 .notification-center-message-list {
   padding: 8px 8px 10px 20px;
@@ -13,12 +36,21 @@ Version 23.04
 .notification-center-message-list-empty {
   padding: 8px 8px 0 20px;
   min-height: 128px;
-  margin-bottom: 20px;
-  background-image: url("resource:///org/gnome/shell/theme/no-notifications.svg");
-  background-size: 48px;
 }
 
-.notification-center-clear-button { 
+.notification-center-message-list-empty StLabel {
+  color: #9a9a9a;
+  font-weight: bolder;
+}
+
+.notification-center-message-list-empty StIcon {
+  margin-bottom: 12px;
+  color: #9a9a9a;
+  icon-size: 3.27em;
+  -st-icon-style: symbolic;
+}
+
+.notification-center-clear-button {
   margin: 0px 26px 10px 26px;
 }
 
@@ -27,14 +59,33 @@ Version 23.04
   padding-top: 0px;
 }
 
-.notification-center-events-label,
-.notification-center-notification-label {
-  padding: 0px 6px 0 0;
+.notification-center-panel-badge.count {
+  background-color: #e01b24;
+  font-size: 8px;
+  border-radius: 8px;
+  border: 2px solid #e01b24;
+  margin-top: 2px;
+  margin-right: 0px;
 }
 
-.notification-center-datemenu-vbox {
-  border-left-width : 0px;
-  border-right-width : 1px;
+.notification-center-panel-badge {
+  background-color: #3584e4;
+  border-color: transparent;
+  border-radius: 4px;
+  width: 10px;
+  height: 10px;
+  spacing: 0px;
+  margin-top: 4px;
+  margin-right: 3px;
+  font-weight: bold;
+  text-align: center;
 }
 
-
+.notification-center-message-list-vbox {
+  margin-right: 0;
+  margin-left: 12px;
+  padding-left: 16px;
+  padding-right: 0px;
+  border-left-width: 1px;
+  border-right: none
+}
