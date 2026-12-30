@@ -23,10 +23,17 @@
     <tbody style="border:none; border-bottom: 1px solid;">
       <tr>
         <td style="border:none;"><code>master</code></td>
-        <td style="border:none;" align="right">40</td>
-        <td style="border:none;" align="center">1.0.0</td>
-        <td style="border:none;" align="center"><code>v1.0.0</code></td>
+        <td style="border:none;" align="right">45</td>
+        <td style="border:none;" align="center">2.1.0</td>
+        <td style="border:none;" align="center"><code>2.1.0</code></td>
         <td style="border:none;">Stable</td>
+      </tr>
+      <tr>
+        <td style="border:none;"><code>develop</code></td>
+        <td style="border:none;" align="right">46</td>
+        <td style="border:none;" align="center">Next version</td>
+        <td style="border:none;" align="center">—</td>
+        <td style="border:none;">In development</td>
       </tr>
       <tr>
         <td style="border:none;"><code>gnome-40</code></td>
@@ -73,15 +80,16 @@
       <tr>
         <td style="border:none;"><code>gnome-45</code></td>
         <td style="border:none;" align="right">45</td>
-        <td style="border:none;" align="center">—</td>
-        <td style="border:none;" align="center">—</td>
-        <td style="border:none;">In development</td>
+        <td style="border:none;" align="center">2.1.0</td>
+        <td style="border:none;" align="center"><code>2.1.0</code></td>
+        <td style="border:none;">Maintenance</td>
       </tr>
     </tbody>
   </table>
   <p><small>* GNOME 3.38 compatibility was verified using the GNOME 40 release codebase. No separate
       <code>gnome-38</code> branch is maintained.</small></p>
 </div>
+
 <br>
 <h2 align="center"> Customizations</h2>
 
@@ -110,15 +118,24 @@
 </div>
 
 <br>
+<h2 align="center">Branching strategy</h2>
+
+The project follows a version-oriented branching strategy:
+
+- `master`**:** Always represents the latest stable release of Re: Notification Center.
+- `develop`**:** Main development branch for the next GNOME Shell version.
+- `gnome-*`**:** Version-specific branches used to develop, maintain, and preserve compatibility with their respective GNOME Shell releases.
+
+During the development of a new GNOME Shell version, the previous stable version may continue receiving bug fixes and improvements through its corresponding branch. Changes that affect the current stable release are integrated into `master` and published with a new version tag.
+
+Changes can be transferred between branches in either direction when they are compatible with both versions. When a change is specific to one version, its applicability to the other version must be evaluated separately. If the same issue is present, an appropriate fix should be implemented for that version.
+
+Once the new GNOME Shell version is officially released, `master` is updated to represent that release. The previous version-specific branch then becomes an independent maintenance branch. Subsequent changes specific to that older version remain in its branch and do not update `master`.
+
+<br>
 <h2 align="center">Compatibility and publication policy</h2>
 
-<p>GNOME 45 and later are the primary development target and the only versions intended for publication on GNOME
-  Extensions (EGO). Development for GNOME 40–44 may continue on GitHub as a secondary priority, but these versions will
-  not be submitted to EGO.</p>
-
-<p>The <code>master</code> branch always represents the latest stable release of Re: Notification Center, regardless of
-  the GNOME Shell version it targets. Development branches remain separate until their corresponding versions are stable
-  and ready for release.</p>
+GNOME 45 and later are the primary target versions and are intended for publication on GNOME Extensions (EGO). GNOME 40–44 may continue to receive development on GitHub as a secondary priority, but are not intended for EGO publication.
 
 <div align="center" width="100%;">
   <table style="border:none; border-collapse: collapse;" width="100%;">
@@ -159,7 +176,7 @@
   </table>
 </div>
 
-<p>GNOME 40–44 branches are currently on hold while development focuses on GNOME 45 and later.</p>
+<p align="center"><em><b>GNOME 40–44</b> branches are currently on hold while development focuses on newer GNOME Shell versions.</em></p>
 
 <br>
 <h2 align="center">Installations</h2>
