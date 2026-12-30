@@ -1,15 +1,10 @@
 <div align="center">
   <img src=eicon.png>
   <h1 align="center">Re: Notification Center</h1>
-  <p align="center"><b>Version:</b> <big><code>1.0.0</code></big></p>
+  <p align="center"><b>Version:</b> <big><code>2.1.0</code></big></p>
   <p align="center">A GNOME Shell extension for detaching notification center and customization.</p>
   <p align="center">Re: Notification Center is a continuation of the original Notification Center project by Selenium-H,
     focused on maintaining compatibility with newer GNOME Shell releases while preserving the original experience.</p>
-  <video controls width="100%" height="480" poster="extras/Screenshots/Screencast01.gif">
-    <source src="extras/Screenshots/Screencast01.webm" type="video/webm" />
-    Your browser does not support HTML video. You can 
-    <a href="extras/Screenshots/Screencast01.webm" download="Screencast01.webm">download it here!</a>.
-  </video>
 </div>
 
 <br>
