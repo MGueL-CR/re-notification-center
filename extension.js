@@ -973,32 +973,51 @@ const NotificationCenter = GObject.registerClass(
         this._previewNotificationSource.destroy();
       }
 
-      const source = new MessageTray.Source("Re: Notification Center", "applications-science-symbolic");
+      const message = {
+        title: "Re: Notification Center",
+        iconApp: "no-notifications-symbolic",
+        iconName: "applications-science-symbolic",
+        body: _("This is a test notification."),
+      };
 
-      Main.messageTray.add(source);
+      const isModernMessageTray = typeof MessageTray.Source.prototype.addNotification === "function";
 
-      const notification = new MessageTray.Notification(
-        source,
-        "Re: Notification Center",
-        _("This is a test notification."),
-        {},
-      );
+      if (isModernMessageTray) {
+        message.source = new MessageTray.Source({
+          title: message.title,
+          iconName: message.iconApp,
+        });
+        message.notification = new MessageTray.Notification({
+          source: message.source,
+          title: message.title,
+          iconName: message.iconName,
+          body: message.body,
+          isTransient: true,
+        });
+      } else {
+        message.source = new MessageTray.Source(message.title, message.iconName);
+        message.notification = new MessageTray.Notification(message.source, message.title, message.body, {});
+        message.notification.setTransient(true);
+      }
 
-      notification.setTransient(true);
-
-      source.connectObject(
+      message.source.connectObject(
         "destroy",
         () => {
-          if (this._previewNotificationSource === source) {
+          if (this._previewNotificationSource === message.source) {
             this._previewNotificationSource = null;
           }
         },
         this,
       );
 
-      this._previewNotificationSource = source;
+      this._previewNotificationSource = message.source;
+      Main.messageTray.add(message.source);
 
-      source.showNotification(notification);
+      if (isModernMessageTray) {
+        message.source.addNotification(message.notification);
+      } else {
+        message.source.showNotification(message.notification);
+      }
     }
 
     startNotificationCenter() {
